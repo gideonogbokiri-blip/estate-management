@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-on-surface":"#f5f0e8","on-surface":"#2e3230","primary-container":"#78a886","on-surface-variant":"#4a4e4a","tertiary":"#705c30","outline-variant":"#c4c8bc","surface-dim":"#dbd7cf","on-secondary":"#ffffff","inverse-surface":"#2e3230","inverse-primary":"#8ecf9e","on-error":"#ffffff","error-container":"#ffdad8","on-tertiary":"#ffffff","surface-container-low":"#f5f1ea","on-primary-fixed-variant":"#2a6038","tertiary-container":"#c4a66a","on-secondary-fixed-variant":"#4a4538","surface-tint":"#4a7c59","tertiary-fixed":"#f8e0a8","on-primary-fixed":"#002110","surface-container-highest":"#e4e0d8","surface-container":"#f0ece4","on-secondary-fixed":"#1e1a13","on-error-container":"#690005","surface-bright":"#faf6f0","tertiary-fixed-dim":"#dcc48e","error":"#b83230","on-tertiary-container":"#554020","primary-fixed":"#c8e8d0","surface-variant":"#e4e0d8","on-primary":"#ffffff","on-tertiary-fixed":"#221a05","secondary-fixed-dim":"#d4ccbf","on-secondary-container":"#5e5548","surface":"#faf6f0","secondary-container":"#f0e8db","surface-container-lowest":"#ffffff","on-primary-container":"#d8f0de","secondary-fixed":"#f0e8db","on-background":"#2e3230","background":"#faf6f0","surface-container-high":"#eae6de","primary-fixed-dim":"#8ecf9e","on-tertiary-fixed-variant":"#554020","secondary":"#6b6358","outline":"#74796e","primary":"#4a7c59"},"borderRadius":{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Literata"],"display":["Literata"],"body":["Nunito Sans"],"label":["Nunito Sans"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(46,50,48,0.06)]"><div class="flex flex-col gap-6"><div class="px-3 flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">domain</span></div><div><span class="block font-headline font-bold text-sm tracking-tight text-on-surface leading-tight">LANCON</span><span class="block text-[10px] tracking-widest font-semibold uppercase text-tertiary">Landlord Console</span></div></div><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-secondary-container text-on-secondary-container">v2.4</span></div><div class="mx-2 p-3 rounded-xl bg-surface-container flex flex-col gap-1.5 shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="flex items-center justify-between"><span class="text-[10px] uppercase font-bold tracking-wider text-secondary">Active Estate Node</span><span class="w-2 h-2 rounded-full bg-primary"></span></div><p class="font-headline text-xs font-semibold text-on-surface truncate">Palm Crest Residences (Lekki Ph 1)</p><span class="text-[11px] text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary">assured_workload</span>Prime Portfolio Cluster</span></div><nav class="flex flex-col gap-1 px-1" data-active-classes="bg-primary text-on-primary font-semibold shadow-sm"><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="portfolio-overview-&amp;-yield" href="#"><span class="material-symbols-outlined text-[19px]">query_stats</span><span>Portfolio Overview &amp; Yield</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all bg-primary text-on-primary font-semibold shadow-sm" data-path="owned-units-&amp;-property-register" href="#"><span class="material-symbols-outlined text-[19px]">apartment</span><span>Owned Units &amp; Property Register</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rent-ledger-&amp;-escrow-statements" href="#"><span class="material-symbols-outlined text-[19px]">receipt_long</span><span>Rent Ledger &amp; Escrow Statements</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="tenancy-addendums-&amp;-escalations" href="#"><span class="material-symbols-outlined text-[19px]">history_edu</span><span>Tenancy Addendums &amp; Escalations</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="property-maintenance-&amp;-repairs" href="#"><span class="material-symbols-outlined text-[19px]">build_circle</span><span>Property Maintenance &amp; Repairs</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="tax-&amp;-statutory-deeds" href="#"><span class="material-symbols-outlined text-[19px]">verified</span><span>Tax &amp; Statutory Deeds</span></a></nav></div><div class="mx-2 p-3.5 rounded-xl bg-surface-container-high/70 flex flex-col gap-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[17px]">shield</span><span class="text-[11px] font-bold text-on-surface">NDPA 2023 · Dual Escrow Active</span></div><p class="text-[10px] text-on-surface-variant leading-relaxed">Encrypted sovereign registry certified under Lagos State Land Bureau compliance protocols.</p></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3 min-w-0"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary text-on-primary uppercase tracking-wider shrink-0">LANCON LANDLORD</span><div class="h-4 w-px bg-outline-variant shrink-0"></div><div class="flex items-center gap-1.5 truncate"><span class="material-symbols-outlined text-tertiary text-[17px] shrink-0">verified_user</span><span class="text-xs font-headline font-semibold text-on-surface truncate">Chief Adebayo Adeleke (Verified Sovereign Owner - 4 Properties)</span></div></div><div class="flex items-center gap-3 shrink-0"><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container text-xs"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface-variant">Yield:</span><span class="font-bold text-primary">9.4% Net</span><span class="text-secondary">·</span><span class="text-on-surface-variant font-medium">Escrow Verified</span></div><div class="relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-56 lg:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-surface-container-low text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="Search deeds, units, tenants..." type="text"/></div><button class="relative p-2 rounded-xl bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><div class="h-5 w-px bg-outline-variant"></div><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden 2xl:flex flex-col text-left"><span class="text-xs font-bold leading-tight text-on-surface">Ade Adeleke</span><span class="text-[10px] text-on-surface-variant">Sovereign Tier</span></div></div></div></header><main class="relative pt-16 w-full px-8 bg-surface min-h-screen"><div class="flex flex-col w-full pb-16">
+<!-- Top Command & Portfolio KPIs -->
+<section class="w-full pt-4 pb-6">
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-6">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-secondary-container text-on-secondary-container">Alausa Land Registry Certified</span>
+<span class="text-xs text-on-surface-variant font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Sync ID: LSLB-AKX-2025-992
+          </span>
+</div>
+<h1 class="font-headline text-3xl lg:text-4xl font-bold tracking-tight text-on-surface">Owned Units &amp; Property Register</h1>
+<p class="text-sm text-on-surface-variant max-w-2xl font-light">
+          Cadastral master inventory, active statutory titles, and tenancy escrow covenants under Chief Adebayo Adeleke's sovereign portfolio.
+        </p>
+</div>
+<!-- Quick Global Actions -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openDeedModal('PORTFOLIO-SUMMARY')" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">folder_zip</span>
+          Export Full Deed Folio (ZIP)
+        </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:opacity-95 transition-all text-xs font-semibold shadow-sm" onclick="triggerBeaconSurveyValidation()" type="button">
+<span class="material-symbols-outlined text-[18px]">satellite_alt</span>
+          Run RTK Beacon Ping
+        </button>
+</div>
+</div>
+<!-- 4 KPI Banners -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<div class="p-5 rounded-xl bg-surface-container-low flex flex-col justify-between shadow-[0_4px_20px_rgba(46,50,48,0.04)] relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-primary/5 transition-transform group-hover:scale-125"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Verified Assets</span>
+<span class="material-symbols-outlined text-[20px] text-primary">verified</span>
+</div>
+<div class="mt-4">
+<div class="font-headline text-3xl font-bold text-on-surface">4 Units</div>
+<div class="mt-1 flex items-center gap-1.5 text-xs text-primary font-semibold">
+<span class="material-symbols-outlined text-[15px]">format_image_left</span>
+<span>100% Freehold &amp; Sublease Good Title</span>
+</div>
+</div>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low flex flex-col justify-between shadow-[0_4px_20px_rgba(46,50,48,0.04)] relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-primary/5 transition-transform group-hover:scale-125"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Tenancy Occupancy</span>
+<span class="material-symbols-outlined text-[20px] text-primary">group</span>
+</div>
+<div class="mt-4">
+<div class="font-headline text-3xl font-bold text-on-surface">100%</div>
+<div class="mt-1 flex items-center gap-1.5 text-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>4 of 4 occupied · 0 arrears logged</span>
+</div>
+</div>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low flex flex-col justify-between shadow-[0_4px_20px_rgba(46,50,48,0.04)] relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-tertiary/10 transition-transform group-hover:scale-125"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Cadastral Footprint</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">square_foot</span>
+</div>
+<div class="mt-4">
+<div class="font-headline text-3xl font-bold text-on-surface">1,840 m²</div>
+<div class="mt-1 flex items-center gap-1.5 text-xs text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[15px]">straighten</span>
+<span>Lagos State Land Bureau surveyed</span>
+</div>
+</div>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low flex flex-col justify-between shadow-[0_4px_20px_rgba(46,50,48,0.04)] relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-primary-container/20 transition-transform group-hover:scale-125"></div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Aggregate Valuation</span>
+<span class="material-symbols-outlined text-[20px] text-primary">account_balance</span>
+</div>
+<div class="mt-4">
+<div class="font-headline text-3xl font-bold text-primary">₦680,000,000</div>
+<div class="mt-1 flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span>₦32.4M Gross Annual Yield</span>
+<span class="text-secondary">·</span>
+<span class="text-primary font-bold">9.4% Net</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Filter Toolbar -->
+<section class="w-full mb-6">
+<div class="p-4 rounded-xl bg-surface-container flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 shadow-[0_2px_12px_rgba(46,50,48,0.03)]">
+<!-- Search & Filters -->
+<div class="flex flex-wrap items-center gap-3">
+<!-- Quick search -->
+<div class="relative min-w-[240px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[17px]">search</span>
+<input class="w-full pl-9 pr-3 py-2 rounded-lg bg-surface text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/40 font-medium" id="unitSearchInput" oninput="handleSearchFilter(this.value)" placeholder="Filter by Beacon, Title or Occupant..." type="text"/>
+</div>
+<!-- Unit Type Select Filter -->
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+<button class="unit-type-btn active px-3 py-1.5 rounded-md text-xs font-bold bg-primary text-on-primary transition-all" onclick="setFilterType('all', this)" type="button">All Units</button>
+<button class="unit-type-btn px-3 py-1.5 rounded-md text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all" onclick="setFilterType('Penthouse', this)" type="button">Penthouses</button>
+<button class="unit-type-btn px-3 py-1.5 rounded-md text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all" onclick="setFilterType('Villa', this)" type="button">Detached Villas</button>
+<button class="unit-type-btn px-3 py-1.5 rounded-md text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all" onclick="setFilterType('Townhouse', this)" type="button">Townhouses</button>
+</div>
+<!-- Zone Selector -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-low text-xs font-semibold text-on-surface px-3 py-2 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer" id="zoneFilter" onchange="handleZoneChange(this.value)">
+<option value="all">All Zones &amp; Enclaves</option>
+<option value="Zone B">Zone B (Palm Crest)</option>
+<option value="Block C">Block C (Sky Terraces)</option>
+<option value="Baobab Enclave">Baobab Enclave</option>
+<option value="Lotus Heights">Lotus Heights</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+<!-- Tenancy Status -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-low text-xs font-semibold text-on-surface px-3 py-2 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer" id="statusFilter" onchange="handleStatusChange(this.value)">
+<option value="all">All Tenancy Statuses</option>
+<option value="active">Active Leases</option>
+<option value="ending">Ending Soon (Within 12 Mo)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+</div>
+<!-- View Toggle Mode -->
+<div class="flex items-center justify-end gap-1.5 shrink-0">
+<span class="text-xs text-on-surface-variant font-medium hidden sm:inline mr-2">Display:</span>
+<button class="p-2 rounded-lg bg-primary text-on-primary transition-colors" id="viewGridBtn" onclick="toggleViewMode('grid')" title="Bento Grid View">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="p-2 rounded-lg bg-surface text-on-surface-variant hover:text-on-surface transition-colors" id="viewTableBtn" onclick="toggleViewMode('table')" title="Tabular Registry View">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Main Multi-Column Split: Register + Statutory Vault Sidecar -->
+<div class="grid grid-cols-1 2xl:grid-cols-12 gap-8 items-start">
+<!-- Left: Property Register (Grid or Table) (8 Columns) -->
+<div class="2xl:col-span-8 flex flex-col gap-6">
+<!-- Bento Property Cards (Active by default) -->
+<div class="flex flex-col gap-6" id="propertyCardsContainer">
+<!-- Unit 1: Penthouse 02 (Block C) -->
+<article class="property-card bg-surface-container-low rounded-xl p-6 shadow-[0_4px_20px_rgba(46,50,48,0.05)] transition-all hover:shadow-md flex flex-col gap-5 relative" data-status="active" data-unit-type="Penthouse" data-zone="Block C">
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<!-- Property Visual Token -->
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative bg-surface-container shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Luxurious architectural photograph of Penthouse 02 in Block C featuring high floor ceiling to floor glass panoramic windows overlooking Lekki lagoon at golden hour with warm teak wood tones and lush balcony plants, captured in soft editorial morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_wREcr5kZtcLBQD4HuzEj2CcM4SkR3ijrQyo4AVoVgZGo-so9NbJlOEUsitXnOtJH5AK1665crhz99uUVQ_iiWW8sgIwQsLQYOsnqjxmvtT31aKIAJRxHPxSEj4AYvG-dfa9CUbUI9qabTSLcDtiub5f6xVEwBbse_R9yBcbivBbdYeWDOOOasKZg9kDHMIfdfb-h6GC0d7_57T8mWGitC9LWG81TfUkEdeNXCuL2"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-on-surface/85 text-surface-bright">PENTHOUSE</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/15 text-primary">Verified Freehold</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-surface-container text-on-surface-variant">Block C · Sky Tier</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface">Penthouse 02 (Block C)</h3>
+<p class="text-xs text-on-surface-variant font-medium flex items-center gap-2">
+<span class="flex items-center gap-0.5 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">radar</span>
+                    LOT-BKC-002
+                  </span>
+<span>·</span>
+<span>4-Bed Sky Penthouse · 420 m²</span>
+<span>·</span>
+<span>Covered Terraces &amp; Private Lift</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col lg:items-end justify-center">
+<span class="text-[11px] text-on-surface-variant font-medium">Annual Contract Yield</span>
+<span class="font-headline text-2xl font-bold text-primary">₦6,200,000<span class="text-xs font-normal text-on-surface-variant">/yr</span></span>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed/40 px-2 py-0.5 rounded mt-1">Rent Escrow Current</span>
+</div>
+</div>
+<!-- Mid Metadata Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 rounded-xl bg-surface-container">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">verified</span>
+                Statutory Title Deed
+              </span>
+<span class="text-xs font-bold text-on-surface truncate">LAG/LR/9924-B</span>
+<span class="text-[11px] text-on-surface-variant">Gov's Consent (Oct 2019) · Clean Title</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">person_check</span>
+                Occupant &amp; Tenancy
+              </span>
+<span class="text-xs font-bold text-on-surface truncate">Engr. Babatunde Balogun</span>
+<span class="text-[11px] text-primary font-medium">Valid until 31 Dec 2026 (Active)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">electric_meter</span>
+                LoRa STS Smart Sub-Meter
+              </span>
+<span class="text-xs font-mono font-bold text-on-surface">#0421-9981-229</span>
+<span class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Normal · 74.2 kWh balance
+              </span>
+</div>
+</div>
+<!-- Bottom Action Buttons -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">fingerprint</span>
+<span class="font-mono text-[11px] text-secondary">SHA-256: 8f9b...a109</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openDeedModal('LAG/LR/9924-B', 'Penthouse 02 (Block C)', 'Registered Freehold with Gov. Consent')" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">description</span>
+                View Title Deed
+              </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openLeaseModal('LOT-BKC-002', 'Engr. Babatunde Balogun', '₦6.2M', '31 Dec 2026')" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">contract</span>
+                Inspect Lease Deed
+              </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="showHistoryToast('Penthouse 02')" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">build</span>
+                Maintenance Log
+              </button>
+</div>
+</div>
+</article>
+<!-- Unit 2: Villa Lotus 08 (Zone B) -->
+<article class="property-card bg-surface-container-low rounded-xl p-6 shadow-[0_4px_20px_rgba(46,50,48,0.05)] transition-all hover:shadow-md flex flex-col gap-5 relative" data-status="active" data-unit-type="Villa" data-zone="Zone B">
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<!-- Property Visual Token -->
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative bg-surface-container shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Elegant detached modern villa with white stone walls, tropical palm landscaping, serene private swimming pool reflecting daylight, photographed with natural warm architectural aesthetics in high-end Lagos luxury estate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaXD2Tx_9btWxGPmfHc5Vn0WYwvHsGPDAxxDH9h4uK2cGcEAidJVcWp-u0NAU6hgdEPzIKqzmORjQ9gVisSLRFe8hKoHhujMCPKqhqQFEHwSH06w6Iim0s9fdIwMS5cFcLUNgMJ8O4adisIc91JAzyTYk8GnuUVqY7kb-0isHTfiW3gfSKQZuleU1V2ABxlSYa32zY8gRDwHCnTifn0tidHSPI1WoT2_jpnYcNPMwA"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-on-surface/85 text-surface-bright">DETACHED VILLA</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/15 text-primary">Freehold C of O</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-surface-container text-on-surface-variant">Zone B · Palm Crest</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface">Villa Lotus 08 (Zone B)</h3>
+<p class="text-xs text-on-surface-variant font-medium flex items-center gap-2">
+<span class="flex items-center gap-0.5 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">radar</span>
+                    LOT-V08-012
+                  </span>
+<span>·</span>
+<span>5-Bed Luxury Villa · 550 m²</span>
+<span>·</span>
+<span>Private Heated Pool &amp; 4-Car Carport</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col lg:items-end justify-center">
+<span class="text-[11px] text-on-surface-variant font-medium">Annual Contract Yield</span>
+<span class="font-headline text-2xl font-bold text-primary">₦7,500,000<span class="text-xs font-normal text-on-surface-variant">/yr</span></span>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed/40 px-2 py-0.5 rounded mt-1">Escrow Disbursed</span>
+</div>
+</div>
+<!-- Mid Metadata Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 rounded-xl bg-surface-container">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">verified</span>
+                Statutory Certificate of Occupancy
+              </span>
+<span class="text-xs font-bold text-on-surface truncate">LSLB/ETI/2018/883</span>
+<span class="text-[11px] text-on-surface-variant">Eti-Osa Land Registry · Certified Unencumbered</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">person_check</span>
+                Occupant &amp; Tenancy
+              </span>
+<span class="text-xs font-bold text-on-surface truncate">Alh. Mustapha Danjuma</span>
+<span class="text-[11px] text-primary font-medium">Valid until Feb 2027 (Active)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">electric_meter</span>
+                LoRa STS Smart Sub-Meter
+              </span>
+<span class="text-xs font-mono font-bold text-on-surface">#0421-8843-110</span>
+<span class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Normal · 112.8 kWh balance
+              </span>
+</div>
+</div>
+<!-- Bottom Action Buttons -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">fingerprint</span>
+<span class="font-mono text-[11px] text-secondary">SHA-256: e44b...cc31</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openDeedModal('LSLB/ETI/2018/883', 'Villa Lotus 08 (Zone B)', 'State Governor Certificate of Occupancy')" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">description</span>
+                View Title Deed
+              </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openLeaseModal('LOT-V08-012', 'Alh. Mustapha Danjuma', '₦7.5M', 'Feb 2027')" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">contract</span>
+                Inspect Lease Deed
+              </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="showHistoryToast('Villa Lotus 08')" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">build</span>
+                Maintenance Log
+              </button>
+</div>
+</div>
+</article>
+<!-- Unit 3: Apartment 4B (Lotus Heights) -->
+<article class="property-card bg-surface-container-low rounded-xl p-6 shadow-[0_4px_20px_rgba(46,50,48,0.05)] transition-all hover:shadow-md flex flex-col gap-5 relative" data-status="ending" data-unit-type="Penthouse" data-zone="Lotus Heights">
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<!-- Property Visual Token -->
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative bg-surface-container shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Warm modern apartment living area with rich terracotta and earthy tones, floor-to-ceiling windows showing Lagos skyline, minimal Scandinavian-African fusion furniture in soft natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVY9Xk58-w3D1VTtd_AR5nfUjbb4adcOMlt6KWSo-7tQcfe8DKkMQg9cWRVJK_MIgLM5hAQmtSHHWAKGOV9mU9ui8puCMypky-NkPwri5d_ldMm0VvgJqTxoWgr2pYOtGAf4QGwCqDYHHlW31LP4BNam6fsUyNRBHI5Opj7YzT53KkQuvxWYVZWY3jqDbim2xTsO9YgITLpYTfeAAFJmi46RaAaOIr3UGfMcNdkJyn"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-on-surface/85 text-surface-bright">EXECUTIVE SUITE</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container">99-Yr Sublease</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-surface-container text-on-surface-variant">Lotus Heights · Floor 4</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface">Apartment 4B (Lotus Heights)</h3>
+<p class="text-xs text-on-surface-variant font-medium flex items-center gap-2">
+<span class="flex items-center gap-0.5 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">radar</span>
+                    LOT-A4B-108
+                  </span>
+<span>·</span>
+<span>3-Bed Executive Suite · 220 m²</span>
+<span>·</span>
+<span>Bespoke Fitted Kitchen &amp; Storage</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col lg:items-end justify-center">
+<span class="text-[11px] text-on-surface-variant font-medium">Annual Contract Yield</span>
+<span class="font-headline text-2xl font-bold text-primary">₦5,200,000<span class="text-xs font-normal text-on-surface-variant">/yr</span></span>
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-fixed/60 px-2 py-0.5 rounded mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                Renewal Notice in 90 Days
+              </span>
+</div>
+</div>
+<!-- Mid Metadata Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 rounded-xl bg-surface-container">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">verified</span>
+                Registered Sublease
+              </span>
+<span class="text-xs font-bold text-on-surface truncate">LAG/LR/6190-Z</span>
+<span class="text-[11px] text-on-surface-variant">Head Lease 99 Years (Exp. 2112)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">person_check</span>
+                Occupant &amp; Tenancy
+              </span>
+<span class="text-xs font-bold text-on-surface truncate">Dr. Folashade Coker</span>
+<span class="text-[11px] text-tertiary font-medium">Expires 30 Nov 2025 (Ending Soon)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">electric_meter</span>
+                LoRa STS Smart Sub-Meter
+              </span>
+<span class="text-xs font-mono font-bold text-on-surface">#0421-3312-581</span>
+<span class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Normal · 45.0 kWh balance
+              </span>
+</div>
+</div>
+<!-- Bottom Action Buttons -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">fingerprint</span>
+<span class="font-mono text-[11px] text-secondary">SHA-256: 3c2a...f712</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openDeedModal('LAG/LR/6190-Z', 'Apartment 4B (Lotus Heights)', 'Registered Sublease 99-Year Deed')" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">description</span>
+                View Title Deed
+              </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openLeaseModal('LOT-A4B-108', 'Dr. Folashade Coker', '₦5.2M', '30 Nov 2025')" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">contract</span>
+                Inspect Lease Deed
+              </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="showHistoryToast('Apartment 4B')" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">build</span>
+                Maintenance Log
+              </button>
+</div>
+</div>
+</article>
+<!-- Unit 4: Townhouse 11 (Baobab Enclave) -->
+<article class="property-card bg-surface-container-low rounded-xl p-6 shadow-[0_4px_20px_rgba(46,50,48,0.05)] transition-all hover:shadow-md flex flex-col gap-5 relative" data-status="active" data-unit-type="Townhouse" data-zone="Baobab Enclave">
+<div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<!-- Property Visual Token -->
+<div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative bg-surface-container shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Contemporary multi-level luxury townhouse facade with natural stone claddings, manicured private perimeter garden, warm external recessed downlights, tropical foliage framing the veranda" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-_ab_5Ysp4dKlyfcxPrhoBGh0EVhc5o39urgL1-hHKXI7cUk8fBNc-RdFyOKP9wllO54w2eOJ90zY2g4skCglQawNMITzEYcyHNAmdujAAH2rYr8oVL346ZDmDMfDbQI8nsXnN-KGpFD_wMcJHRx3r2pjNa--FEDm__X7ETm42Q1LlwI48Wj2GrZxLEm96akyflY4jnZc8czImex1vFgLLXMgQNLumviCDCUHh1ne"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-on-surface/85 text-surface-bright">TOWNHOUSE</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/15 text-primary">Deed of Conveyance</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-surface-container text-on-surface-variant">Baobab Enclave · Prime</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface">Townhouse 11 (Baobab Enclave)</h3>
+<p class="text-xs text-on-surface-variant font-medium flex items-center gap-2">
+<span class="flex items-center gap-0.5 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">radar</span>
+                    LOT-TH11-094
+                  </span>
+<span>·</span>
+<span>4-Bed Luxury Townhouse with BQ · 650 m²</span>
+<span>·</span>
+<span>Private Zen Garden &amp; Double Garage</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col lg:items-end justify-center">
+<span class="text-[11px] text-on-surface-variant font-medium">Annual Contract Yield</span>
+<span class="font-headline text-2xl font-bold text-primary">₦13,500,000<span class="text-xs font-normal text-on-surface-variant">/yr</span></span>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed/40 px-2 py-0.5 rounded mt-1">Multi-Year Upfront</span>
+</div>
+</div>
+<!-- Mid Metadata Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 rounded-xl bg-surface-container">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">verified</span>
+                Statutory Deed of Conveyance
+              </span>
+<span class="text-xs font-bold text-on-surface truncate">RC-88219 (Lagos Cadastre)</span>
+<span class="text-[11px] text-on-surface-variant">Gazetted Layout · Pure Sovereign Root</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">person_check</span>
+                Occupant &amp; Tenancy
+              </span>
+<span class="text-xs font-bold text-on-surface truncate">Kester &amp; Maria Monye</span>
+<span class="text-[11px] text-primary font-medium">Valid until Jul 2028 (Multi-Year)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-secondary tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">electric_meter</span>
+                LoRa STS Smart Sub-Meter
+              </span>
+<span class="text-xs font-mono font-bold text-on-surface">#0421-7729-904</span>
+<span class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Normal · 198.4 kWh balance
+              </span>
+</div>
+</div>
+<!-- Bottom Action Buttons -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">fingerprint</span>
+<span class="font-mono text-[11px] text-secondary">SHA-256: 7d11...bb56</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openDeedModal('RC-88219', 'Townhouse 11 (Baobab Enclave)', 'Perpetual Deed of Conveyance')" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">description</span>
+                View Title Deed
+              </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="openLeaseModal('LOT-TH11-094', 'Kester &amp; Maria Monye', '₦13.5M', 'Jul 2028')" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">contract</span>
+                Inspect Lease Deed
+              </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high transition-all text-xs font-semibold shadow-sm" onclick="showHistoryToast('Townhouse 11')" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">build</span>
+                Maintenance Log
+              </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Tabular Registry Alternative View (Hidden initially) -->
+<div class="hidden overflow-hidden rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.05)]" id="propertyTableContainer">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant uppercase text-[10px] tracking-wider font-bold">
+<th class="py-3.5 px-4">Beacon &amp; Unit</th>
+<th class="py-3.5 px-4">Title Deed Reference</th>
+<th class="py-3.5 px-4">Area</th>
+<th class="py-3.5 px-4">Occupant</th>
+<th class="py-3.5 px-4">Annual Rent</th>
+<th class="py-3.5 px-4">STS Meter</th>
+<th class="py-3.5 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface">
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-4 font-semibold">
+<div class="font-headline text-sm font-bold text-on-surface">Penthouse 02</div>
+<span class="text-[11px] font-mono text-tertiary">LOT-BKC-002 (Block C)</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-primary">LAG/LR/9924-B</div>
+<div class="text-[10px] text-on-surface-variant">Gov Consent 2019</div>
+</td>
+<td class="py-4 px-4">420 m²</td>
+<td class="py-4 px-4">
+<div class="font-bold">Engr. Babatunde Balogun</div>
+<span class="text-[10px] text-primary">Exp: 31 Dec 2026</span>
+</td>
+<td class="py-4 px-4 font-bold text-primary">₦6,200,000</td>
+<td class="py-4 px-4 font-mono text-[11px]">#0421-9981-229</td>
+<td class="py-4 px-4 text-right">
+<button class="px-2.5 py-1 rounded bg-surface hover:bg-surface-container text-xs font-semibold" onclick="openDeedModal('LAG/LR/9924-B', 'Penthouse 02', 'Gov Consent Freehold')" type="button">Deed</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-4 font-semibold">
+<div class="font-headline text-sm font-bold text-on-surface">Villa Lotus 08</div>
+<span class="text-[11px] font-mono text-tertiary">LOT-V08-012 (Zone B)</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-primary">LSLB/ETI/2018/883</div>
+<div class="text-[10px] text-on-surface-variant">C of O Freehold</div>
+</td>
+<td class="py-4 px-4">550 m²</td>
+<td class="py-4 px-4">
+<div class="font-bold">Alh. Mustapha Danjuma</div>
+<span class="text-[10px] text-primary">Exp: Feb 2027</span>
+</td>
+<td class="py-4 px-4 font-bold text-primary">₦7,500,000</td>
+<td class="py-4 px-4 font-mono text-[11px]">#0421-8843-110</td>
+<td class="py-4 px-4 text-right">
+<button class="px-2.5 py-1 rounded bg-surface hover:bg-surface-container text-xs font-semibold" onclick="openDeedModal('LSLB/ETI/2018/883', 'Villa Lotus 08', 'C of O Freehold')" type="button">Deed</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-4 font-semibold">
+<div class="font-headline text-sm font-bold text-on-surface">Apartment 4B</div>
+<span class="text-[11px] font-mono text-tertiary">LOT-A4B-108 (Lotus Hts)</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-tertiary">LAG/LR/6190-Z</div>
+<div class="text-[10px] text-on-surface-variant">99-Yr Sublease</div>
+</td>
+<td class="py-4 px-4">220 m²</td>
+<td class="py-4 px-4">
+<div class="font-bold">Dr. Folashade Coker</div>
+<span class="text-[10px] text-tertiary">Exp: 30 Nov 2025</span>
+</td>
+<td class="py-4 px-4 font-bold text-primary">₦5,200,000</td>
+<td class="py-4 px-4 font-mono text-[11px]">#0421-3312-581</td>
+<td class="py-4 px-4 text-right">
+<button class="px-2.5 py-1 rounded bg-surface hover:bg-surface-container text-xs font-semibold" onclick="openDeedModal('LAG/LR/6190-Z', 'Apartment 4B', 'Sublease 99-Year')" type="button">Deed</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-4 font-semibold">
+<div class="font-headline text-sm font-bold text-on-surface">Townhouse 11</div>
+<span class="text-[11px] font-mono text-tertiary">LOT-TH11-094 (Baobab)</span>
+</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-primary">RC-88219</div>
+<div class="text-[10px] text-on-surface-variant">Deed of Conveyance</div>
+</td>
+<td class="py-4 px-4">650 m²</td>
+<td class="py-4 px-4">
+<div class="font-bold">Kester &amp; Maria Monye</div>
+<span class="text-[10px] text-primary">Exp: Jul 2028</span>
+</td>
+<td class="py-4 px-4 font-bold text-primary">₦13,500,000</td>
+<td class="py-4 px-4 font-mono text-[11px]">#0421-7729-904</td>
+<td class="py-4 px-4 text-right">
+<button class="px-2.5 py-1 rounded bg-surface hover:bg-surface-container text-xs font-semibold" onclick="openDeedModal('RC-88219', 'Townhouse 11', 'Deed of Conveyance')" type="button">Deed</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Sidecar Panel: Statutory Land Registry & RTK Validation (4 Columns) -->
+<div class="2xl:col-span-4 flex flex-col gap-6">
+<!-- Alausa Lands Bureau Live Sync Widget -->
+<div class="p-6 rounded-xl bg-surface-container-low flex flex-col gap-4 shadow-[0_4px_20px_rgba(46,50,48,0.04)] relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-sm text-on-surface">Statutory Land Registry Sync</h4>
+<p class="text-[10px] text-on-surface-variant">Lagos State Lands Bureau (Alausa)</p>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-primary" title="Real-time synchronized"></span>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant font-medium">Last Synchronized:</span>
+<span class="font-bold text-on-surface">Today, 08:42 WAT</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant font-medium">Title Encumbrances / Lis Pendens:</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-on-primary">ZERO CAVEATS</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant font-medium">Land Use Charge (2025):</span>
+<span class="font-bold text-primary">Fully Settled</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+          Alausa Central Registry electronic gateway confirms that all 4 titles hold undisputed root, clean cadastral records, and clear statutory Governor's consents.
+        </p>
+<button class="w-full py-2.5 px-3 rounded-lg bg-surface text-on-surface hover:bg-surface-container text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm" onclick="triggerLandsBureauRecheck(this)" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+<span>Force Alausa Registry Checksum</span>
+</button>
+</div>
+<!-- Cadastral Survey Beacon RTK Validation -->
+<div class="p-6 rounded-xl bg-surface-container-low flex flex-col gap-4 shadow-[0_4px_20px_rgba(46,50,48,0.04)]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-tertiary/15 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">satellite_alt</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-sm text-on-surface">Cadastral Survey Beacon RTK</h4>
+<p class="text-[10px] text-on-surface-variant">Real-Time Kinematic Geolocation</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed/40 px-2 py-0.5 rounded">Fixed RTK</span>
+</div>
+<!-- Beacon Status Mini-List -->
+<div class="space-y-2.5">
+<div class="p-3 rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">LOT-BKC-002 (Beacon 002-A)</span>
+<span class="text-[10px] font-mono text-on-surface-variant">6.4429° N, 3.4751° E · ±2mm</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">gps_fixed</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">LOT-V08-012 (Beacon 012-P)</span>
+<span class="text-[10px] font-mono text-on-surface-variant">6.4418° N, 3.4764° E · ±1mm</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">gps_fixed</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">LOT-A4B-108 (Beacon 108-H)</span>
+<span class="text-[10px] font-mono text-on-surface-variant">6.4435° N, 3.4739° E · ±3mm</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">gps_fixed</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">LOT-TH11-094 (Beacon 094-B)</span>
+<span class="text-[10px] font-mono text-on-surface-variant">6.4402° N, 3.4782° E · ±1mm</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">gps_fixed</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant px-1">
+<span class="flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">done_all</span>
+            Lagos State CoGo Datum Checked
+          </span>
+<span class="font-bold text-on-surface">Minna / UTM 31N</span>
+</div>
+</div>
+<!-- Encrypted Digital Deed Vault -->
+<div class="p-6 rounded-xl bg-surface-container flex flex-col gap-4 shadow-[0_4px_20px_rgba(46,50,48,0.04)]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-sm text-on-surface">Digital Deed Vault</h4>
+<p class="text-[10px] text-on-surface-variant">Sovereign Cryptographic Custody</p>
+</div>
+</div>
+<span class="text-[10px] font-mono font-bold text-tertiary">SHA-256</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+          High-resolution statutory documents sealed on cold IPFS with verified sovereign cryptographic hashes. Download authenticated PDF envelopes with digital wax seals.
+        </p>
+<div class="flex flex-col gap-2">
+<button class="flex items-center justify-between p-2.5 rounded-lg bg-surface hover:bg-surface-container-high transition-colors text-xs" onclick="downloadSecureDeed('LAG/LR/9924-B')" type="button">
+<span class="flex items-center gap-2 text-on-surface font-semibold truncate">
+<span class="material-symbols-outlined text-tertiary text-[17px]">picture_as_pdf</span>
+<span>LAG_LR_9924B_GovConsent.pdf</span>
+</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">download</span>
+</button>
+<button class="flex items-center justify-between p-2.5 rounded-lg bg-surface hover:bg-surface-container-high transition-colors text-xs" onclick="downloadSecureDeed('LSLB/ETI/2018/883')" type="button">
+<span class="flex items-center gap-2 text-on-surface font-semibold truncate">
+<span class="material-symbols-outlined text-tertiary text-[17px]">picture_as_pdf</span>
+<span>LSLB_ETI_2018_883_CofO.pdf</span>
+</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">download</span>
+</button>
+<button class="flex items-center justify-between p-2.5 rounded-lg bg-surface hover:bg-surface-container-high transition-colors text-xs" onclick="downloadSecureDeed('RC-88219')" type="button">
+<span class="flex items-center gap-2 text-on-surface font-semibold truncate">
+<span class="material-symbols-outlined text-tertiary text-[17px]">picture_as_pdf</span>
+<span>RC_88219_ConveyanceDeed.pdf</span>
+</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">download</span>
+</button>
+</div>
+<div class="pt-2 border-t-0 flex items-center justify-between">
+<span class="text-[11px] text-on-surface-variant">Sovereign Key: Adebayo-Adeleke-RSA4096</span>
+<span class="text-[10px] font-bold text-primary uppercase">Hardened</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Modal for Title Deeds inspection -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden items-center justify-center p-4" id="deedModal">
+<div class="bg-surface rounded-xl max-w-xl w-full p-6 shadow-2xl flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Statutory Instrument</span>
+<h3 class="font-headline text-lg font-bold text-on-surface leading-tight" id="modalDeedTitle">Title Deed Record</h3>
+</div>
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface" onclick="closeDeedModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Registry Folio Ref:</span>
+<span class="font-mono font-bold text-on-surface" id="modalDeedRef">LAG/LR/9924-B</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Classification:</span>
+<span class="font-semibold text-primary" id="modalDeedClass">Registered Freehold</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Survey Beacon Verification:</span>
+<span class="font-semibold text-on-surface">RTK Checked · In Contiguity</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Registry Hash Checksum:</span>
+<span class="font-mono text-[10px] text-tertiary">91a87e2b...f82a47e</span>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[24px]">security</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+          This digital extract carries Lagos Land Registry electronic signature timestamped with the Permanent Secretary's delegated seal.
+        </p>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-xs font-semibold hover:bg-surface-container-high transition-colors" onclick="closeDeedModal()" type="button">
+          Dismiss
+        </button>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:opacity-95 transition-all shadow-sm" onclick="downloadMockDeed()" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+          Download Verified PDF
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive Modal for Lease Inspection -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden items-center justify-center p-4" id="leaseModal">
+<div class="bg-surface rounded-xl max-w-xl w-full p-6 shadow-2xl flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary/15 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">handshake</span>
+</div>
+<div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Active Covenant</span>
+<h3 class="font-headline text-lg font-bold text-on-surface leading-tight" id="modalLeaseTitle">Tenancy Addendum</h3>
+</div>
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface" onclick="closeLeaseModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Tenancy Holder:</span>
+<span class="font-bold text-on-surface" id="modalLeaseTenant">--</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Contract Rent:</span>
+<span class="font-bold text-primary" id="modalLeaseRate">--</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Lease Expiry:</span>
+<span class="font-semibold text-on-surface" id="modalLeaseExpiry">--</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Cautionary Escrow Deposit:</span>
+<span class="font-bold text-on-surface">10% Verified in Sovereign Vault</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-xs font-semibold hover:bg-surface-container-high transition-colors" onclick="closeLeaseModal()" type="button">
+          Close Window
+        </button>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:opacity-95 transition-all shadow-sm" onclick="showHistoryToast('Lease Deed download initiated')" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+          Export Tenancy Dossier
+        </button>
+</div>
+</div>
+</div>
+<!-- Toast Notification element -->
+<div class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transition-opacity duration-300 opacity-0 pointer-events-none" id="actionToast">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" id="toastIcon">check_circle</span>
+<span class="text-xs font-medium" id="toastMessage">Action completed successfully</span>
+</div>
+</div>
+<script>
+  // Simple state management for filtering and interactive views
+  let currentTypeFilter = 'all';
+  let currentZoneFilter = 'all';
+  let currentStatusFilter = 'all';
+  let currentSearchQuery = '';
+
+  function setFilterType(type, buttonEl) {
+    currentTypeFilter = type;
+    document.querySelectorAll('.unit-type-btn').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+      btn.classList.add('text-on-surface-variant', 'font-semibold');
+    });
+    buttonEl.classList.remove('text-on-surface-variant');
+    buttonEl.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+    applyFilters();
+  }
+
+  function handleZoneChange(zone) {
+    currentZoneFilter = zone;
+    applyFilters();
+  }
+
+  function handleStatusChange(status) {
+    currentStatusFilter = status;
+    applyFilters();
+  }
+
+  function handleSearchFilter(query) {
+    currentSearchQuery = query.toLowerCase().trim();
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const cards = document.querySelectorAll('.property-card');
+    cards.forEach(card => {
+      const type = card.getAttribute('data-unit-type');
+      const zone = card.getAttribute('data-zone');
+      const status = card.getAttribute('data-status');
+      const text = card.textContent.toLowerCase();
+
+      const matchesType = (currentTypeFilter === 'all' || type === currentTypeFilter);
+      const matchesZone = (currentZoneFilter === 'all' || zone === currentZoneFilter);
+      const matchesStatus = (currentStatusFilter === 'all' || status === currentStatusFilter);
+      const matchesSearch = (!currentSearchQuery || text.includes(currentSearchQuery));
+
+      if (matchesType && matchesZone && matchesStatus && matchesSearch) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function toggleViewMode(mode) {
+    const gridEl = document.getElementById('propertyCardsContainer');
+    const tableEl = document.getElementById('propertyTableContainer');
+    const gridBtn = document.getElementById('viewGridBtn');
+    const tableBtn = document.getElementById('viewTableBtn');
+
+    if (mode === 'grid') {
+      gridEl.classList.remove('hidden');
+      tableEl.classList.add('hidden');
+      gridBtn.classList.add('bg-primary', 'text-on-primary');
+      gridBtn.classList.remove('bg-surface', 'text-on-surface-variant');
+      tableBtn.classList.add('bg-surface', 'text-on-surface-variant');
+      tableBtn.classList.remove('bg-primary', 'text-on-primary');
+    } else {
+      gridEl.classList.add('hidden');
+      tableEl.classList.remove('hidden');
+      tableBtn.classList.add('bg-primary', 'text-on-primary');
+      tableBtn.classList.remove('bg-surface', 'text-on-surface-variant');
+      gridBtn.classList.add('bg-surface', 'text-on-surface-variant');
+      gridBtn.classList.remove('bg-primary', 'text-on-primary');
+    }
+  }
+
+  function openDeedModal(ref, title, classification) {
+    document.getElementById('modalDeedRef').textContent = ref;
+    document.getElementById('modalDeedTitle').textContent = title || 'Title Deed Record';
+    document.getElementById('modalDeedClass').textContent = classification || 'Registered Sovereign Asset';
+    const modal = document.getElementById('deedModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeDeedModal() {
+    const modal = document.getElementById('deedModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function openLeaseModal(beacon, occupant, rate, expiry) {
+    document.getElementById('modalLeaseTitle').textContent = 'Tenancy Covenant · ' + beacon;
+    document.getElementById('modalLeaseTenant').textContent = occupant;
+    document.getElementById('modalLeaseRate').textContent = rate + ' per annum';
+    document.getElementById('modalLeaseExpiry').textContent = expiry;
+    const modal = document.getElementById('leaseModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeLeaseModal() {
+    const modal = document.getElementById('leaseModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function downloadSecureDeed(ref) {
+    showToast('Securely verifying SHA-256 and initiating download for ' + ref + '...');
+  }
+
+  function downloadMockDeed() {
+    closeDeedModal();
+    showToast('Vault certified PDF document downloaded with Alausa seal.');
+  }
+
+  function triggerLandsBureauRecheck(btn) {
+    const oldText = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin text-primary">progress_activity</span><span>Contacting Alausa Gateway...</span>';
+    setTimeout(() => {
+      btn.innerHTML = oldText;
+      showToast('Alausa Central Register verified: Zero caveats, 100% good root of title.');
+    }, 1200);
+  }
+
+  function triggerBeaconSurveyValidation() {
+    showToast('RTK satellite ping broadcast to 4 cadastral beacons: All coordinates within ±2mm tolerance.');
+  }
+
+  function showHistoryToast(unitName) {
+    showToast('Maintenance ledger pulled for ' + unitName + ': 0 overdue service orders.');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('actionToast');
+    const msgEl = document.getElementById('toastMessage');
+    msgEl.textContent = msg;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 3800);
+  }
+</script></main></div></body></html>

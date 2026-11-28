@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-lowest":"#ffffff","on-surface-variant":"#4a4e4a","secondary":"#6b6358","surface-container-highest":"#e4e0d8","on-tertiary":"#ffffff","on-secondary-container":"#5e5548","surface-tint":"#4a7c59","tertiary-fixed-dim":"#dcc48e","inverse-primary":"#8ecf9e","on-primary-container":"#d8f0de","on-error-container":"#690005","on-primary-fixed":"#002110","surface-container":"#f0ece4","on-primary-fixed-variant":"#2a6038","error-container":"#ffdad8","error":"#b83230","outline-variant":"#c4c8bc","inverse-on-surface":"#f5f0e8","primary-fixed-dim":"#8ecf9e","on-tertiary-fixed":"#221a05","primary-fixed":"#c8e8d0","surface":"#faf6f0","inverse-surface":"#2e3230","on-surface":"#2e3230","tertiary":"#705c30","on-tertiary-fixed-variant":"#554020","on-primary":"#ffffff","on-background":"#2e3230","secondary-container":"#f0e8db","primary-container":"#78a886","background":"#faf6f0","on-secondary-fixed":"#1e1a13","tertiary-fixed":"#f8e0a8","outline":"#74796e","primary":"#4a7c59","secondary-fixed-dim":"#d4ccbf","on-secondary-fixed-variant":"#4a4538","on-error":"#ffffff","surface-variant":"#e4e0d8","on-secondary":"#ffffff","secondary-fixed":"#f0e8db","on-tertiary-container":"#554020","surface-bright":"#faf6f0","surface-container-high":"#eae6de","tertiary-container":"#c4a66a","surface-container-low":"#f5f1ea","surface-dim":"#dbd7cf"},borderRadius:{DEFAULT:"0.5rem",lg:"1rem",xl:"1.5rem",full:"9999px"},spacing:{},fontFamily:{headline:["Literata"],display:["Literata"],body:["Nunito Sans"],label:["Nunito Sans"]},fontSize:{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(46,50,48,0.06)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="p-6 pb-4"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[20px]">account_balance</span></div><div><div class="font-headline font-bold text-sm tracking-tight text-on-surface leading-tight">LANCON TREASURY</div><div class="text-[11px] font-semibold tracking-wider text-secondary uppercase">Finance Suite v2.4</div></div></div><div class="mt-4 px-3 py-2 rounded-lg bg-surface-container flex items-center justify-between"><div class="flex items-center gap-2 overflow-hidden"><span class="w-2 h-2 rounded-full bg-primary flex-shrink-0"></span><span class="text-xs font-semibold text-on-surface truncate">Palm Crest (Lekki Ph 1)</span></div><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container uppercase tracking-wider">Active</span></div></div><div class="px-4 py-2"><div class="text-[10px] font-bold text-outline uppercase tracking-wider px-3 mb-2">Institutional Books</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="treasury-sub-ledgers" href="#"><span class="material-symbols-outlined text-[19px]">account_balance_wallet</span><span>Treasury &amp; Sub-Ledgers</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="payout-approvals-governance" href="#"><span class="material-symbols-outlined text-[19px]">verified_user</span><span>Payout Approvals &amp; Governance</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="levies-invoice-engine" href="#"><span class="material-symbols-outlined text-[19px]">receipt_long</span><span>Levies &amp; Invoice Engine</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="bank-reconciliation-audits" href="#"><span class="material-symbols-outlined text-[19px]">sync_alt</span><span>Bank Reconciliation &amp; Audits</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="budgets-expense-requests" href="#"><span class="material-symbols-outlined text-[19px]">request_quote</span><span>Budgets &amp; Expense Requests</span></a></nav></div></div><div class="p-4 m-3 rounded-xl bg-surface-container-high"><div class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[20px] mt-0.5">shield</span><div><div class="text-xs font-bold text-on-surface leading-snug">Statutory Compliance</div><div class="text-[11px] text-on-surface-variant leading-tight mt-0.5">CBN Escrow Trust Framework &amp; NDPA 2023 certified cryptographic audit log.</div><div class="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-tertiary bg-secondary-container px-2 py-0.5 rounded"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>System Certified</div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-4 flex-1 max-w-xl"><div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-xs font-semibold text-on-surface flex-shrink-0 shadow-sm"><span class="material-symbols-outlined text-primary text-[18px]">apartment</span><span>Palm Crest Residences (Lekki Ph 1)</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">expand_more</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full bg-surface-container-low pl-9 pr-4 py-1.5 text-xs text-on-surface placeholder:text-outline rounded-lg focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search transactions, vouchers, accounts, audits..." type="text"/></div></div><div class="flex items-center gap-5"><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs"><div class="flex items-center gap-1.5 text-primary font-semibold"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span>Dual-Entry Sync · Balanced</span></div><span class="text-outline-variant">|</span><div class="flex items-center gap-1 text-tertiary font-semibold"><span class="material-symbols-outlined text-[15px]">lock</span><span>Audit Seal Active</span></div></div><div class="relative flex items-center"><button class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><span class="absolute 0.5 top-0.5 right-0.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span></div><div class="h-7 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-3"><div class="text-right"><div class="text-xs font-bold text-on-surface leading-tight">Dr. Olumide Bakare</div><div class="text-[11px] text-on-surface-variant leading-tight">Head of Treasury &amp; Comptroller</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface px-8"><div class="flex flex-col w-full pb-16 space-y-8">
+<!-- Command Header -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-6">
+<div class="space-y-1.5 max-w-3xl">
+<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+        Fiscal Ledger ID: PCR-LG-2025-V4
+      </div>
+<h1 class="text-3xl lg:text-4xl font-headline font-bold text-on-surface tracking-tight leading-none">
+        Estate Treasury &amp; Collections Command
+      </h1>
+<p class="text-sm text-on-surface-variant font-medium leading-relaxed">
+        Real-time double-entry sub-ledgers, liquidity reserves, and segregated escrow funds under Palm Crest Estate Board stewardship.
+      </p>
+</div>
+<!-- Actions -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container text-xs font-bold text-on-surface hover:bg-surface-container-high transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+        Export Ledger (.CSV)
+      </button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary-container text-xs font-bold text-tertiary hover:bg-surface-container-high transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_saved_locally</span>
+        Trigger Autonomous Sweep
+      </button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-xs font-bold text-on-primary hover:opacity-95 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">outbound</span>
+        Request Disbursement
+      </button>
+</div>
+</section>
+<!-- Top Financial KPIs (4 Cards) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<!-- KPI 1 -->
+<div class="relative overflow-hidden bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface-variant tracking-wider uppercase">Total Liquid Treasury</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-2xl font-headline font-bold text-on-surface">₦84,920,000<span class="text-base font-normal text-secondary">.00</span></div>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-primary bg-primary-fixed/40 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>12.4% MoM
+          </span>
+<span class="text-[11px] text-secondary">100% Backed (DVA Vaults)</span>
+</div>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<!-- KPI 2 -->
+<div class="relative overflow-hidden bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface-variant tracking-wider uppercase">Q4 Collections Realized</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-2xl font-headline font-bold text-on-surface">₦58,400,000<span class="text-base font-normal text-secondary">.00</span></div>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-tertiary bg-secondary-container px-2 py-0.5 rounded-full">
+            94.2% Rate
+          </span>
+<span class="text-[11px] text-secondary">234 of 248 units clear</span>
+</div>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-tertiary/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<!-- KPI 3 -->
+<div class="relative overflow-hidden bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface-variant tracking-wider uppercase">Sinking Fund Reserve</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">assured_workload</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-2xl font-headline font-bold text-on-surface">₦18,250,000<span class="text-base font-normal text-secondary">.00</span></div>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary bg-primary-fixed/40 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Protected
+          </span>
+<span class="text-[11px] text-secondary">15% statutory retention</span>
+</div>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
+</div>
+<!-- KPI 4 -->
+<div class="relative overflow-hidden bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface-variant tracking-wider uppercase">Pending Payables</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="text-2xl font-headline font-bold text-on-surface">₦8,270,000<span class="text-base font-normal text-secondary">.00</span></div>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full">
+            5 Outflows
+          </span>
+<span class="text-[11px] text-secondary">Awaiting Dual-Key</span>
+</div>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-surface-variant/40 rounded-full blur-xl pointer-events-none"></div>
+</div>
+</section>
+<!-- Segregated Sub-Ledgers Grid (4 Cards with Visual Health Rings) -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-lg font-headline font-bold text-on-surface">Segregated Logical Sub-Ledgers</h2>
+<p class="text-xs text-on-surface-variant">Statutory ring-fenced bank accounts synced via CBN Nominee Escrow Directives</p>
+</div>
+<div class="flex items-center gap-1 text-xs text-secondary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>All 4 Vaults Synchronized</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+<!-- Sub-Ledger 1 -->
+<div class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold text-primary bg-primary-fixed/50 px-2 py-0.5 rounded">LEDGER 01</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Active Liquid
+            </span>
+</div>
+<h3 class="mt-3 font-headline font-semibold text-base text-on-surface leading-snug">Estate Service Charge &amp; Operations</h3>
+<p class="mt-1 text-xs text-on-surface-variant leading-relaxed">Security deployment, refuse disposal, grounds upkeep, communal water treatment.</p>
+</div>
+<div class="mt-6 pt-5 border-t border-surface-container-highest/60 flex items-center justify-between">
+<div>
+<div class="text-[11px] font-medium text-secondary uppercase">Available Balance</div>
+<div class="text-lg font-headline font-bold text-on-surface">₦42,150,000</div>
+</div>
+<!-- Health Progress Ring SVG (82% liquid health) -->
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="82, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-on-surface">82%</span>
+</div>
+</div>
+</div>
+<!-- Sub-Ledger 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold text-tertiary bg-secondary-container px-2 py-0.5 rounded">LEDGER 02</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-tertiary">
+<span class="material-symbols-outlined text-[13px]">lock</span>Protected Vault
+            </span>
+</div>
+<h3 class="mt-3 font-headline font-semibold text-base text-on-surface leading-snug">Capital Replacement &amp; Sinking Reserve</h3>
+<p class="mt-1 text-xs text-on-surface-variant leading-relaxed">HVAC, sub-station transformers, 500kVA CAT generator overhauls &amp; roof restorations.</p>
+</div>
+<div class="mt-6 pt-5 border-t border-surface-container-highest/60 flex items-center justify-between">
+<div>
+<div class="text-[11px] font-medium text-secondary uppercase">Available Balance</div>
+<div class="text-lg font-headline font-bold text-on-surface">₦18,250,000</div>
+</div>
+<!-- Health Progress Ring SVG (95% target adherence) -->
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="95, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-on-surface">95%</span>
+</div>
+</div>
+</div>
+<!-- Sub-Ledger 3 -->
+<div class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold text-primary bg-primary-fixed/50 px-2 py-0.5 rounded">LEDGER 03</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Real-Time Flow
+            </span>
+</div>
+<h3 class="mt-3 font-headline font-semibold text-base text-on-surface leading-snug">Utility Vending &amp; STS Clearing Pool</h3>
+<p class="mt-1 text-xs text-on-surface-variant leading-relaxed">Automated pre-paid STS smart meter token settlements &amp; bulk diesel allocation credit.</p>
+</div>
+<div class="mt-6 pt-5 border-t border-surface-container-highest/60 flex items-center justify-between">
+<div>
+<div class="text-[11px] font-medium text-secondary uppercase">Available Balance</div>
+<div class="text-lg font-headline font-bold text-on-surface">₦14,820,000</div>
+</div>
+<!-- Health Progress Ring SVG (68% turnover) -->
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="68, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-on-surface">68%</span>
+</div>
+</div>
+</div>
+<!-- Sub-Ledger 4 -->
+<div class="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold text-secondary bg-surface-container-highest px-2 py-0.5 rounded">LEDGER 04</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-secondary">
+<span class="material-symbols-outlined text-[13px]">shield</span>Escrow Hold
+            </span>
+</div>
+<h3 class="mt-3 font-headline font-semibold text-base text-on-surface leading-snug">Facility Surcharge &amp; Resident Escrow</h3>
+<p class="mt-1 text-xs text-on-surface-variant leading-relaxed">Clubhouse and banquet deposits, move-in surety, RFID tags, contractor safety bonds.</p>
+</div>
+<div class="mt-6 pt-5 border-t border-surface-container-highest/60 flex items-center justify-between">
+<div>
+<div class="text-[11px] font-medium text-secondary uppercase">Available Balance</div>
+<div class="text-lg font-headline font-bold text-on-surface">₦9,700,000</div>
+</div>
+<!-- Health Progress Ring SVG (74% retention balance) -->
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="74, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-on-surface">74%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Section: Two Columns (65% / 35%) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column (65% - 8 cols) -->
+<div class="lg:col-span-8 space-y-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-lg font-headline font-bold text-on-surface">Recent Double-Entry Journal Events</h2>
+<p class="text-xs text-on-surface-variant">Immutable audit records secured with cryptographic block seal</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-surface-container text-[11px] font-bold text-on-surface-variant">Live Feed (Auto-Commit)</span>
+</div>
+</div>
+<!-- Ledger Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="text-secondary uppercase text-[10px] tracking-wider bg-surface-container-low rounded-lg">
+<th class="py-3 px-3 rounded-l-lg font-bold">Ref / Timestamp</th>
+<th class="py-3 px-3 font-bold">Sub-Ledger</th>
+<th class="py-3 px-3 font-bold">Counterparty / Account</th>
+<th class="py-3 px-3 font-bold text-right">Debit (Out)</th>
+<th class="py-3 px-3 font-bold text-right">Credit (In)</th>
+<th class="py-3 px-3 rounded-r-lg font-bold text-center">Audit Status</th>
+</tr>
+</thead>
+<tbody class="space-y-1">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface font-mono">#JRN-2026-9402</div>
+<div class="text-[11px] text-secondary">Today, 14:28:11 WAT</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-primary-fixed/40 text-on-primary-fixed-variant">
+                    01 Ops Pool
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface">Villa 12 (Engr. D. Adeleke)</div>
+<div class="text-[11px] text-secondary">Q4 Estate Dues · Paystack DVA</div>
+</td>
+<td class="py-3.5 px-3 text-right font-medium text-secondary">—</td>
+<td class="py-3.5 px-3 text-right font-bold text-primary font-headline">+₦1,450,000</td>
+<td class="py-3.5 px-3 text-center">
+<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary-fixed/30 px-2 py-0.5 rounded" title="SHA-256: 8f3a...c901">
+<span class="material-symbols-outlined text-[13px]">lock</span>Sealed
+                  </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface font-mono">#JRN-2026-9401</div>
+<div class="text-[11px] text-secondary">Today, 11:15:40 WAT</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-primary-fixed/40 text-on-primary-fixed-variant">
+                    01 Ops Pool
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface">Oando Bulk Energy Ltd</div>
+<div class="text-[11px] text-secondary">4,000L AGO Diesel Resupply Batch 44</div>
+</td>
+<td class="py-3.5 px-3 text-right font-bold text-error font-headline">-₦4,600,000</td>
+<td class="py-3.5 px-3 text-right font-medium text-secondary">—</td>
+<td class="py-3.5 px-3 text-center">
+<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary-fixed/30 px-2 py-0.5 rounded" title="SHA-256: 7d1b...e4a2">
+<span class="material-symbols-outlined text-[13px]">lock</span>Sealed
+                  </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface font-mono">#JRN-2026-9400</div>
+<div class="text-[11px] text-secondary">Today, 09:02:18 WAT</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-secondary-container text-tertiary">
+                    03 Utility Pool
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface">STS Automated Settlement</div>
+<div class="text-[11px] text-secondary">Interswitch Pre-paid Token Aggregator</div>
+</td>
+<td class="py-3.5 px-3 text-right font-medium text-secondary">—</td>
+<td class="py-3.5 px-3 text-right font-bold text-primary font-headline">+₦820,400</td>
+<td class="py-3.5 px-3 text-center">
+<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary-fixed/30 px-2 py-0.5 rounded" title="SHA-256: 2c9e...41bf">
+<span class="material-symbols-outlined text-[13px]">lock</span>Sealed
+                  </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface font-mono">#JRN-2026-9399</div>
+<div class="text-[11px] text-secondary">Yesterday, 17:40:02 WAT</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-surface-container-highest text-secondary">
+                    04 Escrow Hold
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface">Dr. Folake Sanusi (Apt 4B)</div>
+<div class="text-[11px] text-secondary">Clubhouse Event Caution Deposit Return</div>
+</td>
+<td class="py-3.5 px-3 text-right font-bold text-secondary font-headline">-₦150,000</td>
+<td class="py-3.5 px-3 text-right font-medium text-secondary">—</td>
+<td class="py-3.5 px-3 text-center">
+<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary-fixed/30 px-2 py-0.5 rounded" title="SHA-256: 5e3f...8801">
+<span class="material-symbols-outlined text-[13px]">lock</span>Sealed
+                  </span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface font-mono">#JRN-2026-9398</div>
+<div class="text-[11px] text-secondary">Yesterday, 15:12:00 WAT</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-secondary-container text-tertiary">
+                    02 Sinking Vault
+                  </span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-bold text-on-surface">Schindler Lifts Nigeria Ltd</div>
+<div class="text-[11px] text-secondary">Quarterly Hoist Traction Bi-Annual Overhaul</div>
+</td>
+<td class="py-3.5 px-3 text-right font-bold text-error font-headline">-₦1,850,000</td>
+<td class="py-3.5 px-3 text-right font-medium text-secondary">—</td>
+<td class="py-3.5 px-3 text-center">
+<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary-fixed/30 px-2 py-0.5 rounded" title="SHA-256: 3a7c...19d4">
+<span class="material-symbols-outlined text-[13px]">lock</span>Sealed
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pt-2 flex items-center justify-between text-xs text-on-surface-variant">
+<div class="flex items-center gap-1.5 font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+<span>All entries verified against Central Settlement Ledger #1029</span>
+</div>
+<a class="font-bold text-primary hover:underline flex items-center gap-1" href="#">
+            Browse All 1,840 Vouchers
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Live Dual-Key Authorization Notice -->
+<div class="p-5 rounded-xl bg-surface-container flex items-start gap-4 shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-tertiary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">key</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-headline font-bold text-on-surface">Pending Dual-Key Disbursement Approvals</h4>
+<span class="text-[11px] font-semibold text-tertiary bg-secondary-container px-2 py-0.5 rounded">Action Needed</span>
+</div>
+<p class="mt-1 text-xs text-on-surface-variant leading-relaxed">
+            ₦5,200,000 approved by Facility GM. Awaiting final token verification from Board Resident Representative (Chief T. Adeleke) for Julius Berger Drainage Works.
+          </p>
+<div class="mt-3 flex items-center gap-3">
+<button class="text-xs font-bold text-primary hover:underline" type="button">Review Voucher PCR-V-994</button>
+<span class="text-outline-variant">·</span>
+<button class="text-xs font-bold text-secondary hover:underline" type="button">Re-send Token via Authenticator</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (35% - 4 cols) -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Fund Allocation & Waterfall Monitor -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-5">
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface">Fund Allocation &amp; Waterfall</h2>
+<p class="text-xs text-on-surface-variant">Statutory budget envelope distribution for Q4 2025</p>
+</div>
+<!-- Horizontal Multi-Color Bar Visualizer -->
+<div class="space-y-2">
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 52%" title="Operations: 52%"></div>
+<div class="bg-tertiary h-full" style="width: 24%" title="Security: 24%"></div>
+<div class="bg-secondary h-full" style="width: 16%" title="Power: 16%"></div>
+<div class="bg-primary-container h-full" style="width: 8%" title="Reserves: 8%"></div>
+</div>
+<div class="flex justify-between text-[11px] text-secondary font-medium">
+<span>₦84.92M Total Envelope</span>
+<span>100% Allocated</span>
+</div>
+</div>
+<!-- Breakdown List -->
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded bg-primary flex-shrink-0"></span>
+<span class="font-semibold text-on-surface">Operations &amp; Maintenance</span>
+</div>
+<div class="text-right">
+<span class="font-bold text-on-surface">52%</span>
+<span class="text-[11px] text-secondary ml-1">(₦44.15M)</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded bg-tertiary flex-shrink-0"></span>
+<span class="font-semibold text-on-surface">Tactical Estate Security</span>
+</div>
+<div class="text-right">
+<span class="font-bold text-on-surface">24%</span>
+<span class="text-[11px] text-secondary ml-1">(₦20.38M)</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded bg-secondary flex-shrink-0"></span>
+<span class="font-semibold text-on-surface">Power &amp; Genset Supply</span>
+</div>
+<div class="text-right">
+<span class="font-bold text-on-surface">16%</span>
+<span class="text-[11px] text-secondary ml-1">(₦13.58M)</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded bg-primary-container flex-shrink-0"></span>
+<span class="font-semibold text-on-surface">Emergency Sinking Reserve</span>
+</div>
+<div class="text-right">
+<span class="font-bold text-on-surface">8%</span>
+<span class="text-[11px] text-secondary ml-1">(₦6.79M)</span>
+</div>
+</div>
+</div>
+<!-- Waterfall Automation Status -->
+<div class="mt-4 p-3 bg-surface-container-low rounded-lg text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>Priority Waterfall Protocol:</span>
+<span class="font-bold text-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Enforced
+          </span>
+</div>
+</div>
+<!-- Statutory Compliance & Bank Sync -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-4">
+<div>
+<h2 class="text-base font-headline font-bold text-on-surface">Statutory Compliance &amp; Sync</h2>
+<p class="text-xs text-on-surface-variant">Real-time banking integration telemetry</p>
+</div>
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<div>
+<div class="text-xs font-bold text-on-surface">CBN Escrow Framework</div>
+<div class="text-[10px] text-secondary">Sub-ledger segregation rule §4.2</div>
+</div>
+</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-primary-fixed/40 text-on-primary-fixed-variant">Compliant</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary">lock_clock</span>
+<div>
+<div class="text-xs font-bold text-on-surface">NDPA 2023 Data Seal</div>
+<div class="text-[10px] text-secondary">Resident banking privacy audit</div>
+</div>
+</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-primary-fixed/40 text-on-primary-fixed-variant">Certified</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">hub</span>
+<div>
+<div class="text-xs font-bold text-on-surface">Titan Trust Escrow Custody</div>
+<div class="text-[10px] text-secondary">Nominee account mirror active</div>
+</div>
+</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-secondary-container text-tertiary">Mirror Live</span>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary">bolt</span>
+<div>
+<div class="text-xs font-bold text-on-surface">Neon DB Postgres Cluster</div>
+<div class="text-[10px] text-secondary">Ledger replication latency</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-mono font-bold text-primary">12ms</span>
+<div class="text-[9px] text-secondary">Zero Lag</div>
+</div>
+</div>
+</div>
+<!-- Sign-off Seal -->
+<div class="pt-2 text-center">
+<span class="text-[10px] text-secondary font-medium tracking-wide">
+            Automated Audit Hash: 0x93FA...DE81 · Verified at 14:35 WAT
+          </span>
+</div>
+</div>
+</div>
+</section>
+</div></main></div></body></html>

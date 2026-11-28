@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-error": "#ffffff", "surface-container-low": "#f5f1ea", "inverse-surface": "#2e3230", "on-surface-variant": "#4a4e4a", "on-tertiary-fixed-variant": "#554020", "tertiary-container": "#c4a66a", "on-secondary-container": "#5e5548", "inverse-on-surface": "#f5f0e8", "background": "#faf6f0", "inverse-primary": "#8ecf9e", "on-tertiary-fixed": "#221a05", "on-secondary": "#ffffff", "surface-container": "#f0ece4", "surface-container-highest": "#e4e0d8", "on-secondary-fixed": "#1e1a13", "on-tertiary": "#ffffff", "secondary": "#6b6358", "on-secondary-fixed-variant": "#4a4538", "on-tertiary-container": "#554020", "outline": "#74796e", "on-surface": "#2e3230", "surface-variant": "#e4e0d8", "on-error-container": "#690005", "on-primary-container": "#d8f0de", "tertiary-fixed-dim": "#dcc48e", "primary-fixed-dim": "#8ecf9e", "surface-container-lowest": "#ffffff", "surface-bright": "#faf6f0", "secondary-fixed-dim": "#d4ccbf", "primary-fixed": "#c8e8d0", "primary": "#4a7c59", "secondary-fixed": "#f0e8db", "tertiary": "#705c30", "surface-container-high": "#eae6de", "error-container": "#ffdad8", "secondary-container": "#f0e8db", "surface-tint": "#4a7c59", "on-background": "#2e3230", "surface-dim": "#dbd7cf", "primary-container": "#78a886", "error": "#b83230", "surface": "#faf6f0", "on-primary": "#ffffff", "outline-variant": "#c4c8bc", "tertiary-fixed": "#f8e0a8", "on-primary-fixed-variant": "#2a6038", "on-primary-fixed": "#002110" }, "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": [ "Literata" ], "display": [ "Literata" ], "body": [ "Nunito Sans" ], "label": [ "Nunito Sans" ] }, "fontSize": {} } } }</script></head><body class="bg-background font-body text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-50 flex flex-col justify-between py-6"><div class="flex flex-col"><div class="px-6 mb-8 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-[0_4px_20px_rgba(46,50,48,0.06)]"><span class="material-symbols-outlined text-2xl">domain</span></div><div class="flex flex-col"><span class="font-headline text-lg font-bold tracking-tight text-on-surface leading-tight">LANCON</span><span class="text-xs font-semibold text-primary uppercase tracking-wider">Super Admin</span></div></div><div class="px-6 mb-4"><div class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant/70">Platform Oversight</div></div><nav class="px-3 space-y-1.5 flex flex-col" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_2px_10px_rgba(46,50,48,0.04)]"><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="global-estates-oversight" href="#"><span class="material-symbols-outlined text-[20px]">travel_explore</span><span>Global Estates Oversight</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="onboarding-approvals" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span>Onboarding &amp; Approvals</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="commercial-plans-subscriptions" href="#"><span class="material-symbols-outlined text-[20px]">credit_card</span><span>Commercial Plans &amp; Subscriptions</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="platform-balances-adjustments" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Platform Balances &amp; Adjustments</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="audit-compliance-logs" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Audit &amp; Compliance Logs</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="system-security" href="#"><span class="material-symbols-outlined text-[20px]">shield</span><span>System Security</span></a></nav></div><div class="px-4 mt-6"><div class="bg-surface-container rounded-xl p-3.5 flex flex-col gap-2.5"><div class="flex items-center justify-between text-xs"><span class="text-on-surface-variant font-medium">Cluster Heartbeat</span><span class="flex items-center gap-1.5 text-primary font-semibold"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>Online</span></div><div class="text-[11px] leading-relaxed text-on-surface-variant">Neon PG Sync: nominal at 14ms latency.</div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-6"><div class="flex items-center gap-2.5 bg-surface-container-low px-3.5 py-1.5 rounded-lg text-xs"><span class="material-symbols-outlined text-primary text-[18px]">corporate_fare</span><span class="font-medium text-on-surface">All Registered Estates</span><span class="text-outline-variant">·</span><span class="text-on-surface-variant font-semibold">24 Active Estates</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">unfold_more</span></div><div class="hidden xl:flex items-center gap-2 text-xs bg-surface-container-low px-3 py-1.5 rounded-lg text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-medium text-on-surface">99.99% Core API Uptime</span><span class="text-outline-variant">·</span><span>Neon PG Cluster Sync</span></div></div><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span><input class="w-64 bg-surface-container-low pl-9 pr-3.5 py-1.5 rounded-lg text-xs text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search telemetry, estates, audits..." type="text"/></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right hidden sm:flex"><span class="text-xs font-semibold text-on-surface leading-tight">Super Administrator</span><span class="text-[11px] text-on-surface-variant">sa@testlancon.com</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-background w-full px-8 pb-16"><div class="flex flex-col w-full">
+<!-- Status & Context Notice Banner -->
+<div class="mb-8 p-4 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-xl">gavel</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase tracking-wider text-tertiary">Billing Invariants Enforced · ISO/IEC 27001 Protocol</span>
+<p class="text-xs text-on-surface-variant font-medium mt-0.5">
+          Platform SaaS recurring billing is cryptographically segregated from resident estate service charges, facility levies, and landlord escrow vaults.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end md:self-auto flex-shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container-high text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+        Ledger Isolated (NDPR Compliant)
+      </span>
+</div>
+</div>
+<!-- Hero Header Section with Key Metrics Bar -->
+<div class="flex flex-col xl:flex-row items-start xl:items-end justify-between gap-6 mb-10">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-primary mb-2">
+<span>Catalog Control &amp; Commercial Governance</span>
+<span>/</span>
+<span class="text-on-surface-variant">Production Release 2026.3</span>
+</div>
+<h1 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-on-surface">
+        Commercial Plans &amp; Subscriptions
+      </h1>
+<p class="text-sm sm:text-base text-on-surface-variant mt-2 max-w-2xl font-normal leading-relaxed">
+        Versioned license tiers, rate enforcement, and live contract reconciliation across tenant estates operating under the LANCON Core Framework.
+      </p>
+</div>
+<!-- Quick Action / Version Control Bar -->
+<div class="flex flex-wrap items-center gap-3 w-full xl:w-auto">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-highest transition-all shadow-[0_2px_10px_rgba(46,50,48,0.03)]" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Export MRR Report (CSV)</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container text-primary text-xs font-semibold hover:bg-surface-container-highest transition-all shadow-[0_2px_10px_rgba(46,50,48,0.03)]" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Create New Plan Draft</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container hover:text-on-primary-container transition-all shadow-[0_4px_16px_rgba(74,124,89,0.25)]" type="button">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+<span>Publish Version 2026.4</span>
+</button>
+</div>
+</div>
+<!-- Platform Revenue High-Level Stat Bar -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+<div class="p-5 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-xs font-bold uppercase tracking-wider">Gross Contracted MRR</span>
+<span class="material-symbols-outlined text-primary text-xl">payments</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">₦14,850,000</span>
+<span class="text-xs font-bold text-primary flex items-center">+11.4%</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-2">Annualized run-rate: ₦178.2M</span>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-xs font-bold uppercase tracking-wider">Active Subscribed Estates</span>
+<span class="material-symbols-outlined text-primary text-xl">corporate_fare</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">24 Estates</span>
+<span class="text-xs text-on-surface-variant font-semibold">100% compliant</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-2">3 pending sovereign migrations</span>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-xs font-bold uppercase tracking-wider">Total Provisioned Doors</span>
+<span class="material-symbols-outlined text-primary text-xl">sensor_door</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">4,812 Units</span>
+<span class="text-xs text-primary font-bold">78.6% pool cap</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-2">1,310 capacity runway remain</span>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-xs font-bold uppercase tracking-wider">Active DVA Settlement Engine</span>
+<span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl sm:text-3xl font-bold text-on-surface">Paystack DVA</span>
+<span class="text-xs font-bold text-primary flex items-center gap-0.5"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Live</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-2">Zero payment drops in 90 days</span>
+</div>
+</div>
+<!-- Subscription Tiers Catalog (Immutable published versions) -->
+<div class="mb-14">
+<div class="flex items-end justify-between mb-6">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-tertiary">Published Catalog Terms · Release 2026.3</span>
+<h2 class="font-headline text-2xl font-bold text-on-surface mt-1">Platform Subscription Tiers</h2>
+</div>
+<span class="text-xs text-on-surface-variant bg-surface-container-high px-3 py-1.5 rounded-lg hidden sm:inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">lock</span>
+        Contract clauses lock on signature
+      </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+<!-- Tier 1: Starter Plan -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(46,50,48,0.04)] relative">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Starter Tier</span>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-semibold">Tier 01</span>
+</div>
+<div class="font-headline text-2xl font-bold text-on-surface mb-1">₦150,000</div>
+<div class="text-xs text-on-surface-variant mb-6 font-medium">per month · billed annually or monthly</div>
+<div class="text-xs font-bold uppercase tracking-wider text-on-surface mb-3 pb-2 border-b border-outline-variant/30">
+            Included Entitlements
+          </div>
+<ul class="space-y-3 text-xs text-on-surface-variant mb-6">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span><strong>Up to 50 Units</strong> capacity envelope</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span><strong>2 Estate Admins</strong> console seats</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Core Visitor QR &amp; WhatsApp gate pass</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Standard resident billing &amp; receipts</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Email &amp; standard ticket support</span>
+</li>
+</ul>
+</div>
+<div>
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between text-xs text-on-surface-variant mb-4">
+<span>Subscribed Estates</span>
+<span class="font-bold text-on-surface">5 Estates</span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors" type="button">
+            Inspect Tier JSON Schema
+          </button>
+</div>
+</div>
+<!-- Tier 2: Growth Plan -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(46,50,48,0.04)] relative">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Growth Plan</span>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-semibold">Tier 02</span>
+</div>
+<div class="font-headline text-2xl font-bold text-on-surface mb-1">₦350,000</div>
+<div class="text-xs text-on-surface-variant mb-6 font-medium">per month · estate level SLA 99.8%</div>
+<div class="text-xs font-bold uppercase tracking-wider text-on-surface mb-3 pb-2 border-b border-outline-variant/30">
+            Included Entitlements
+          </div>
+<ul class="space-y-3 text-xs text-on-surface-variant mb-6">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span><strong>Up to 150 Units</strong> residential/commercial</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span><strong>5 Estate Admins</strong> + 10 Guard accounts</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Full Visitor ANPR (Plate Recognition)</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Smart Meter STS vending integration</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Automated Maintenance Ticketing dispatch</span>
+</li>
+</ul>
+</div>
+<div>
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between text-xs text-on-surface-variant mb-4">
+<span>Subscribed Estates</span>
+<span class="font-bold text-on-surface">11 Estates</span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors" type="button">
+            Inspect Tier JSON Schema
+          </button>
+</div>
+</div>
+<!-- Tier 3: Enterprise Tier (Most Popular) -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-between shadow-[0_6px_28px_rgba(46,50,48,0.08)] relative ring-2 ring-primary">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-primary text-on-primary text-[10px] font-bold tracking-wider uppercase shadow-sm">
+          Flagship · Most Popular
+        </div>
+<div>
+<div class="flex items-center justify-between mb-3 mt-1">
+<span class="text-xs font-bold uppercase tracking-wider text-primary">Enterprise Tier</span>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-bold">Tier 03</span>
+</div>
+<div class="font-headline text-2xl font-bold text-on-surface mb-1">₦750,000</div>
+<div class="text-xs text-on-surface-variant mb-6 font-medium">per month · multi-gate synchrony</div>
+<div class="text-xs font-bold uppercase tracking-wider text-on-surface mb-3 pb-2 border-b border-outline-variant/30">
+            Comprehensive Platform Scope
+          </div>
+<ul class="space-y-3 text-xs text-on-surface-variant mb-6">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span><strong>Up to 500 Units</strong> high-density layout</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span><strong>Unlimited Admins</strong> &amp; Security Personnel</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Biometric &amp; RFID Bio-Key provisioning</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Double-Entry Escrow Ledger &amp; audits</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+<span>Paystack DVA Gateway + 24/7 Account Lead</span>
+</li>
+</ul>
+</div>
+<div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between text-xs text-on-surface mb-4">
+<span class="font-medium">Subscribed Estates</span>
+<span class="font-bold text-primary">6 High-Value Estates</span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm" type="button">
+            Configure Entitlements Matrix
+          </button>
+</div>
+</div>
+<!-- Tier 4: Custom Sovereign / Cadastral Masterplan -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(46,50,48,0.04)] relative">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold uppercase tracking-wider text-tertiary">Custom Sovereign</span>
+<span class="text-[11px] px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-semibold">Tier 04</span>
+</div>
+<div class="font-headline text-2xl font-bold text-on-surface mb-1">Cadastral Masterplan</div>
+<div class="text-xs text-on-surface-variant mb-6 font-medium">Bespoke SLA &amp; dedicated on-prem nodes</div>
+<div class="text-xs font-bold uppercase tracking-wider text-on-surface mb-3 pb-2 border-b border-outline-variant/30">
+            Strategic Infrastructure Scope
+          </div>
+<ul class="space-y-3 text-xs text-on-surface-variant mb-6">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[18px] flex-shrink-0">check_circle</span>
+<span><strong>500+ Mega-developments</strong> / Multiple sectors</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[18px] flex-shrink-0">check_circle</span>
+<span>Custom Core API &amp; Webhook rate ceilings</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[18px] flex-shrink-0">check_circle</span>
+<span>On-premise LoRaWAN microgrid sync</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[18px] flex-shrink-0">check_circle</span>
+<span>Bespoke legal covenants &amp; sovereignty pods</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[18px] flex-shrink-0">check_circle</span>
+<span>Air-gapped telemetry replication option</span>
+</li>
+</ul>
+</div>
+<div>
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between text-xs text-on-surface-variant mb-4">
+<span>Subscribed Estates</span>
+<span class="font-bold text-on-surface">2 Mega-Consortiums</span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors" type="button">
+            Open Legal Covenants Matrix
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Entitlement Matrix & Capacity Utilization Split Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
+<!-- Visual Architecture / Capacity Distribution -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Portfolio Entitlement Utilization</span>
+<span class="text-xs text-primary font-semibold">Active Snapshot</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-6">
+          Unit allocation headroom monitored per estate contract terms. Overages trigger automated warning events 14 days prior to rate recalculation.
+        </p>
+<!-- Inline SVG Ring + Stat Overview -->
+<div class="flex items-center justify-center gap-6 my-4">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-width="10"></circle>
+<!-- 78.6% fill = 263.89 * 0.786 = 207.4 -->
+<circle class="text-primary transition-all duration-1000" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset="56.5" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline text-2xl font-bold text-on-surface">78.6%</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-semibold">Allocated</span>
+</div>
+</div>
+<div class="flex flex-col gap-2.5 text-xs">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-bold text-on-surface">4,812 Units</span>
+</div>
+<span class="text-[11px] text-on-surface-variant pl-4.5">In contracted estates</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest"></span>
+<span class="font-bold text-on-surface">1,310 Units</span>
+</div>
+<span class="text-[11px] text-on-surface-variant pl-4.5">Available platform headroom</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant">Next Catalog Audit:</span>
+<span class="font-semibold text-on-surface">01 Nov 2026 (Monthly)</span>
+</div>
+</div>
+<!-- Real-time Settlement Gateway Breakdown -->
+<div class="p-6 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] lg:col-span-2 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Payment Orchestration Engine</span>
+<h3 class="font-headline text-lg font-bold text-on-surface mt-0.5">Paystack Dedicated Virtual Account (DVA) Gateway</h3>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+            Direct Debit Active
+          </span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-6">
+          Every registered estate board is provisioned a segregated NIBSS/Paystack merchant sub-account for SaaS license billing. Escrow transfers occur directly from the estate's primary operating balance on the agreed renewal cycle.
+        </p>
+<!-- Dynamic visual ledger bar graph -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+<div class="p-4 rounded-lg bg-surface-container">
+<span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Enterprise MRR Volume</span>
+<div class="font-headline text-xl font-bold text-on-surface mt-1">₦4,500,000</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mt-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-1.5 block">6 estates on Tier 03</span>
+</div>
+<div class="p-4 rounded-lg bg-surface-container">
+<span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Growth Plan MRR Volume</span>
+<div class="font-headline text-xl font-bold text-on-surface mt-1">₦3,850,000</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mt-3 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 48%"></div>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-1.5 block">11 estates on Tier 02</span>
+</div>
+<div class="p-4 rounded-lg bg-surface-container">
+<span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Sovereign &amp; Custom MRR</span>
+<div class="font-headline text-xl font-bold text-on-surface mt-1">₦6,500,000</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mt-3 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 82%"></div>
+</div>
+<span class="text-[10px] text-on-surface-variant mt-1.5 block">2 cadastral mega-contracts</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-outline-variant/20 text-xs">
+<span class="text-on-surface-variant">Webhook Retry Queue: <strong>0 failed events</strong> in trailing 30 days.</span>
+<button class="text-primary font-bold hover:underline inline-flex items-center gap-1" type="button">
+<span>Inspect Webhook Telemetry Logs</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Live Estate Subscription Agreements Table -->
+<div class="bg-surface-container-low rounded-xl shadow-[0_4px_20px_rgba(46,50,48,0.04)] overflow-hidden">
+<div class="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<h2 class="font-headline text-xl font-bold text-on-surface">Live Estate Subscription Agreements</h2>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">
+          Active tenant instances bound by published Immutable License terms &amp; scheduled billing terms.
+        </p>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto">
+<div class="relative flex items-center flex-1 md:w-60">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">filter_list</span>
+<input class="w-full bg-surface-container pl-9 pr-3.5 py-1.5 rounded-lg text-xs text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Filter estate or version..." type="text"/>
+</div>
+<select class="bg-surface-container text-xs text-on-surface font-semibold px-3 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary">
+<option>All Tiers</option>
+<option>Enterprise Tier</option>
+<option>Growth Plan</option>
+<option>Starter Plan</option>
+<option>Cadastral Sovereign</option>
+</select>
+</div>
+</div>
+<!-- Responsive Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-surface-container-high/60 text-on-surface-variant uppercase tracking-wider text-[11px] font-bold">
+<th class="py-3 px-6">Estate Name</th>
+<th class="py-3 px-6">Contract Version</th>
+<th class="py-3 px-6">Billing Cadence</th>
+<th class="py-3 px-6">Units Utilized / Limit</th>
+<th class="py-3 px-6">Renewal Date</th>
+<th class="py-3 px-6">Payment Status</th>
+<th class="py-3 px-6 text-right">MRR Contribution</th>
+<th class="py-3 px-6 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-medium">
+<!-- Row 1: Palm Crest (Directly referenced in prompt) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold">
+                  PC
+                </div>
+<div>
+<span class="font-bold text-on-surface block text-sm">Palm Crest Luxury Estate</span>
+<span class="text-[11px] text-on-surface-variant">Ikoyi, Lagos · Enterprise Tier</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-semibold">v2026.3-LTS</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[16px]">calendar_today</span>
+                Annual (Prepaid)
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="w-36">
+<div class="flex items-center justify-between text-[11px] mb-1">
+<span class="font-bold text-on-surface">248 / 500 units</span>
+<span class="text-on-surface-variant">49.6%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 49.6%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="text-on-surface font-semibold">15 Jan 2027</span>
+<span class="text-[10px] text-on-surface-variant block">Auto-debit scheduled</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-bold text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Active · Auto-renews
+              </span>
+</td>
+<td class="py-4 px-6 text-right font-headline font-bold text-sm text-on-surface">
+              ₦750,000<span class="text-[11px] text-on-surface-variant font-normal">/mo</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="View Agreement Contract" type="button">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Ledger Audit" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Eko Atlantic Oceanfront Sovereign -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-tertiary font-bold">
+                  EA
+                </div>
+<div>
+<span class="font-bold text-on-surface block text-sm">Eko Atlantic Marina Sector</span>
+<span class="text-[11px] text-on-surface-variant">Victoria Island · Custom Sovereign</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-md bg-tertiary-fixed text-on-tertiary-fixed-variant font-semibold">v2026.S-SPEC</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[16px]">event_repeat</span>
+                Quarterly Drawdown
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="w-36">
+<div class="flex items-center justify-between text-[11px] mb-1">
+<span class="font-bold text-on-surface">1,140 / 1,500 units</span>
+<span class="text-on-surface-variant">76%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 76%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="text-on-surface font-semibold">30 Jun 2027</span>
+<span class="text-[10px] text-on-surface-variant block">Masterplan amendment locked</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-bold text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Active · Sovereign SLA
+              </span>
+</td>
+<td class="py-4 px-6 text-right font-headline font-bold text-sm text-on-surface">
+              ₦3,500,000<span class="text-[11px] text-on-surface-variant font-normal">/mo</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="View Agreement Contract" type="button">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Ledger Audit" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Carlton Gate Residence -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold">
+                  CG
+                </div>
+<div>
+<span class="font-bold text-on-surface block text-sm">Carlton Gate Residence</span>
+<span class="text-[11px] text-on-surface-variant">Chevron Drive, Lekki · Growth Plan</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-semibold">v2026.2-FIX</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[16px]">calendar_month</span>
+                Monthly Recurring
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="w-36">
+<div class="flex items-center justify-between text-[11px] mb-1">
+<span class="font-bold text-on-surface">142 / 150 units</span>
+<span class="text-error font-bold">94.6%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 94.6%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="text-on-surface font-semibold">01 Nov 2026</span>
+<span class="text-[10px] text-tertiary block">Quota upgrade recommended</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-bold text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Active · DVA Direct Debit
+              </span>
+</td>
+<td class="py-4 px-6 text-right font-headline font-bold text-sm text-on-surface">
+              ₦350,000<span class="text-[11px] text-on-surface-variant font-normal">/mo</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="View Agreement Contract" type="button">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Ledger Audit" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Guzape Greens Community -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold">
+                  GG
+                </div>
+<div>
+<span class="font-bold text-on-surface block text-sm">Guzape Greens Enclave</span>
+<span class="text-[11px] text-on-surface-variant">Guzape Hills, Abuja · Starter Plan</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-semibold">v2026.3-LTS</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[16px]">calendar_today</span>
+                Annual (Prepaid)
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="w-36">
+<div class="flex items-center justify-between text-[11px] mb-1">
+<span class="font-bold text-on-surface">36 / 50 units</span>
+<span class="text-on-surface-variant">72%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 72%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="text-on-surface font-semibold">12 Mar 2027</span>
+<span class="text-[10px] text-on-surface-variant block">Auto-renews</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-bold text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Active · Prepaid
+              </span>
+</td>
+<td class="py-4 px-6 text-right font-headline font-bold text-sm text-on-surface">
+              ₦150,000<span class="text-[11px] text-on-surface-variant font-normal">/mo</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="View Agreement Contract" type="button">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Ledger Audit" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Pinnock Beach Estate -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-bold">
+                  PB
+                </div>
+<div>
+<span class="font-bold text-on-surface block text-sm">Pinnock Beach Estate</span>
+<span class="text-[11px] text-on-surface-variant">Lekki Phase 2 · Enterprise Tier</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-semibold">v2026.3-LTS</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[16px]">calendar_today</span>
+                Annual (Prepaid)
+              </span>
+</td>
+<td class="py-4 px-6">
+<div class="w-36">
+<div class="flex items-center justify-between text-[11px] mb-1">
+<span class="font-bold text-on-surface">412 / 500 units</span>
+<span class="text-on-surface-variant">82.4%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 82.4%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="text-on-surface font-semibold">22 Feb 2027</span>
+<span class="text-[10px] text-on-surface-variant block">Auto-debit verified</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-bold text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Active · Auto-renews
+              </span>
+</td>
+<td class="py-4 px-6 text-right font-headline font-bold text-sm text-on-surface">
+              ₦750,000<span class="text-[11px] text-on-surface-variant font-normal">/mo</span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="View Agreement Contract" type="button">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Ledger Audit" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination / Aggregation Footer -->
+<div class="p-4 bg-surface-container-high/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
+<span>Showing 5 of 24 registered estate service agreements</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded bg-surface-container hover:bg-surface-container-highest transition-colors font-medium" type="button">Previous</button>
+<span class="font-bold text-on-surface px-2">Page 1 of 5</span>
+<button class="px-3 py-1 rounded bg-surface-container hover:bg-surface-container-highest transition-colors font-medium" type="button">Next</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@100..900&amp;family=Nunito+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed": "#c8e8d0", "outline-variant": "#c4c8bc", "primary-container": "#78a886", "surface-container-highest": "#e4e0d8", "on-secondary": "#ffffff", "on-primary-container": "#d8f0de", "inverse-surface": "#2e3230", "surface-bright": "#faf6f0", "on-secondary-fixed": "#1e1a13", "on-tertiary": "#ffffff", "primary-fixed-dim": "#8ecf9e", "on-background": "#2e3230", "tertiary-fixed-dim": "#dcc48e", "tertiary": "#705c30", "on-secondary-container": "#5e5548", "surface-tint": "#4a7c59", "error-container": "#ffdad8", "on-surface-variant": "#4a4e4a", "on-primary-fixed": "#002110", "surface-container": "#f0ece4", "inverse-primary": "#8ecf9e", "on-surface": "#2e3230", "surface": "#faf6f0", "tertiary-fixed": "#f8e0a8", "surface-variant": "#e4e0d8", "secondary": "#6b6358", "background": "#faf6f0", "error": "#b83230", "outline": "#74796e", "primary": "#4a7c59", "on-secondary-fixed-variant": "#4a4538", "surface-container-high": "#eae6de", "secondary-fixed-dim": "#d4ccbf", "tertiary-container": "#c4a66a", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#2a6038", "on-tertiary-container": "#554020", "on-error": "#ffffff", "surface-dim": "#dbd7cf", "on-tertiary-fixed": "#221a05", "inverse-on-surface": "#f5f0e8", "on-tertiary-fixed-variant": "#554020", "secondary-container": "#f0e8db", "on-error-container": "#690005", "secondary-fixed": "#f0e8db", "surface-container-low": "#f5f1ea", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] }, "fontSize": {} } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-16 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl">eco</span><div class="flex flex-col"><span class="text-xs font-label uppercase tracking-widest text-secondary">Terra Crest</span><h1 class="text-base font-headline font-semibold text-on-surface leading-tight">Kinship Repairs</h1></div></div><div class="flex items-center gap-1.5"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors relative"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span></button><div class="w-11 h-11 flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Sub-Header / Location Bar -->
+<div class="px-4 py-3 bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-label uppercase tracking-widest text-primary font-bold">New Request</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-xs font-label text-secondary">Work Order</span>
+</div>
+<h2 class="text-lg font-headline font-semibold text-on-surface leading-snug">Report Maintenance Issue</h2>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-primary-fixed/60 text-on-primary-fixed px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[11px] font-label font-bold tracking-tight">Villa Lotus 12</span>
+</div>
+</div>
+<!-- Resident Context Banner -->
+<div class="px-4 pt-3 pb-1">
+<div class="p-3.5 bg-surface-container-low rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Close up warm portrait of Dr. Funke Adeyemi, an elegant Nigerian woman in her late forties wearing natural linen clothing, smiling warmly with biophilic greenery and soft wooden architecture in background, cinematic natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAudduG9K6BmhF5e5mCAvJRbLi3nmP4h36d5Nk0YohbT1rhIrqK-5x6LCibsI_JLb4CgeJv1VSL7UN2kE_25xujO22BR4yHZ1w85hgi7vvKCD3LRUgxjvXu6P5HJRx-vZhKW2WYSlSgBLOg0WaJA7Ei5T5oHi--jCxFUJgXxcaRrh3gm_28ZhQ41O16OQAdwGTTn1VN_rVnmL7oBAZTe9WzX1Zr0-8iyg88NtIuugGK"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-primary rounded-full flex items-center justify-center text-[9px] text-on-primary">✓</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-headline font-bold text-on-surface truncate">Dr. Funke Adeyemi</span>
+<span class="text-xs font-label text-secondary truncate">Resident Owner · Baobab Way South</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="text-[10px] font-label text-secondary block">Estate SLA</span>
+<span class="text-xs font-label font-bold text-primary">Priority Tier 1</span>
+</div>
+</div>
+</div>
+<!-- Main Interactive Form Section -->
+<form class="px-4 flex flex-col gap-5 pt-3" onsubmit="event.preventDefault(); document.getElementById('confirmationModal').classList.remove('hidden');">
+<!-- 1. Category Selector -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-label uppercase tracking-wider text-secondary font-bold">1. Issue Category</label>
+<span class="text-[11px] font-label text-primary font-semibold">1 selected</span>
+</div>
+<div class="grid grid-cols-2 gap-2" id="categoryChips">
+<!-- Plumbing (Selected) -->
+<button class="flex items-center gap-2.5 p-3 rounded-lg text-left bg-primary text-on-primary transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-primary-container/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">plumbing</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-bold font-label leading-tight truncate">Plumbing &amp; Drainage</p>
+<p class="text-[10px] opacity-80 font-label">Active leaks, traps</p>
+</div>
+<span class="material-symbols-outlined text-sm shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<!-- Electrical & Solar -->
+<button class="flex items-center gap-2.5 p-3 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-tertiary">solar_power</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-bold font-label leading-tight truncate">Solar &amp; Electrical</p>
+<p class="text-[10px] text-secondary font-label truncate">Inverter, panels, wiring</p>
+</div>
+</button>
+<!-- HVAC & Airflow -->
+<button class="flex items-center gap-2.5 p-3 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-secondary">mode_fan</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-bold font-label leading-tight truncate">HVAC &amp; Airflow</p>
+<p class="text-[10px] text-secondary font-label truncate">Climate, biophilic louver</p>
+</div>
+</button>
+<!-- Carpentry & Mesh -->
+<button class="flex items-center gap-2.5 p-3 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-secondary">door_sliding</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-bold font-label leading-tight truncate">Carpentry &amp; Mesh</p>
+<p class="text-[10px] text-secondary font-label truncate">Screens, teak fittings</p>
+</div>
+</button>
+<!-- Landscaping & Irrigation -->
+<button class="flex items-center gap-2.5 p-3 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-secondary">water_drop</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-bold font-label leading-tight truncate">Balcony Irrigation</p>
+<p class="text-[10px] text-secondary font-label truncate">Drip lines, planters</p>
+</div>
+</button>
+<!-- Other Estate Services -->
+<button class="flex items-center gap-2.5 p-3 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-secondary">more_horiz</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-bold font-label leading-tight truncate">Other Estate Issue</p>
+<p class="text-[10px] text-secondary font-label truncate">Acoustic, masonry</p>
+</div>
+</button>
+</div>
+</section>
+<!-- 2. Urgency / Priority Level -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-label uppercase tracking-wider text-secondary font-bold">2. Priority &amp; SLA Response</label>
+<span class="text-[11px] font-label text-tertiary font-bold">Guaranteed On-Site Window</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<!-- Routine -->
+<label class="cursor-pointer p-2.5 rounded-lg bg-surface-container flex flex-col gap-1 transition-all">
+<input class="hidden peer" name="priority" type="radio" value="standard"/>
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-bold text-on-surface-variant">Standard</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<p class="text-[11px] text-secondary leading-tight mt-1">Within 48h</p>
+<span class="text-[9px] text-secondary/70 font-label">Scheduled maintenance</span>
+</label>
+<!-- Urgent (Selected) -->
+<label class="cursor-pointer p-2.5 rounded-lg bg-secondary-container text-on-secondary-container flex flex-col gap-1 shadow-sm transition-all">
+<input checked="" class="hidden peer" name="priority" type="radio" value="urgent"/>
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-bold text-tertiary">Urgent</span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</span>
+</div>
+<p class="text-[11px] font-bold text-on-secondary-container leading-tight mt-1">Within 12h</p>
+<span class="text-[9px] text-on-secondary-container/80 font-label">Active leak, partial disruption</span>
+</label>
+<!-- Emergency -->
+<label class="cursor-pointer p-2.5 rounded-lg bg-surface-container flex flex-col gap-1 transition-all">
+<input class="hidden peer" name="priority" type="radio" value="critical"/>
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-bold text-error">Critical</span>
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</div>
+<p class="text-[11px] text-error font-bold leading-tight mt-1">30 Mins</p>
+<span class="text-[9px] text-secondary/70 font-label">Hazard, pipe burst</span>
+</label>
+</div>
+</section>
+<!-- 3. Issue Description & Location -->
+<section class="flex flex-col gap-3 bg-surface-container-low p-4 rounded-xl">
+<div class="flex items-center justify-between">
+<label class="text-xs font-label uppercase tracking-wider text-secondary font-bold">3. Issue Details</label>
+<span class="text-[10px] font-label text-secondary">Unit Area Tagged</span>
+</div>
+<!-- Specific Location selector -->
+<div class="flex flex-col gap-1">
+<label class="text-xs font-label text-on-surface font-semibold">Location in Villa Lotus 12</label>
+<div class="bg-surface-container rounded-lg p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[20px]">bathtub</span>
+<span class="text-xs font-bold text-on-surface truncate">Master Bathroom &amp; Terrace Drain</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-sm">unfold_more</span>
+</div>
+</div>
+<!-- Subject line -->
+<div class="flex flex-col gap-1">
+<label class="text-xs font-label text-on-surface font-semibold">Summary Subject</label>
+<input class="w-full bg-surface-container rounded-lg px-3 py-2.5 text-xs text-on-surface font-label focus:outline-none focus:bg-surface-container-highest" placeholder="Brief issue headline" type="text" value="Master En-Suite Shower Leak &amp; Low Water Pressure"/>
+</div>
+<!-- Detailed text area -->
+<div class="flex flex-col gap-1">
+<label class="text-xs font-label text-on-surface font-semibold">Diagnostic Notes</label>
+<textarea class="w-full bg-surface-container rounded-lg p-3 text-xs text-on-surface font-body leading-relaxed focus:outline-none focus:bg-surface-container-highest resize-none" rows="4">Persistent slow drip behind the concealed copper mixer fitting in the master en-suite shower. Water pooling along the limestone baseboard. Pressure drops intermittently when solar thermal circulation engages.</textarea>
+</div>
+</section>
+<!-- 4. Photo & Video Evidence Upload Grid -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<label class="text-xs font-label uppercase tracking-wider text-secondary font-bold">4. Photographic Evidence</label>
+<span class="text-[11px] font-label text-secondary">2 of 3 slots attached · Max 10MB</span>
+</div>
+<span class="text-[10px] font-label bg-surface-container-high px-2 py-0.5 rounded text-secondary font-semibold">NDPA Encrypted</span>
+</div>
+<div class="grid grid-cols-3 gap-2.5">
+<!-- Thumbnail 1 -->
+<div class="flex flex-col bg-surface-container rounded-lg overflow-hidden group">
+<div class="relative w-full h-24 bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Macro interior architectural photograph of a luxury modern bathroom with sage green handmade tiles showing water droplets leaking around a polished brass concealed shower mixer valve" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa366YB-4V9lMH1mFQF4R8cO2zuvzgBJPAFQA6ih3KoWxQ1j1ZNJKzeLRv7oWDNWzPzOnQ5VF-sa6mb6Z6pk8URKjceJO5kdy9kQ6RnREMYme1AJEHAv1C0wkoHQg2d1KL8JNP84j27MYuy_HQIMr9D9Py7QiH4CHQZLEwly3FLwnB1Boszp_-AxVXustFA5c7aP0I3pkSHYSOja8oBk0o_07ReWrFvUuPwByjiXzu"/>
+<button aria-label="Remove image" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-inverse-surface/80 text-inverse-on-surface flex items-center justify-center hover:bg-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+<div class="absolute bottom-1 left-1 bg-primary text-on-primary text-[8px] font-bold px-1.5 py-0.5 rounded font-label flex items-center gap-0.5">
+<span>✓ Verified</span>
+</div>
+</div>
+<div class="p-1.5 flex flex-col">
+<span class="text-[10px] font-bold text-on-surface truncate">shower_leak_01.jpg</span>
+<span class="text-[9px] text-secondary">2.4 MB · Uploaded</span>
+</div>
+</div>
+<!-- Thumbnail 2 -->
+<div class="flex flex-col bg-surface-container rounded-lg overflow-hidden group">
+<div class="relative w-full h-24 bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Close up architectural detail of warm natural honed limestone floor tiles with a thin glistening pool of clear water accumulating beside a flush skirting board in a luxury biophilic villa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOedlKcp16O4ooT95BoAqAsjUU6MVGWPvovEG4mLxraYJeeVOhI2P1nQDt4yu8gKrc_GqxTDfI7SwW3C6OcB7hN3z9JltET9359YfYNv3aDYNssN-WFU9Za1_lLVU98PQsV_AEL4_kIeBxVK7FXv5cXYIFRuU409sVsohVWFUbymN-UL3zJhVoWUnvpOVvPztqiLBEsJy0PXwan3S10ycm5E76WvzjGs9mDrQTEux6"/>
+<button aria-label="Remove image" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-inverse-surface/80 text-inverse-on-surface flex items-center justify-center hover:bg-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+<div class="absolute bottom-1 left-1 bg-primary text-on-primary text-[8px] font-bold px-1.5 py-0.5 rounded font-label flex items-center gap-0.5">
+<span>✓ Verified</span>
+</div>
+</div>
+<div class="p-1.5 flex flex-col">
+<span class="text-[10px] font-bold text-on-surface truncate">floor_pooling_02.jpg</span>
+<span class="text-[9px] text-secondary">1.8 MB · Uploaded</span>
+</div>
+</div>
+<!-- Active + Add Photo Tile -->
+<button class="w-full h-auto min-h-[130px] rounded-lg bg-surface-container-low hover:bg-surface-container flex flex-col items-center justify-center p-2 text-center transition-all group" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest group-hover:bg-primary-fixed flex items-center justify-center text-primary mb-1.5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_a_photo</span>
+</div>
+<span class="text-[11px] font-bold text-on-surface font-label">+ Add Photo</span>
+<span class="text-[9px] text-secondary font-label mt-0.5">Camera / Gallery</span>
+</button>
+</div>
+<!-- Private Vault Badge -->
+<div class="flex items-start gap-2 bg-surface-container-low p-3 rounded-lg mt-1">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">shield_lock</span>
+<p class="text-[11px] text-secondary font-label leading-relaxed">
+<strong class="text-on-surface">NDPA Private Vault Storage:</strong> Attachments are stored within Terra Crest encrypted private estate servers. Visible solely to licensed facilities engineers dispatched to Villa Lotus 12.
+        </p>
+</div>
+</section>
+<!-- 5. Access Permission & Scheduling -->
+<section class="flex flex-col gap-3 bg-surface-container-low p-4 rounded-xl">
+<label class="text-xs font-label uppercase tracking-wider text-secondary font-bold">5. Access &amp; Preferred Window</label>
+<!-- Inspection Window -->
+<div class="flex flex-col gap-1.5">
+<span class="text-xs font-label text-on-surface font-semibold">Requested Arrival Slot</span>
+<div class="p-3 bg-surface-container rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<div>
+<p class="text-xs font-bold font-label text-on-surface">Tomorrow, 21 Nov 2026</p>
+<p class="text-[11px] font-label text-secondary">Morning Slot · 09:00 – 12:00 WAT</p>
+</div>
+</div>
+<button class="text-xs text-primary font-bold font-label underline" type="button">Change</button>
+</div>
+</div>
+<!-- Biometric Key Escrow Toggle -->
+<div class="p-3 bg-surface-container rounded-lg flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">fingerprint</span>
+<span class="text-xs font-bold text-on-surface font-label">Biometric Key Escrow</span>
+<span class="bg-primary-fixed text-on-primary-fixed-variant text-[9px] px-1.5 py-0.2 rounded font-bold">Authorized</span>
+</div>
+<p class="text-[11px] text-secondary font-label leading-tight">
+            Allow verified facilities technician entry if Dr. Adeyemi is away from Villa Lotus 12.
+          </p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+<input checked="" class="sr-only peer" id="escrowToggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+<!-- Contact Phone Confirmation -->
+<div class="flex items-center justify-between px-2 pt-1">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-sm">phone_iphone</span>
+<span class="text-[11px] font-label">Pre-arrival SMS &amp; Call:</span>
+</div>
+<span class="text-[11px] font-label font-bold text-on-surface">+234 803 491 8820</span>
+</div>
+</section>
+<!-- 6. Action Buttons & Meta -->
+<section class="flex flex-col gap-2.5 pt-2">
+<button class="w-full py-3.5 bg-primary hover:bg-primary/90 text-on-primary rounded-xl font-label font-bold text-sm tracking-wide shadow-md flex items-center justify-center gap-2 transition-transform active:scale-[0.99]" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Submit Work Order Request</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-3 bg-surface-container-low hover:bg-surface-container text-on-surface font-label font-semibold text-xs rounded-xl transition-colors" type="button">
+          Save Draft
+        </button>
+<button class="flex-1 py-3 bg-surface-container-low hover:bg-surface-container text-secondary font-label font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+<span>Call Concierge</span>
+</button>
+</div>
+<div class="flex items-center justify-center gap-1 text-[10px] text-secondary font-label text-center py-1">
+<span class="material-symbols-outlined text-[12px] text-primary">verified_user</span>
+<span>Creates audit record TC-MNT-2026-0842 · Terra Crest Facilities Mesh</span>
+</div>
+</section>
+</form>
+<!-- Submission Confirmation Overlay (Hidden by Default) -->
+<div class="hidden fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4" id="confirmationModal">
+<div class="w-full max-w-sm bg-surface rounded-2xl p-6 flex flex-col items-center text-center shadow-xl">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-3">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="text-xs font-label text-primary uppercase font-bold tracking-wider mb-1">Request Dispatched</span>
+<h3 class="text-xl font-headline font-semibold text-on-surface mb-2">Work Order #TC-0842</h3>
+<p class="text-xs font-body text-secondary mb-4 leading-relaxed">
+        Plumbing priority response dispatched to Master Bathroom, Villa Lotus 12. Lead Engineer Tunde Balogun will arrive within 12 hours.
+      </p>
+<div class="w-full bg-surface-container p-3 rounded-xl mb-4 text-left flex flex-col gap-1.5">
+<div class="flex justify-between text-[11px] font-label">
+<span class="text-secondary">Resident:</span>
+<span class="font-bold text-on-surface">Dr. Funke Adeyemi</span>
+</div>
+<div class="flex justify-between text-[11px] font-label">
+<span class="text-secondary">Slot:</span>
+<span class="font-bold text-primary">Tomorrow 09:00 - 12:00</span>
+</div>
+<div class="flex justify-between text-[11px] font-label">
+<span class="text-secondary">Escrow Access:</span>
+<span class="font-bold text-on-surface">Bio-Key Authorized</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-label font-bold text-xs tracking-wide" onclick="document.getElementById('confirmationModal').classList.add('hidden')" type="button">
+        Return to Kinship Hub
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Simple chip toggle simulation for Category items
+  document.querySelectorAll('#categoryChips button').forEach(button => {
+    button.addEventListener('click', function () {
+      document.querySelectorAll('#categoryChips button').forEach(btn => {
+        btn.className = 'flex items-center gap-2.5 p-3 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all';
+        const check = btn.querySelector('.check-indicator');
+        if (check) check.remove();
+      });
+      this.className = 'flex items-center gap-2.5 p-3 rounded-lg text-left bg-primary text-on-primary transition-all';
+      if (!this.querySelector('.check-indicator')) {
+        const checkSpan = document.createElement('span');
+        checkSpan.className = 'material-symbols-outlined text-sm shrink-0 check-indicator';
+        checkSpan.style.fontVariationSettings = "'FILL' 1";
+        checkSpan.innerText = 'check_circle';
+        this.appendChild(checkSpan);
+      }
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-16 px-2"><a class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px] min-h-[44px] gap-1 text-on-surface-variant hover:text-primary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-2xl">home</span><span class="text-[11px] font-label tracking-tight">Home</span></a><a class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px] min-h-[44px] gap-1 text-on-surface-variant hover:text-primary transition-colors" data-path="access" href="#"><span class="material-symbols-outlined text-2xl">key</span><span class="text-[11px] font-label tracking-tight">Access</span></a><a class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px] min-h-[44px] gap-1 text-on-surface-variant hover:text-primary transition-colors" data-path="services" href="#"><span class="material-symbols-outlined text-2xl">local_florist</span><span class="text-[11px] font-label tracking-tight">Services</span></a><a class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px] min-h-[44px] gap-1 text-on-surface-variant hover:text-primary transition-colors" data-path="kinship-repairs" href="#"><span class="material-symbols-outlined text-2xl">diversity_3</span><span class="text-[11px] font-label tracking-tight">Kinship</span></a></div></nav></body></html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#00271b","on-tertiary-fixed-variant":"#2e4d40","tertiary-container":"#1e3c30","tertiary-fixed":"#c8ead9","surface-tint":"#3b6755","inverse-primary":"#a2d1ba","error":"#ba1a1a","on-secondary-fixed":"#002113","on-secondary-container":"#00714d","error-container":"#ffdad6","primary-container":"#0f3e2e","on-surface":"#0b1c30","on-background":"#0b1c30","secondary":"#006c49","on-surface-variant":"#414944","surface-variant":"#d3e4fe","secondary-container":"#6cf8bb","on-error-container":"#93000a","background":"#f8f9ff","on-primary-fixed":"#002116","on-primary":"#ffffff","tertiary":"#06261b","surface-container-high":"#dce9ff","surface-container-highest":"#d3e4fe","on-secondary":"#ffffff","secondary-fixed":"#6ffbbe","on-tertiary-container":"#86a797","on-primary-container":"#7ba994","surface-container-lowest":"#ffffff","on-tertiary-fixed":"#012116","on-primary-fixed-variant":"#224f3e","surface-container":"#e5eeff","surface-bright":"#f8f9ff","on-tertiary":"#ffffff","inverse-on-surface":"#eaf1ff","primary-fixed":"#bdedd6","outline-variant":"#c0c8c2","surface":"#f8f9ff","on-secondary-fixed-variant":"#005236","surface-dim":"#cbdbf5","on-error":"#ffffff","inverse-surface":"#213145","primary-fixed-dim":"#a2d1ba","outline":"#717974","secondary-fixed-dim":"#4edea3","surface-container-low":"#eff4ff","tertiary-fixed-dim":"#accebd"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter":"1rem","margin":"1rem","space-3xl":"4rem","gutter-md":"1.5rem","space-2xs":"0.125rem","margin-md":"1.5rem","space-2xl":"3rem","margin-lg":"2.5rem","space-xl":"2rem","gutter-lg":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem"},fontFamily:{"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"currency-display":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"code-mono":["JetBrains Mono"],"label-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"]},fontSize:{"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.01em","fontWeight":"700"}],"display-lg":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.03em","fontWeight":"800"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","fontWeight":"400"}],"title-lg":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.005em","fontWeight":"600"}],"display-lg-mobile":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"800"}],"currency-display":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.03em","fontWeight":"700"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.025em","fontWeight":"600"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"code-mono":["0.8125rem",{"lineHeight":"1.125rem","fontWeight":"500"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.05em","fontWeight":"700"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"600"}],"title-md":["1rem",{"lineHeight":"1.375rem","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-20 px-space-lg flex items-center gap-space-sm bg-tertiary"><div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-secondary-fixed"><span class="material-symbols-outlined text-[24px]">real_estate_agent</span></div><div class="flex flex-col"><span class="font-title-md text-title-md text-on-primary tracking-tight font-bold">LANCON ESTATE</span><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-widest">Palm Crest Portfolio</span></div></div><div class="px-space-md py-space-sm"><div class="p-space-sm rounded-lg bg-tertiary-container flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary-fixed text-[18px]">verified</span><span class="font-label-sm text-label-sm text-on-primary">Verified Portfolio</span></div><span class="font-code-mono text-code-mono text-secondary-container bg-primary px-space-xs py-space-2xs rounded">LAN-7049</span></div></div><nav class="flex flex-col gap-space-2xs px-space-md mt-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="overview-portfolio-yield" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span><span class="font-label-lg text-label-lg">Overview &amp; Yield</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="my-properties-units" href="#"><span class="material-symbols-outlined text-[20px]">apartment</span><span class="font-label-lg text-label-lg">My Properties &amp; Units</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="rent-ledger-entitlements" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-lg text-label-lg">Rent Ledger &amp; Entitlements</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="tenancy-contracts-renewals" href="#"><span class="material-symbols-outlined text-[20px]">history_edu</span><span class="font-label-lg text-label-lg">Tenancy Contracts</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="property-maintenance-repairs" href="#"><span class="material-symbols-outlined text-[20px]">handyman</span><span class="font-label-lg text-label-lg">Maintenance &amp; Repairs</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="property-documents-deeds" href="#"><span class="material-symbols-outlined text-[20px]">folder_shared</span><span class="font-label-lg text-label-lg">Documents &amp; Deeds</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="payout-accounts-settings" href="#"><span class="material-symbols-outlined text-[20px]">account_balance</span><span class="font-label-lg text-label-lg">Payout Accounts &amp; Settings</span></a></nav></div><div class="p-space-md"><div class="p-space-md rounded-xl bg-tertiary flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-wider">Disbursement Pool</span><span class="font-code-mono text-code-mono text-secondary-fixed text-[11px]">Instant Escrow</span></div><div class="font-headline-sm text-headline-sm text-on-primary font-bold">₦ 48,250,000</div><div class="flex items-center gap-space-2xs text-secondary-container font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">lock</span><span>Institutional Security</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="w-full h-full px-space-xl flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low"><span class="material-symbols-outlined text-secondary text-[20px]">location_city</span><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Portfolio</span><span class="font-title-md text-title-md text-on-surface font-semibold">Palm Crest Luxury Enclave</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] ml-space-xs">expand_more</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed"><span class="material-symbols-outlined text-[16px] text-secondary">shield_with_heart</span><span class="font-label-sm text-label-sm font-bold">Chief A. Adeleke — Verified Owner</span></div></div><div class="flex items-center gap-space-lg"><div class="flex items-center bg-surface-container-low p-space-2xs rounded-lg"><button class="px-space-sm py-space-2xs rounded bg-surface-container-lowest font-label-md text-label-md font-bold text-on-surface shadow-[0_1px_8px_rgba(0,0,0,0.04)]">NGN (₦)</button><button class="px-space-sm py-space-2xs rounded font-label-md text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-colors">USD ($)</button></div><button class="relative p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-lg text-label-lg font-bold text-on-surface">Chief A. Adeleke</span><span class="font-label-sm text-label-sm text-secondary font-medium">HNW Tier 1 Syndication</span></div><div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Sovereign Dark Hero & Aggregate Command Band -->
+<section class="relative bg-primary text-on-primary px-space-lg lg:px-space-xl py-space-xl overflow-hidden shadow-md">
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-secondary/15 blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/3 -bottom-20 w-80 h-80 rounded-full bg-secondary-fixed-dim/10 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 max-w-[1440px] mx-auto flex flex-col gap-space-lg">
+<!-- Breadcrumb & Top Utility Row -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs text-on-primary-container">
+<span class="material-symbols-outlined text-[18px]">domain_verification</span>
+<span class="font-code-mono text-code-mono uppercase tracking-wider">Syndicate Register</span>
+<span class="font-body-sm text-body-sm opacity-60">/</span>
+<span class="font-label-md text-label-md text-secondary-fixed">Palm Crest Asset Master</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-tertiary-container text-secondary-fixed font-code-mono text-code-mono">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+            Title Registry Synchronized
+          </span>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-on-primary font-label-md text-label-md transition-colors flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+            Export Audit Schedule
+          </button>
+</div>
+</div>
+<!-- Action & Filter Command Core -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-lg">
+<div class="flex flex-col max-w-2xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container font-bold mb-space-2xs">Asset Sovereign Vault</span>
+<h1 class="font-display-lg-mobile lg:font-display-lg text-display-lg-mobile lg:text-display-lg text-on-primary tracking-tight font-extrabold leading-none">
+            Properties &amp; Units Register
+          </h1>
+<p class="font-body-md text-body-md text-on-primary-container mt-space-xs">
+            Direct high-trust title depository, active lease telemetry, and automated escrow reconciliations for Chief A. Adeleke portfolio holdings.
+          </p>
+</div>
+<!-- Add Property CTA Button -->
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="px-space-lg py-space-md rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg font-bold flex items-center gap-space-xs shadow-lg hover:brightness-110 active:scale-95 transition-all" id="registerDeedBtn">
+<span class="material-symbols-outlined text-[20px]">add_moderator</span>
+            + Register New Property Deed
+          </button>
+</div>
+</div>
+<!-- Real-time Asset Metrics Quad -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md pt-space-md">
+<div class="bg-primary-container/80 backdrop-blur-md p-space-md rounded-xl flex flex-col gap-space-2xs shadow-sm">
+<div class="flex items-center justify-between text-on-primary-container">
+<span class="font-label-sm text-label-sm uppercase">Total Units Registered</span>
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">home_work</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-primary font-bold">4</div>
+<span class="font-label-sm text-label-sm text-secondary-fixed">100% Freehold &amp; Leased</span>
+</div>
+<div class="bg-primary-container/80 backdrop-blur-md p-space-md rounded-xl flex flex-col gap-space-2xs shadow-sm">
+<div class="flex items-center justify-between text-on-primary-container">
+<span class="font-label-sm text-label-sm uppercase">Cumulative Gross Rental</span>
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">payments</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-secondary-container font-bold">₦ 24,500,000</div>
+<span class="font-label-sm text-label-sm text-on-primary-container">Annual Yield: 8.84% Net</span>
+</div>
+<div class="bg-primary-container/80 backdrop-blur-md p-space-md rounded-xl flex flex-col gap-space-2xs shadow-sm">
+<div class="flex items-center justify-between text-on-primary-container">
+<span class="font-label-sm text-label-sm uppercase">Occupancy Compliance</span>
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">verified_user</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-primary font-bold">100%</div>
+<span class="font-label-sm text-label-sm text-on-primary-container">4 of 4 Units Occupied</span>
+</div>
+<div class="bg-primary-container/80 backdrop-blur-md p-space-md rounded-xl flex flex-col gap-space-2xs shadow-sm">
+<div class="flex items-center justify-between text-on-primary-container">
+<span class="font-label-sm text-label-sm uppercase">Active Tickets / Critical</span>
+<span class="material-symbols-outlined text-[20px] text-error">warning</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-error-container font-bold">1 Alert</div>
+<span class="font-label-sm text-label-sm text-on-primary-container">Plumbing (Villa 4B Assigned)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Functional Canvas: Search, Filter Tabs & Split-Panel Workspace -->
+<main class="w-full max-w-[1440px] mx-auto px-space-lg lg:px-space-xl py-space-xl flex flex-col gap-space-xl">
+<!-- Filter Bar & Search Dock -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- Search Input Container -->
+<div class="relative flex-1 min-w-[280px] max-w-lg">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-11 pr-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:shadow-md transition-all outline-none" id="unitSearchInput" placeholder="Filter by unit (e.g. Villa 4B), tenant, deed reg..." type="text"/>
+</div>
+<!-- Filter Chips Matrix -->
+<div class="flex items-center flex-wrap gap-space-xs" id="filterChipsContainer">
+<button class="filter-chip active-filter px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold transition-all shadow-sm" data-filter="all">
+          All Units (4)
+        </button>
+<button class="filter-chip px-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md font-semibold transition-all" data-filter="occupied">
+          Occupied (4)
+        </button>
+<button class="filter-chip px-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md font-semibold transition-all flex items-center gap-space-2xs" data-filter="maintenance">
+<span>Under Maintenance (1)</span>
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button class="filter-chip px-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md font-semibold transition-all flex items-center gap-space-2xs" data-filter="expiring">
+<span>Lease Expiring Soon (1)</span>
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</button>
+</div>
+<!-- View Layout Switches -->
+<div class="hidden sm:flex items-center gap-space-2xs bg-surface-container-low p-space-2xs rounded-lg">
+<button class="p-space-xs rounded bg-surface-container-lowest text-primary shadow-sm" id="viewToggleCards" title="Detailed Grid Layout">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="p-space-xs rounded text-outline hover:text-on-surface transition-colors" id="viewToggleTable" title="Tabular Institutional Layout">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+</button>
+</div>
+</div>
+<!-- Asymmetrical Layout: Assets Grid (Left 8 Cols) + Live Detail Inspector Panel (Right 4 Cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Primary Property Asset Deck (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg" id="propertiesContainer">
+<!-- CARD 1: Villa 4B (Active Maintenance, Primary Focus) -->
+<article class="property-card bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all p-space-lg flex flex-col gap-space-md relative overflow-hidden group cursor-pointer ring-2 ring-primary" data-status="occupied maintenance" data-unit="villa-4b">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-secondary"></div>
+<!-- Card Header / Title Row -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pl-space-xs">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-tertiary-fixed flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">villa</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Villa 4B</h3>
+<span class="px-space-xs py-space-2xs rounded-full bg-secondary/15 text-secondary font-code-mono text-label-sm font-bold">100% OWNED</span>
+<span class="px-space-xs py-space-2xs rounded-full bg-primary text-on-primary font-label-sm text-label-sm">Active Focus</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Palm Crest Sector B • 4-Bed Detached Villa with Pool &amp; BQ</span>
+</div>
+</div>
+<div class="flex sm:flex-col items-end justify-between sm:justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Annual Rental Contract</span>
+<span class="font-title-lg text-title-lg text-on-surface font-extrabold">₦ 7,500,000 <span class="text-body-sm font-normal text-on-surface-variant">/yr</span></span>
+</div>
+</div>
+<!-- Mid Section: Land Registry & Tenant Snapshot -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md p-space-md rounded-lg bg-surface-container-low pl-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Title Document</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-space-2xs">C of O Reg #LA-9021</span>
+<span class="font-code-mono text-code-mono text-[11px] text-secondary flex items-center gap-space-2xs mt-space-2xs">
+<span class="material-symbols-outlined text-[14px]">verified</span> Ministry Certified
+              </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Current Tenant</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-space-2xs">Engr. Tunde Bakare</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">24 mos remaining (Exp Dec 2026)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Maintenance Status</span>
+<div class="flex items-center gap-space-2xs mt-space-2xs">
+<span class="inline-flex items-center gap-space-2xs px-space-xs py-space-2xs rounded bg-error-container text-on-error-container font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[14px]">plumbing</span>
+                  1 Active Plumbing
+                </span>
+</div>
+<span class="font-code-mono text-code-mono text-[11px] text-on-surface-variant mt-space-2xs">Tech dispatched #TR-809</span>
+</div>
+</div>
+<!-- Bottom Action Deck -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-2xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">flash_on</span>
+                Prepaid Meter: Active
+              </span>
+<span class="text-outline-variant">•</span>
+<span class="inline-flex items-center gap-space-2xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">water_drop</span>
+                Borehole Split: 100%
+              </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+                Ledger
+              </button>
+<button class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-bold transition-colors flex items-center gap-space-2xs shadow-sm">
+<span class="material-symbols-outlined text-[16px]">folder_managed</span>
+                Manage Unit &amp; Documents
+              </button>
+</div>
+</div>
+</article>
+<!-- CARD 2: Penthouse 02 (High Value, Clear) -->
+<article class="property-card bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all p-space-lg flex flex-col gap-space-md relative overflow-hidden group cursor-pointer" data-status="occupied" data-unit="penthouse-02">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-secondary-fixed"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pl-space-xs">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-surface-container-high flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">apartment</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Penthouse 02</h3>
+<span class="px-space-xs py-space-2xs rounded-full bg-secondary/15 text-secondary font-code-mono text-label-sm font-bold">100% OWNED</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Palm Crest Sector A • 3-Bed Luxury Sky Penthouse</span>
+</div>
+</div>
+<div class="flex sm:flex-col items-end justify-between sm:justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Annual Rental Contract</span>
+<span class="font-title-lg text-title-lg text-on-surface font-extrabold">₦ 9,000,000 <span class="text-body-sm font-normal text-on-surface-variant">/yr</span></span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md p-space-md rounded-lg bg-surface-container-low pl-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Title Document</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-space-2xs">Deed of Assignment #LA-8419</span>
+<span class="font-code-mono text-code-mono text-[11px] text-secondary flex items-center gap-space-2xs mt-space-2xs">
+<span class="material-symbols-outlined text-[14px]">verified</span> Institutional Stamp
+              </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Current Tenant</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-space-2xs">Dr. Amina Bello</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">30 mos remaining (Exp Jun 2027)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Maintenance Status</span>
+<div class="flex items-center gap-space-2xs mt-space-2xs">
+<span class="inline-flex items-center gap-space-2xs px-space-xs py-space-2xs rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  All Clear
+                </span>
+</div>
+<span class="font-code-mono text-code-mono text-[11px] text-on-surface-variant mt-space-2xs">Audited 4 days ago</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-2xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">elevator</span>
+                Direct Keycard Elevator Lift
+              </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+                Ledger
+              </button>
+<button class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-bold transition-colors flex items-center gap-space-2xs shadow-sm">
+<span class="material-symbols-outlined text-[16px]">folder_managed</span>
+                Manage Unit &amp; Documents
+              </button>
+</div>
+</div>
+</article>
+<!-- CARD 3: Block 12, Flat 3 (Expiring in 45 Days) -->
+<article class="property-card bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all p-space-lg flex flex-col gap-space-md relative overflow-hidden group cursor-pointer" data-status="occupied expiring" data-unit="block-12-flat-3">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-error"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pl-space-xs">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-error-container/40 flex items-center justify-center text-error shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">notification_important</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Block 12, Flat 3</h3>
+<span class="px-space-xs py-space-2xs rounded-full bg-secondary/15 text-secondary font-code-mono text-label-sm font-bold">100% OWNED</span>
+<span class="px-space-xs py-space-2xs rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold animate-pulse">Expiring in 45 Days</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Palm Crest Sector C • 2-Bed Executive Apartment</span>
+</div>
+</div>
+<div class="flex sm:flex-col items-end justify-between sm:justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Annual Rental Contract</span>
+<span class="font-title-lg text-title-lg text-on-surface font-extrabold">₦ 4,500,000 <span class="text-body-sm font-normal text-on-surface-variant">/yr</span></span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md p-space-md rounded-lg bg-surface-container-low pl-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Title Document</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-space-2xs">Sublease Deed #SL-402</span>
+<span class="font-code-mono text-code-mono text-[11px] text-secondary flex items-center gap-space-2xs mt-space-2xs">
+<span class="material-symbols-outlined text-[14px]">verified</span> 99-Yr Sublease Valid
+              </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Current Tenant</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-space-2xs">Segun Adebayo</span>
+<span class="font-body-sm text-body-sm text-error font-semibold flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[14px]">alarm</span> Expiring in 45 days
+              </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Maintenance Status</span>
+<div class="flex items-center gap-space-2xs mt-space-2xs">
+<span class="inline-flex items-center gap-space-2xs px-space-xs py-space-2xs rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  All Clear
+                </span>
+</div>
+<span class="font-code-mono text-code-mono text-[11px] text-on-surface-variant mt-space-2xs">Handover Checklist Ready</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-error">notification_important</span>
+<span>Draft renewal terms pending landlord authorization (+5% proposed).</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+                Ledger
+              </button>
+<button class="px-space-md py-space-xs rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md font-bold transition-all flex items-center gap-space-2xs shadow-sm">
+<span class="material-symbols-outlined text-[16px]">send</span>
+                Send Renewal Agreement
+              </button>
+</div>
+</div>
+</article>
+<!-- CARD 4: Townhouse 07 (Active & Clear) -->
+<article class="property-card bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all p-space-lg flex flex-col gap-space-md relative overflow-hidden group cursor-pointer" data-status="occupied" data-unit="townhouse-07">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-secondary-fixed"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pl-space-xs">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-surface-container-high flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">holiday_village</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Townhouse 07</h3>
+<span class="px-space-xs py-space-2xs rounded-full bg-secondary/15 text-secondary font-code-mono text-label-sm font-bold">100% OWNED</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Palm Crest Sector B • 3-Bed Terrace Townhouse</span>
+</div>
+</div>
+<div class="flex sm:flex-col items-end justify-between sm:justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Annual Rental Contract</span>
+<span class="font-title-lg text-title-lg text-on-surface font-extrabold">₦ 3,500,000 <span class="text-body-sm font-normal text-on-surface-variant">/yr</span></span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md p-space-md rounded-lg bg-surface-container-low pl-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Title Document</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-space-2xs">Governor's Consent #GC-2019-11</span>
+<span class="font-code-mono text-code-mono text-[11px] text-secondary flex items-center gap-space-2xs mt-space-2xs">
+<span class="material-symbols-outlined text-[14px]">verified</span> Lands Bureau Endorsed
+              </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Current Tenant</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-space-2xs">Chioma Okonjo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">14 mos remaining (Exp Feb 2026)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Maintenance Status</span>
+<div class="flex items-center gap-space-2xs mt-space-2xs">
+<span class="inline-flex items-center gap-space-2xs px-space-xs py-space-2xs rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  All Clear
+                </span>
+</div>
+<span class="font-code-mono text-code-mono text-[11px] text-on-surface-variant mt-space-2xs">Routine audit current</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-2xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">solar_power</span>
+                Inverter Backed (5kVA)
+              </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+                Ledger
+              </button>
+<button class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-bold transition-colors flex items-center gap-space-2xs shadow-sm">
+<span class="material-symbols-outlined text-[16px]">folder_managed</span>
+                Manage Unit &amp; Documents
+              </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Right Column: Institutional Property Detail Inspector (4 Cols Sticky) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg lg:sticky lg:top-24">
+<!-- Inspection Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-lg relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">verified_user</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">Property Inspector</span>
+</div>
+<span class="font-code-mono text-code-mono text-secondary px-space-xs py-space-2xs bg-secondary-fixed/20 rounded font-bold">LIVE TELEMETRY</span>
+</div>
+<!-- Unit Image Thumbnail with Gradient Overlay -->
+<div class="relative w-full h-44 rounded-xl overflow-hidden shadow-inner group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Photorealistic architectural shot of a modern luxury tropical detached villa at Palm Crest Residences with private swimming pool, manicured emerald lawn, polished concrete accents, and warm afternoon natural Nigerian sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2G5DNo54A6XbqxnFLOAmdqtASaoCgqbAhDWnU2oZvdQNOVWZiBN0jhCOwK_ni7ULxD2E1q3KpIP8YoU41sIapddK3RkV0VDkRthvUKI_25sLwL8jQTgAcSYMjRJlkH0dXexksk8D1zMPrY67LsP1ThQ9XxgNdmiYW3ounjhIjRySfZ3QUASKUdKh9a4J7v5hTx4lSLUHBJUfIqE57cw4u-0iloeUfyp115lBYnUoW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent flex items-end p-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-wider">Sector B - Prime Villa Node</span>
+<span class="font-title-lg text-title-lg text-on-primary font-bold">Villa 4B • Palm Crest</span>
+</div>
+</div>
+</div>
+<!-- Verified Proof of Ownership Badge (Institutional Seal) -->
+<div class="p-space-md rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-start gap-space-sm shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[24px] mt-0.5">verified</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Verified Proof of Ownership</span>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant mt-space-2xs">
+                Approved by Palm Crest Estate Admin on <strong class="text-on-surface">12 Jan 2025</strong>. Fully reconciled against Lagos State Land Bureau registry.
+              </p>
+<div class="flex items-center gap-space-2xs mt-space-xs font-code-mono text-code-mono text-[11px] text-secondary font-semibold">
+<span>HASH: 0x9021...B8C3</span>
+<span>•</span>
+<a class="underline hover:text-primary" href="#">Verify on Ledger</a>
+</div>
+</div>
+</div>
+<!-- Detailed Architectural & Facility Specs -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Asset Specifications</span>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Land Footprint</span>
+<span class="font-title-md text-title-md text-on-surface font-bold mt-space-2xs">650 sqm</span>
+<span class="font-code-mono text-[11px] text-on-surface-variant">Freehold Parcel</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Allocated Parking</span>
+<span class="font-title-md text-title-md text-on-surface font-bold mt-space-2xs">2 Slots</span>
+<span class="font-code-mono text-[11px] text-on-surface-variant">Covered Carport B-04</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col col-span-2">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dedicated Utility Meter</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">bolt</span>
+</div>
+<span class="font-code-mono text-label-lg font-bold text-on-surface mt-space-2xs">#4509-2819-012</span>
+<div class="flex items-center justify-between mt-space-xs text-body-sm">
+<span class="text-on-surface-variant">Remaining Balance</span>
+<span class="font-semibold text-secondary">384.2 kWh (Optimal)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Direct Operational Shortcuts -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold mb-space-2xs">Direct Shortcuts</span>
+<a class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container hover:translate-x-1 text-on-surface font-label-md text-label-md font-semibold transition-all" href="#">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">description</span>
+<span>View Tenancy Agreement</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container hover:translate-x-1 text-on-surface font-label-md text-label-md font-semibold transition-all" href="#">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">electric_meter</span>
+<span>Unit Utility Consumption</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container hover:translate-x-1 text-on-surface font-label-md text-label-md font-semibold transition-all" href="#">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">handyman</span>
+<span>Maintenance Log</span>
+</div>
+<span class="px-space-xs py-space-2xs rounded bg-error-container text-on-error-container font-code-mono text-[11px] font-bold">1 Active</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container hover:translate-x-1 text-on-surface font-label-md text-label-md font-semibold transition-all" href="#">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">receipt_long</span>
+<span>Property Tax &amp; Levy Invoices</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</a>
+</div>
+<!-- Direct Dispatch Contact -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-sm">TB</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Engr. Tunde Bakare</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Primary Tenant • Villa 4B</span>
+</div>
+</div>
+<button class="p-space-xs rounded-lg bg-surface-container-lowest text-primary hover:bg-primary hover:text-on-primary transition-colors shadow-sm" title="Call Resident">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+</div>
+</div>
+<!-- Secondary Security Deposit Escrow Summary Widget -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Security Caution Deposit</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">lock</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold">₦ 1,000,000</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Held in Escrow</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Automated settlement upon end-of-tenancy condition signoff by Palm Crest Facilities Team.
+          </p>
+</div>
+</aside>
+</div>
+</main>
+<!-- Register New Property Deed Modal (Interactive Backdrop) -->
+<div class="fixed inset-0 z-50 bg-primary/80 backdrop-blur-sm flex items-center justify-center p-space-md hidden opacity-0 transition-opacity duration-300" id="registerDeedModal">
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-2xl shadow-2xl p-space-xl flex flex-col gap-space-lg relative max-h-[921px] overflow-y-auto">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Register New Property Deed</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lagos State Title Verification &amp; Estate Allocation</span>
+</div>
+</div>
+<button class="p-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" id="closeModalBtn">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Unit Number / Identifier</label>
+<input class="p-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. Penthouse 04, Villa 12" type="text"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Palm Crest Sector</label>
+<select class="p-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary transition-all">
+<option>Sector A (Ultra-Luxury Tower &amp; Penthouses)</option>
+<option>Sector B (Detached Villas &amp; Terraces)</option>
+<option>Sector C (Executive Mid-Rise Apartments)</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Title Type</label>
+<select class="p-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary transition-all">
+<option>Certificate of Occupancy (C of O)</option>
+<option>Deed of Assignment with Governor's Consent</option>
+<option>Sublease Deed / Freehold Allocation</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Registration / File #</label>
+<input class="p-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. LA-9482-CONSENT" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Upload Deed Document (PDF, JPEG, Scan)</label>
+<div class="p-space-lg rounded-xl bg-surface-container-low hover:bg-surface-container text-center flex flex-col items-center justify-center gap-space-xs cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-secondary text-[36px]">cloud_upload</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Drag and drop certified registry scan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Maximum file size: 25MB (Institutional SSL Encrypted)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="px-space-lg py-space-sm rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors" id="cancelModalBtn">
+          Cancel
+        </button>
+<button class="px-space-xl py-space-sm rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-bold transition-all shadow-md" id="submitDeedBtn">
+          Submit for Estate Admin Verification
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Filter Chips and Search Interactions
+  (function initPropertyRegister() {
+    const searchInput = document.getElementById('unitSearchInput');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.property-card');
+    const modal = document.getElementById('registerDeedModal');
+    const openBtn = document.getElementById('registerDeedBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const cancelBtn = document.getElementById('cancelModalBtn');
+    const submitBtn = document.getElementById('submitDeedBtn');
+
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const query = (searchInput.value || '').toLowerCase().trim();
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const statuses = card.dataset.status || '';
+        
+        let matchesStatus = true;
+        if (currentFilter === 'occupied') {
+          matchesStatus = statuses.includes('occupied');
+        } else if (currentFilter === 'maintenance') {
+          matchesStatus = statuses.includes('maintenance');
+        } else if (currentFilter === 'expiring') {
+          matchesStatus = statuses.includes('expiring');
+        }
+
+        const matchesQuery = !query || text.includes(query);
+
+        if (matchesStatus && matchesQuery) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Filter Chip Clicks
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'font-bold', 'active-filter', 'shadow-sm');
+          c.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'font-semibold');
+        });
+        chip.classList.add('bg-primary', 'text-on-primary', 'font-bold', 'active-filter', 'shadow-sm');
+        chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'font-semibold');
+
+        currentFilter = chip.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    // Search Input Listener
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+
+    // Modal Handlers
+    function openModal() {
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+      }, 10);
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        submitBtn.textContent = 'Submitting to Registry...';
+        setTimeout(() => {
+          submitBtn.textContent = 'Submit for Estate Admin Verification';
+          closeModal();
+        }, 800);
+      });
+    }
+
+    // Highlight card active focus when clicked
+    cards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        // avoid button hijacking
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        cards.forEach(c => c.classList.remove('ring-2', 'ring-primary'));
+        card.classList.add('ring-2', 'ring-primary');
+      });
+    });
+  })();
+</script></main></div></body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@100..900&family=Nunito+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf6f0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-fixed-variant": "#4a4538", "surface-container-highest": "#e4e0d8", "surface-bright": "#faf6f0", "surface-dim": "#dbd7cf", "on-primary-fixed-variant": "#2a6038", "outline-variant": "#c4c8bc", "background": "#faf6f0", "on-tertiary-fixed-variant": "#554020", "on-surface": "#2e3230", "surface-container-high": "#eae6de", "on-secondary-container": "#5e5548", "secondary-fixed": "#f0e8db", "outline": "#74796e", "primary-fixed": "#c8e8d0", "on-secondary": "#ffffff", "on-secondary-fixed": "#1e1a13", "on-primary-container": "#d8f0de", "tertiary-fixed": "#f8e0a8", "on-primary-fixed": "#002110", "tertiary-fixed-dim": "#dcc48e", "on-error": "#ffffff", "inverse-primary": "#8ecf9e", "surface-container-lowest": "#ffffff", "primary-container": "#78a886", "on-error-container": "#690005", "error": "#b83230", "tertiary": "#705c30", "secondary-fixed-dim": "#d4ccbf", "surface-container-low": "#f5f1ea", "surface": "#faf6f0", "primary-fixed-dim": "#8ecf9e", "on-tertiary-fixed": "#221a05", "primary": "#4a7c59", "on-primary": "#ffffff", "inverse-surface": "#2e3230", "on-tertiary-container": "#554020", "on-tertiary": "#ffffff", "surface-container": "#f0ece4", "error-container": "#ffdad8", "on-surface-variant": "#4a4e4a", "tertiary-container": "#c4a66a", "surface-variant": "#e4e0d8", "inverse-on-surface": "#f5f0e8", "on-background": "#2e3230", "secondary-container": "#f0e8db", "secondary": "#6b6358", "surface-tint": "#4a7c59" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, fontFamily: { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-20 px-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0 flex-1"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0"><span class="material-symbols-outlined text-[22px]">nest_eco_leaf</span></div><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5"><h1 class="text-xs font-semibold uppercase tracking-wider text-primary truncate">Palm Crest Residences</h1><span class="text-[10px] text-on-surface-variant/70">•</span><span class="text-[11px] font-medium text-on-surface-variant truncate">Lekki</span></div><p class="text-sm font-headline font-bold text-on-surface truncate leading-tight">Chief Adeleke Obi</p><p class="text-[11px] font-medium text-secondary truncate">Multi-Unit Owner</p></div></div><div class="flex items-center gap-1.5 shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2 right-2 min-w-[18px] h-[18px] px-1 bg-error text-on-error rounded-full text-[10px] font-bold flex items-center justify-center ring-2 ring-surface">2</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col w-full px-4 pt-20 pb-28 bg-surface"><div class="flex flex-col w-full gap-5 pb-6">
+<!-- Escrow Pool Hero Card -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-low shadow-[0_4px_24px_rgba(46,50,48,0.06)] p-6">
+<div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-primary-fixed/25 blur-3xl pointer-events-none"></div>
+<div class="absolute right-4 top-4 w-28 h-28 opacity-10 pointer-events-none text-primary">
+<svg class="w-full h-full" fill="currentColor" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="44" stroke="currentColor" stroke-dasharray="6 4" stroke-width="4"></circle>
+<path d="M50 20 L50 80 M20 50 L80 50" stroke="currentColor" stroke-width="3"></path>
+</svg>
+</div>
+<div class="relative flex items-center justify-between gap-2 mb-4">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        Sovereign Escrow Vault
+      </div>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        Tier-1 Custody
+      </div>
+</div>
+<div class="relative space-y-1 mb-5">
+<p class="text-xs uppercase tracking-wider font-semibold text-secondary">Liquid Escrow Pool</p>
+<div class="flex items-baseline gap-2">
+<h2 class="text-3xl font-headline font-bold text-on-surface tracking-tight">₦14,850,000<span class="text-xl font-normal text-on-surface-variant">.00</span></h2>
+</div>
+<p class="text-xs text-primary font-medium flex items-center gap-1 pt-0.5">
+<span class="material-symbols-outlined text-sm">lock_open</span>
+        100% Reconciled • Available for immediate sweep
+      </p>
+</div>
+<!-- Dual Metric Ribbon -->
+<div class="grid grid-cols-2 gap-3 p-3 rounded-lg bg-surface-container mb-5">
+<div class="space-y-0.5">
+<span class="text-[11px] text-secondary">Pending Clearance</span>
+<p class="text-sm font-headline font-bold text-on-surface">₦0.00</p>
+<span class="text-[10px] text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> Zero float
+        </span>
+</div>
+<div class="space-y-0.5">
+<span class="text-[11px] text-secondary">Escrow Yield (MTD)</span>
+<p class="text-sm font-headline font-bold text-on-surface">+₦142,390.40</p>
+<span class="text-[10px] text-tertiary font-semibold">12.4% Money Market</span>
+</div>
+</div>
+<!-- Sweep Destination Capsule -->
+<div class="rounded-lg bg-surface-container-high/70 p-3 mb-5">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface truncate">Stanbic IBTC Bank PLC</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface text-secondary uppercase tracking-wider">Direct Target</span>
+</div>
+<p class="text-xs font-mono text-on-surface-variant mt-0.5">Acct #0039182740</p>
+<p class="text-[11px] text-secondary truncate">Chief Adeleke Obi Commercial Escrow</p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-13 py-3.5 px-4 rounded-lg bg-primary text-on-primary font-bold text-sm tracking-wide shadow-md hover:bg-primary/90 active:scale-[0.99] transition-all flex items-center justify-center gap-2" id="sweepButton">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span>Initiate Instant Sweep to Bank (₦14,850,000)</span>
+</button>
+<div class="hidden mt-3 p-3 rounded-lg bg-primary-fixed text-on-primary-fixed text-xs font-semibold flex items-center gap-2 animate-fadeIn" id="sweepBanner">
+<span class="material-symbols-outlined text-sm">schedule_send</span>
+      Sweep dispatched to NIBSS Instant Payment gateway. Settling to Stanbic IBTC...
+    </div>
+</section>
+<!-- Automated Split & Routing Matrix -->
+<section class="rounded-xl bg-surface-container-low p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-md bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">alt_route</span>
+</div>
+<h3 class="font-headline font-bold text-base text-on-surface">Automated Payout Rules</h3>
+</div>
+<span class="text-xs font-bold text-primary px-2 py-0.5 rounded-full bg-primary-fixed/60">Active Auto-Pilot</span>
+</div>
+<!-- Split Visualizer Bar -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-xs font-medium">
+<span class="text-on-surface">95% Personal Commercial</span>
+<span class="text-tertiary font-bold">5% Sinking Fund</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 95%"></div>
+<div class="h-full bg-tertiary" style="width: 5%"></div>
+</div>
+<div class="flex justify-between text-[11px] text-secondary">
+<span>₦14,107,500.00 Disbursable</span>
+<span>₦742,500.00 Maintenance Pool</span>
+</div>
+</div>
+<!-- Payout Details Grid -->
+<div class="grid grid-cols-1 gap-2.5 pt-1">
+<div class="p-3 rounded-lg bg-surface-container flex items-start justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary text-[20px]">account_box</span>
+<div class="min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Landlord Primary Account (95%)</p>
+<p class="text-[11px] text-secondary">Stanbic IBTC • Dedicated Commercial Sweep</p>
+</div>
+</div>
+<span class="text-xs font-mono font-bold text-primary shrink-0">95.0%</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container flex items-start justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[20px]">engineering</span>
+<div class="min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Palm Crest Sinking Reserve (5%)</p>
+<p class="text-[11px] text-secondary">Capital Expenditure & Infrastructure Pool</p>
+</div>
+</div>
+<span class="text-xs font-mono font-bold text-tertiary shrink-0">5.0%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-secondary-container/60 text-on-secondary-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">event_repeat</span>
+<span class="text-xs font-medium">Scheduled Automatic Sweep</span>
+</div>
+<span class="text-xs font-bold font-mono">Friday • 16:00 WAT</span>
+</div>
+</section>
+<!-- Itemized Rent Settlement Feed -->
+<section class="rounded-xl bg-surface-container-low p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline font-bold text-base text-on-surface">Itemized Double-Entry Ledger</h3>
+<p class="text-xs text-secondary">Palm Crest Escrow Inflows & Allocations</p>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="p-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors space-y-2">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold text-on-surface">Penthouse 02 (Balogun)</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded bg-primary-fixed text-on-primary-fixed font-bold">Q4 Advance</span>
+</div>
+<p class="text-[11px] text-secondary font-mono mt-0.5">Paystack DVA #9924810294</p>
+</div>
+<div class="text-right shrink-0">
+<span class="text-sm font-headline font-bold text-primary">+₦3,125,000.00</span>
+<p class="text-[10px] text-secondary">15 Nov 2026</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 border-t-0 text-[11px]">
+<span class="inline-flex items-center gap-1 text-primary font-medium">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+            Settled & Sealed
+          </span>
+<span class="text-on-surface-variant font-mono text-[10px] bg-surface-container-high px-2 py-0.5 rounded">RCT-2026-881</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors space-y-2">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold text-on-surface">Villa Lotus 08 (Danjuma)</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded bg-secondary-container text-on-secondary-container font-semibold">Semi-Annual</span>
+</div>
+<p class="text-[11px] text-secondary font-mono mt-0.5">NIBSS Direct Credit Direct-Sweep</p>
+</div>
+<div class="text-right shrink-0">
+<span class="text-sm font-headline font-bold text-primary">+₦5,000,000.00</span>
+<p class="text-[10px] text-secondary">28 Oct 2026</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 text-[11px]">
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[13px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            Reconciled
+          </span>
+<span class="text-on-surface-variant font-mono text-[10px] bg-surface-container-high px-2 py-0.5 rounded">TX-NIBSS-9042</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors space-y-2">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold text-on-surface">Maisonette 07 (Coker)</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed font-semibold">Annual</span>
+</div>
+<p class="text-[11px] text-secondary font-mono mt-0.5">Stanbic Virtual Escrow #008812</p>
+</div>
+<div class="text-right shrink-0">
+<span class="text-sm font-headline font-bold text-primary">+₦6,500,000.00</span>
+<p class="text-[10px] text-secondary">15 Oct 2026</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 text-[11px]">
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[13px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            Reconciled
+          </span>
+<span class="text-on-surface-variant font-mono text-[10px] bg-surface-container-high px-2 py-0.5 rounded">TX-ESC-3381</span>
+</div>
+</div>
+<!-- Item 4 (Allocation Outflow) -->
+<div class="p-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors space-y-2">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold text-on-surface">Sinking Fund Reserve Transfer</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded bg-tertiary-fixed-dim text-on-tertiary-fixed font-semibold">5% CapEx</span>
+</div>
+<p class="text-[11px] text-secondary font-mono mt-0.5">Internal Escrow Allocation #SFR-26</p>
+</div>
+<div class="text-right shrink-0">
+<span class="text-sm font-headline font-bold text-secondary">-₦731,250.00</span>
+<p class="text-[10px] text-secondary">10 Oct 2026</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 text-[11px]">
+<span class="inline-flex items-center gap-1 text-tertiary font-medium">
+<span class="material-symbols-outlined text-[13px]">published_with_changes</span>
+            Internal Retention
+          </span>
+<span class="text-on-surface-variant font-mono text-[10px] bg-surface-container-high px-2 py-0.5 rounded">ALLOC-7729</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Cryptographic Proof & ICAN Audit Certificate -->
+<section class="rounded-xl bg-surface-container p-5 space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline font-bold text-sm text-on-surface">ICAN Audit Certificate</h4>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] text-primary font-bold uppercase tracking-wider">Unqualified Opinion</span>
+</div>
+<p class="text-xs text-secondary mt-0.5 leading-snug">Foluke Giwa (FCA, ICAN) • Giwa & Associates Audit Firm</p>
+</div>
+</div>
+<!-- Merkle Verification Badge -->
+<div class="p-3 rounded-lg bg-surface-container-lowest/80 space-y-1.5">
+<div class="flex items-center justify-between text-xs">
+<span class="font-semibold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">fingerprint</span>
+          SHA-256 Merkle Root
+        </span>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed px-1.5 py-0.2 rounded">VERIFIED IMMUTABLE</span>
+</div>
+<p class="font-mono text-[10px] text-on-surface-variant break-all select-all bg-surface-container-high/60 p-2 rounded">
+        e7f3c4980a1b3df5e921867c4fa61809bd623194cae812d4803dfb572230a519
+      </p>
+<div class="flex items-center justify-between text-[10px] text-secondary pt-0.5">
+<span>Block Stamp: #19,402,118</span>
+<span>Certificate #ICAN-2026-FCA-8492</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-secondary">Next Statutory Audit: 31 Dec 2026</span>
+<a class="text-primary font-bold inline-flex items-center gap-0.5 hover:underline" href="#">
+        Download Sealed PDF
+        <span class="material-symbols-outlined text-sm">download</span>
+</a>
+</div>
+</section>
+</div>
+<script>
+  (function() {
+    const sweepBtn = document.getElementById('sweepButton');
+    const sweepBanner = document.getElementById('sweepBanner');
+
+    if (sweepBtn && sweepBanner) {
+      sweepBtn.addEventListener('click', function() {
+        sweepBtn.disabled = true;
+        sweepBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>Sweeping ₦14,850,000.00...</span>';
+        sweepBtn.classList.add('opacity-80');
+        
+        setTimeout(() => {
+          sweepBanner.classList.remove('hidden');
+          sweepBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span><span>Transfer Instruction Broadcast</span>';
+          sweepBtn.classList.remove('bg-primary');
+          sweepBtn.classList.add('bg-secondary');
+        }, 1200);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="portfolio" href="#"><span class="material-symbols-outlined text-[24px]">query_stats</span><span class="text-[11px] font-medium tracking-tight">Portfolio</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="units" href="#"><span class="material-symbols-outlined text-[24px]">apartment</span><span class="text-[11px] font-medium tracking-tight">Units</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 transition-colors text-primary font-bold" data-path="rent-escrow" href="#"><span class="material-symbols-outlined text-[24px]">account_balance_wallet</span><span class="text-[11px] font-medium tracking-tight">Rent Escrow</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="tenancy" href="#"><span class="material-symbols-outlined text-[24px]">handshake</span><span class="text-[11px] font-medium tracking-tight">Tenancy</span></a></div></nav></body></html>

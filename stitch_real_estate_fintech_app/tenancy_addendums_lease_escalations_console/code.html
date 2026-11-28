@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-on-surface":"#f5f0e8","on-surface":"#2e3230","primary-container":"#78a886","on-surface-variant":"#4a4e4a","tertiary":"#705c30","outline-variant":"#c4c8bc","surface-dim":"#dbd7cf","on-secondary":"#ffffff","inverse-surface":"#2e3230","inverse-primary":"#8ecf9e","on-error":"#ffffff","error-container":"#ffdad8","on-tertiary":"#ffffff","surface-container-low":"#f5f1ea","on-primary-fixed-variant":"#2a6038","tertiary-container":"#c4a66a","on-secondary-fixed-variant":"#4a4538","surface-tint":"#4a7c59","tertiary-fixed":"#f8e0a8","on-primary-fixed":"#002110","surface-container-highest":"#e4e0d8","surface-container":"#f0ece4","on-secondary-fixed":"#1e1a13","on-error-container":"#690005","surface-bright":"#faf6f0","tertiary-fixed-dim":"#dcc48e","error":"#b83230","on-tertiary-container":"#554020","primary-fixed":"#c8e8d0","surface-variant":"#e4e0d8","on-primary":"#ffffff","on-tertiary-fixed":"#221a05","secondary-fixed-dim":"#d4ccbf","on-secondary-container":"#5e5548","surface":"#faf6f0","secondary-container":"#f0e8db","surface-container-lowest":"#ffffff","on-primary-container":"#d8f0de","secondary-fixed":"#f0e8db","on-background":"#2e3230","background":"#faf6f0","surface-container-high":"#eae6de","primary-fixed-dim":"#8ecf9e","on-tertiary-fixed-variant":"#554020","secondary":"#6b6358","outline":"#74796e","primary":"#4a7c59"},"borderRadius":{"DEFAULT":"0.5rem","lg":"1rem","xl":"1.5rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Literata"],"display":["Literata"],"body":["Nunito Sans"],"label":["Nunito Sans"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(46,50,48,0.06)]"><div class="flex flex-col gap-6"><div class="px-3 flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">domain</span></div><div><span class="block font-headline font-bold text-sm tracking-tight text-on-surface leading-tight">LANCON</span><span class="block text-[10px] tracking-widest font-semibold uppercase text-tertiary">Landlord Console</span></div></div><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-secondary-container text-on-secondary-container">v2.4</span></div><div class="mx-2 p-3 rounded-xl bg-surface-container flex flex-col gap-1.5 shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="flex items-center justify-between"><span class="text-[10px] uppercase font-bold tracking-wider text-secondary">Active Estate Node</span><span class="w-2 h-2 rounded-full bg-primary"></span></div><p class="font-headline text-xs font-semibold text-on-surface truncate">Palm Crest Residences (Lekki Ph 1)</p><span class="text-[11px] text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary">assured_workload</span>Prime Portfolio Cluster</span></div><nav class="flex flex-col gap-1 px-1" data-active-classes="bg-primary text-on-primary font-semibold shadow-sm"><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="portfolio-overview-&amp;-yield" href="#"><span class="material-symbols-outlined text-[19px]">query_stats</span><span>Portfolio Overview &amp; Yield</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="owned-units-&amp;-property-register" href="#"><span class="material-symbols-outlined text-[19px]">apartment</span><span>Owned Units &amp; Property Register</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rent-ledger-&amp;-escrow-statements" href="#"><span class="material-symbols-outlined text-[19px]">receipt_long</span><span>Rent Ledger &amp; Escrow Statements</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all bg-primary text-on-primary font-semibold shadow-sm" data-path="tenancy-addendums-&amp;-escalations" href="#"><span class="material-symbols-outlined text-[19px]">history_edu</span><span>Tenancy Addendums &amp; Escalations</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="property-maintenance-&amp;-repairs" href="#"><span class="material-symbols-outlined text-[19px]">build_circle</span><span>Property Maintenance &amp; Repairs</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="tax-&amp;-statutory-deeds" href="#"><span class="material-symbols-outlined text-[19px]">verified</span><span>Tax &amp; Statutory Deeds</span></a></nav></div><div class="mx-2 p-3.5 rounded-xl bg-surface-container-high/70 flex flex-col gap-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[17px]">shield</span><span class="text-[11px] font-bold text-on-surface">NDPA 2023 · Dual Escrow Active</span></div><p class="text-[10px] text-on-surface-variant leading-relaxed">Encrypted sovereign registry certified under Lagos State Land Bureau compliance protocols.</p></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3 min-w-0"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary text-on-primary uppercase tracking-wider shrink-0">LANCON LANDLORD</span><div class="h-4 w-px bg-outline-variant shrink-0"></div><div class="flex items-center gap-1.5 truncate"><span class="material-symbols-outlined text-tertiary text-[17px] shrink-0">verified_user</span><span class="text-xs font-headline font-semibold text-on-surface truncate">Chief Adebayo Adeleke (Verified Sovereign Owner - 4 Properties)</span></div></div><div class="flex items-center gap-3 shrink-0"><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container text-xs"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface-variant">Yield:</span><span class="font-bold text-primary">9.4% Net</span><span class="text-secondary">·</span><span class="text-on-surface-variant font-medium">Escrow Verified</span></div><div class="relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-56 lg:w-64 pl-9 pr-3 py-1.5 rounded-xl bg-surface-container-low text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="Search deeds, units, tenants..." type="text"/></div><button class="relative p-2 rounded-xl bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><div class="h-5 w-px bg-outline-variant"></div><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden 2xl:flex flex-col text-left"><span class="text-xs font-bold leading-tight text-on-surface">Ade Adeleke</span><span class="text-[10px] text-on-surface-variant">Sovereign Tier</span></div></div></div></header><main class="relative pt-16 w-full px-8 bg-surface min-h-screen"><div class="flex flex-col w-full pb-16 space-y-8">
+<!-- Statutory & Regulatory Authority Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-high p-5 shadow-[0_4px_20px_rgba(46,50,48,0.05)]">
+<div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-primary/10 blur-2xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 relative z-10">
+<div class="flex items-start gap-4">
+<div class="w-11 h-11 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-primary text-on-primary">Statutory Authority Verified</span>
+<span class="text-[11px] font-semibold text-tertiary">Lagos State Tenancy Law (2011) § 14 Enforced</span>
+<span class="text-secondary text-xs">•</span>
+<span class="text-[11px] text-on-surface-variant font-medium">Palm Crest Deed of Mutual Covenant Vol. IV Reg. 0041-LAG</span>
+</div>
+<p class="font-headline text-sm font-semibold text-on-surface mt-1">
+            Automated Escalation Protection &amp; Anti-Arbitrary Rental Surcharge Framework
+          </p>
+<p class="text-xs text-on-surface-variant leading-relaxed max-w-3xl">
+            Capped at statutory ceiling indexation with dual escrow verification. Every formal addendum generated locks stamp duty registration and certified digital signatures under the Nigerian Evidence Act (2011).
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 self-start lg:self-center">
+<div class="px-3 py-2 rounded-xl bg-surface-container flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="text-xs font-bold text-on-surface">Adeleke Sovereign Trust #0881</span>
+</div>
+<button class="px-3 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary/90 transition-all flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">history_edu</span>
+<span>Generate Statutory Form 3</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pipeline KPI Metrics Bar -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-5 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Leases Active</span>
+<span class="material-symbols-outlined text-[20px] text-primary">apartment</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="font-headline text-3xl font-bold text-on-surface">4</span>
+<span class="text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">100% Occupancy</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-2 font-medium">₦22.8M aggregate contracted ARR</p>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Active Escalations</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">trending_up</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="font-headline text-3xl font-bold text-on-surface">1</span>
+<span class="text-xs font-semibold text-tertiary bg-tertiary/15 px-2 py-0.5 rounded-full">Penthouse 02 (5%)</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-2 font-medium">42 days to covenant expiry window</p>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Executed Addendums</span>
+<span class="material-symbols-outlined text-[20px] text-primary">task_alt</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="font-headline text-3xl font-bold text-on-surface">3</span>
+<span class="text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">Archived &amp; Stamped</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-2 font-medium">Apt 4B, Townhouse 11 &amp; Suite 1</p>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Queued In Pipeline</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">schedule</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="font-headline text-3xl font-bold text-on-surface">1</span>
+<span class="text-xs font-semibold text-secondary bg-surface-container px-2 py-0.5 rounded-full">Villa 08 (15 Dec)</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-2 font-medium">Automatic draft trigger set</p>
+</div>
+</div>
+<!-- Primary Spotlight & Escalation Simulator Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- LEFT & CENTER: Active Workflow Spotlight Card (8 cols) -->
+<div class="xl:col-span-8 flex flex-col space-y-6">
+<!-- Spotlight Banner Container -->
+<div class="rounded-xl bg-surface-container p-6 shadow-[0_4px_20px_rgba(46,50,48,0.06)] relative overflow-hidden">
+<!-- Header & Unit Identity -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-lg shadow-sm">
+              PH2
+            </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary px-2 py-0.5 rounded bg-primary/10">Active Escalation Protocol</span>
+<span class="text-xs text-on-surface-variant font-medium">Ref: ADD-2026-PH02-LAG</span>
+</div>
+<h2 class="font-headline text-xl font-bold text-on-surface mt-0.5">Penthouse 02 (Block C) • Palm Crest Residences</h2>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-tertiary-container text-on-tertiary-container">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+              Awaiting Counter-Signature
+            </span>
+</div>
+</div>
+<!-- Tenant Profile & Visual Anchor -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-surface-container-low mb-6">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm shrink-0" data-alt="Professional portrait photograph of a distinguished 50-year-old Nigerian senior engineer executive wearing tailored business attire, warm studio ambient lighting, neutral olive and cream background, confident and composed posture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgAfOZyqBGHP5cDzG-DtIKC18_X4kuQ62T0UKtZbB56QL5kX4H8F0M4btNG0w5h-yQRLmtEEURy3TMohcaAnb1xYBH8h0os9redDnu4zlZRjKUBqcfBrta4pQcBc_TCrFnFrSfYCjXmfAXDd8J-B_eIBkCp54VIN8UlhJ6xa1mx7LKhzTPWY1n3zLF-zjifLbIaqQJ4lovmZG33hqhsf1qIlsSDDQSPnMn5kGJtxku"/>
+<div class="min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Engr. Babatunde Balogun</p>
+<p class="text-[11px] text-on-surface-variant truncate">Managing Partner, Balogun Energy Consulting</p>
+<span class="text-[10px] text-tertiary font-semibold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px]">shield</span> Tier-1 Prime Covenant Tenant
+              </span>
+</div>
+</div>
+<div class="flex flex-col justify-center px-2">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Current Base Rent</span>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-headline text-lg font-bold text-on-surface">₦6,200,000</span>
+<span class="text-[11px] text-on-surface-variant">/ annum</span>
+</div>
+<span class="text-[10px] text-on-surface-variant">Term: 01 Jan 2026 – 31 Dec 2026</span>
+</div>
+<div class="flex flex-col justify-center px-2 bg-surface-container rounded-lg p-2.5">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-wider text-primary">Proposed +5% Escalation</span>
+<span class="text-[10px] font-extrabold text-primary bg-primary/10 px-1.5 py-0.2 rounded">+₦310k/yr</span>
+</div>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline text-lg font-bold text-primary">₦6,510,000</span>
+<span class="text-[11px] text-primary">/ annum</span>
+</div>
+<span class="text-[10px] text-on-surface-variant">₦542,500/mo automated Paystack escrow</span>
+</div>
+</div>
+<!-- SLA Progress Timeline Tracker -->
+<div class="mb-6 p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">timelapse</span>
+<span class="text-xs font-bold text-on-surface">Statutory 60-Day SLA &amp; Timeline</span>
+</div>
+<div class="text-right">
+<span class="text-xs font-headline font-bold text-error">42 Days Remaining</span>
+<span class="text-[11px] text-on-surface-variant ml-1 font-medium">(Window closes 15 Dec 2026)</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-highest h-2.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 30%;"></div>
+</div>
+<div class="grid grid-cols-3 text-[11px] text-on-surface-variant pt-1 font-medium">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>18 Nov: Dispatched via Secure Portal</span>
+</div>
+<div class="text-center font-bold text-tertiary">
+<span>01 Dec: Follow-up WhatsApp ping sent</span>
+</div>
+<div class="text-right text-secondary">
+<span>15 Dec: Default Acceptance Target</span>
+</div>
+</div>
+</div>
+<!-- Digital Addendum Dossier (Interactive PDF Preview Mock) -->
+<div class="flex flex-col space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">picture_as_pdf</span>
+<h3 class="font-headline text-sm font-bold text-on-surface">Statutory Addendum Instrument (Form 3B-LAG) Preview</h3>
+</div>
+<span class="text-[10px] font-semibold text-secondary uppercase tracking-widest">SHA-256 Validated</span>
+</div>
+<div class="p-6 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm relative overflow-hidden">
+<div class="absolute right-4 top-4 opacity-15 pointer-events-none">
+<span class="material-symbols-outlined text-[120px] text-tertiary">approval</span>
+</div>
+<!-- Instrument Header inside PDF Sheet -->
+<div class="flex items-center justify-between pb-4 border-b border-surface-container-highest">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center font-bold text-xs text-on-surface">
+                  PC
+                </div>
+<div>
+<h4 class="font-headline font-bold text-xs uppercase tracking-wide">Deed of Addendum &amp; Rent Variation</h4>
+<p class="text-[10px] text-on-surface-variant">Lagos State Judiciary Registry Reg: LAG/2026/COV-4011</p>
+</div>
+</div>
+<div class="text-right">
+<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-secondary-container text-on-secondary-container uppercase">Section 14 Compliant</span>
+<p class="text-[10px] text-secondary mt-0.5">Lekki Ph 1 Registry</p>
+</div>
+</div>
+<!-- PDF Body excerpt -->
+<div class="py-4 space-y-3 text-xs leading-relaxed text-on-surface-variant">
+<p>
+<strong class="text-on-surface">THIS TENANCY ADDENDUM</strong> is made this 18th day of November, 2026, <strong>BETWEEN:</strong>
+<span class="text-on-surface font-semibold">CHIEF ADEBAYO ADELEKE</span> ("The Landlord") and 
+                <span class="text-on-surface font-semibold">ENGR. BABATUNDE BALOGUN</span> ("The Tenant").
+              </p>
+<div class="p-3 rounded-lg bg-surface-container-low text-xs space-y-1.5">
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Demised Premises:</span>
+<span class="text-on-surface">Penthouse Suite 02, Block C, Palm Crest Residences, Lekki Phase 1, Lagos State.</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Adjusted Annual Consideration:</span>
+<span class="font-bold text-primary">₦6,510,000 (Six Million, Five Hundred and Ten Thousand Naira Only)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">Payment Mechanism:</span>
+<span>Automated Paystack Virtual Escrow Account (DVA #0199482103)</span>
+</div>
+</div>
+</div>
+<!-- Dual Electronic Signature Verification Blocks -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase text-secondary">Landlord Digital Seal</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-primary text-on-primary">Signed</span>
+</div>
+<p class="font-headline italic text-xs text-primary font-bold mt-2">Chief Adebayo Adeleke</p>
+<p class="text-[9px] text-on-surface-variant mt-0.5">Cert ID: ADL-LAG-99210-EO</p>
+</div>
+<div class="flex items-center gap-1.5 text-[9px] text-secondary mt-2">
+<span class="material-symbols-outlined text-[12px] text-primary">check</span>
+<span>Signed 18 Nov 2026, 09:14 WAT</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase text-secondary">Tenant Counter-Signature</span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-tertiary-container text-on-tertiary-container">Pending OTP</span>
+</div>
+<p class="font-headline italic text-xs text-on-surface-variant font-medium mt-2">Awaiting Engr. B. Balogun</p>
+<p class="text-[9px] text-on-surface-variant mt-0.5">Auth: Tel +234-803-***-4921</p>
+</div>
+<div class="flex items-center gap-1.5 text-[9px] text-tertiary mt-2">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>Dispatched to secure recipient email</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Control Buttons -->
+<div class="flex flex-wrap items-center justify-end gap-3 mt-6 pt-4">
+<button class="px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-container-highest transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Modify Terms (Within 5% Cap)</span>
+</button>
+<button class="px-4 py-2.5 rounded-xl bg-tertiary text-on-tertiary text-xs font-semibold hover:bg-tertiary/90 transition-colors flex items-center gap-2 shadow-sm" onclick="alert('Instant statutory reminder dispatched via WhatsApp Business API and email to Engr. Babatunde Balogun.')" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Resend WhatsApp &amp; Email Prompt</span>
+</button>
+<button class="px-4 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-sm" onclick="alert('Downloading executed certified addendum packet with Lagos Stamp Duty certificate.')" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Executed Addendum PDF</span>
+</button>
+</div>
+</div>
+<!-- Executed Covenants & Tenancy Addendum Archive Table -->
+<div class="rounded-xl bg-surface-container-low p-6 shadow-[0_4px_20px_rgba(46,50,48,0.04)]">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="font-headline text-base font-bold text-on-surface">Registered Covenant Archive &amp; Tenancy Records</h3>
+<p class="text-xs text-on-surface-variant">Complete audit trail of executed indexations and renewal deeds</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container text-on-surface-variant">3 Executed</span>
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs text-on-surface">
+<thead>
+<tr class="text-[10px] font-bold uppercase tracking-wider text-secondary bg-surface-container rounded-lg">
+<th class="py-3 px-3.5 rounded-l-lg">Property Unit</th>
+<th class="py-3 px-3.5">Tenant Details</th>
+<th class="py-3 px-3.5">Term &amp; Indexation</th>
+<th class="py-3 px-3.5">Escalated Rate</th>
+<th class="py-3 px-3.5">Certification &amp; Stamp</th>
+<th class="py-3 px-3.5 text-right rounded-r-lg">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Item 1: Apartment 4B -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-4 px-3.5 font-bold">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-primary-container/30 text-on-primary-fixed font-bold flex items-center justify-center text-[10px]">4B</span>
+<span>Apartment 4B</span>
+</div>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-bold text-on-surface block">Dr. Folashade Coker</span>
+<span class="text-[10px] text-on-surface-variant">Consultant Surgeon, Reddington</span>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-semibold block text-on-surface">2026–2028 Term Renewal</span>
+<span class="text-[10px] text-primary font-bold">+5.0% Statutory Index</span>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-headline font-bold text-on-surface text-sm block">₦5,200,000</span>
+<span class="text-[10px] text-on-surface-variant">Annual Escrow</span>
+</td>
+<td class="py-4 px-3.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">verified</span>
+<span class="text-[10px] font-mono text-on-surface-variant font-medium">#PC-88942-LX</span>
+</div>
+<span class="text-[9px] text-primary font-bold block mt-0.5">Dual Signed • Stamp Paid</span>
+</td>
+<td class="py-4 px-3.5 text-right">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" title="Download Addendum Deed" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+</button>
+</td>
+</tr>
+<!-- Item 2: Townhouse 11 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-4 px-3.5 font-bold">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-primary-container/30 text-on-primary-fixed font-bold flex items-center justify-center text-[10px]">T11</span>
+<span>Townhouse 11</span>
+</div>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-bold text-on-surface block">Kester Monye</span>
+<span class="text-[10px] text-on-surface-variant">Director, Sahara Offshore Tech</span>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-semibold block text-on-surface">2025–2027 Bi-annual Index</span>
+<span class="text-[10px] text-tertiary font-bold">+5.0% Covenant Baseline</span>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-headline font-bold text-on-surface text-sm block">₦7,800,000</span>
+<span class="text-[10px] text-on-surface-variant">Annual Escrow</span>
+</td>
+<td class="py-4 px-3.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">verified</span>
+<span class="text-[10px] font-mono text-on-surface-variant font-medium">#PC-77218-ST</span>
+</div>
+<span class="text-[9px] text-tertiary font-bold block mt-0.5">LIRS Stamp Duty Confirmed</span>
+</td>
+<td class="py-4 px-3.5 text-right">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" title="Download Addendum Deed" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+</button>
+</td>
+</tr>
+<!-- Item 3: Villa 08 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-4 px-3.5 font-bold">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-secondary-container text-on-secondary-container font-bold flex items-center justify-center text-[10px]">V08</span>
+<span>Villa 08</span>
+</div>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-bold text-on-surface block">Danjuma Tenancy</span>
+<span class="text-[10px] text-on-surface-variant">Alhaji Haliru Danjuma</span>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-semibold block text-on-surface">Term Expiry: 31 Jan 2027</span>
+<span class="text-[10px] text-secondary font-bold">Scheduled for Addendum Queue</span>
+</td>
+<td class="py-4 px-3.5">
+<span class="font-headline font-bold text-on-surface text-sm block">₦9,000,000</span>
+<span class="text-[10px] text-on-surface-variant">Base Existing</span>
+</td>
+<td class="py-4 px-3.5">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container-high text-secondary">
+                    Queued: 15 Dec 2026
+                  </span>
+<span class="text-[9px] text-on-surface-variant block mt-0.5">Auto-notice generation</span>
+</td>
+<td class="py-4 px-3.5 text-right">
+<button class="px-2.5 py-1 rounded bg-primary/10 text-primary hover:bg-primary/20 text-[10px] font-bold transition-colors" type="button">
+                    Draft Early
+                  </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- RIGHT: Statutory Simulator & NDPA Governance Engine (4 cols) -->
+<div class="xl:col-span-4 flex flex-col space-y-6">
+<!-- Interactive Escalation Simulator -->
+<div class="rounded-xl bg-surface-container p-6 shadow-[0_4px_20px_rgba(46,50,48,0.06)] flex flex-col space-y-5">
+<div class="flex items-center justify-between pb-3 border-b border-surface-container-high">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">calculate</span>
+<div>
+<h3 class="font-headline text-sm font-bold text-on-surface">Yield &amp; Escalation Engine</h3>
+<p class="text-[10px] text-on-surface-variant">Simulate statutory rate variations</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-primary text-on-primary">Cap: 7% Max</span>
+</div>
+<div class="space-y-4">
+<!-- Property Selector -->
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-secondary mb-1.5">Target Sovereign Asset</label>
+<select class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 font-medium" id="sim-unit">
+<option selected="" value="6200000">Penthouse 02 (Current: ₦6,200,000)</option>
+<option value="5200000">Apartment 4B (Current: ₦5,200,000)</option>
+<option value="7800000">Townhouse 11 (Current: ₦7,800,000)</option>
+<option value="9000000">Villa 08 (Current: ₦9,000,000)</option>
+</select>
+</div>
+<!-- Base Rent Input -->
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-secondary mb-1.5">Existing Base Rent (₦)</label>
+<input class="w-full px-3 py-2 rounded-xl bg-surface-container-low text-xs font-bold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" id="sim-base" step="50000" type="number" value="6200000"/>
+</div>
+<!-- Indexation Percentage Selector Buttons -->
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-secondary mb-1.5">Statutory Indexation Rate</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="rate-btn py-2 rounded-xl text-xs font-bold bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-rate="0.03" type="button">
+                3% (Soft)
+              </button>
+<button class="rate-btn py-2 rounded-xl text-xs font-bold bg-primary text-on-primary shadow-sm transition-all" data-rate="0.05" type="button">
+                5% (Statutory)
+              </button>
+<button class="rate-btn py-2 rounded-xl text-xs font-bold bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-rate="0.07" type="button">
+                7% (Ceiling)
+              </button>
+</div>
+</div>
+<!-- Live Output Computation Card -->
+<div class="p-4 rounded-xl bg-surface-container-low space-y-3">
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface-variant">Annual Increment:</span>
+<span class="font-bold text-primary font-headline" id="sim-increment">+₦310,000</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface-variant">New Monthly Run-Rate:</span>
+<span class="font-bold text-on-surface" id="sim-monthly">₦542,500 / mo</span>
+</div>
+<div class="pt-2 border-t border-surface-container flex justify-between items-baseline">
+<span class="text-xs font-bold text-on-surface">Adjusted Annual Rent:</span>
+<span class="font-headline text-lg font-bold text-primary" id="sim-total">₦6,510,000</span>
+</div>
+</div>
+<!-- One-Click Legal Draft Trigger -->
+<button class="w-full py-3 rounded-xl bg-primary text-on-primary text-xs font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-sm" onclick="alert('Statutory Lagos Tenancy Law Notice Draft generated successfully with customized variables.')" type="button">
+<span class="material-symbols-outlined text-[18px]">post_add</span>
+<span>Generate Certified Notice Draft</span>
+</button>
+</div>
+</div>
+<!-- NDPA 2023 Statutory Covenant Compliance Checklist -->
+<div class="rounded-xl bg-surface-container-low p-6 shadow-[0_4px_20px_rgba(46,50,48,0.04)] space-y-4">
+<div class="flex items-center gap-2.5 pb-2">
+<span class="material-symbols-outlined text-primary text-[20px]">format_image_left</span>
+<div>
+<h4 class="font-headline text-xs font-bold text-on-surface">Covenant &amp; NDPA 2023 Verification</h4>
+<p class="text-[10px] text-on-surface-variant">Lagos Real Estate Regulatory Authority (LASRERA)</p>
+</div>
+</div>
+<div class="space-y-2.5 text-xs">
+<div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[17px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<span class="font-bold text-on-surface block text-[11px]">Notice Window Adherence</span>
+<p class="text-[10px] text-on-surface-variant">Minimum 30-day statutory pre-notice preserved prior to tenancy anniversary.</p>
+</div>
+</div>
+<div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[17px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<span class="font-bold text-on-surface block text-[11px]">NDPA Data Consent Protocol</span>
+<p class="text-[10px] text-on-surface-variant">Encrypted biometric authorization token verified under NITDA sovereign keys.</p>
+</div>
+</div>
+<div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[17px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<span class="font-bold text-on-surface block text-[11px]">Mutual Covenant Arbitration</span>
+<p class="text-[10px] text-on-surface-variant">Palm Crest Estate Association Alternative Dispute Resolution clause activated.</p>
+</div>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-high/60 flex items-center justify-between">
+<span class="text-[10px] font-bold text-secondary uppercase">Integrity Score</span>
+<span class="text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified</span> 100% Fully Compliant
+          </span>
+</div>
+</div>
+<!-- Quick Escalation Policy Directive -->
+<div class="p-5 rounded-xl bg-tertiary-container/30 text-on-surface space-y-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">policy</span>
+<span class="text-xs font-bold text-tertiary uppercase tracking-wider">Adeleke Trust Rulebook</span>
+</div>
+<p class="text-xs leading-relaxed text-on-surface-variant">
+          "Rent increases beyond 5% must be submitted to the Chief Adebayo Adeleke Family Sovereign Council 60 days before dispatch. No direct verbal renegotiation without signed addendum."
+        </p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initEscalationSimulator() {
+    const baseInput = document.getElementById('sim-base');
+    const unitSelect = document.getElementById('sim-unit');
+    const incrementEl = document.getElementById('sim-increment');
+    const monthlyEl = document.getElementById('sim-monthly');
+    const totalEl = document.getElementById('sim-total');
+    const rateButtons = document.querySelectorAll('.rate-btn');
+    
+    let currentRate = 0.05;
+
+    function formatNaira(num) {
+      return '₦' + Math.round(num).toLocaleString('en-NG');
+    }
+
+    function recalculate() {
+      const baseVal = parseFloat(baseInput.value) || 0;
+      const increment = baseVal * currentRate;
+      const total = baseVal + increment;
+      const monthly = total / 12;
+
+      incrementEl.textContent = '+' + formatNaira(increment);
+      monthlyEl.textContent = formatNaira(monthly) + ' / mo';
+      totalEl.textContent = formatNaira(total);
+    }
+
+    if (unitSelect) {
+      unitSelect.addEventListener('change', (e) => {
+        baseInput.value = e.target.value;
+        recalculate();
+      });
+    }
+
+    if (baseInput) {
+      baseInput.addEventListener('input', recalculate);
+    }
+
+    rateButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        rateButtons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        currentRate = parseFloat(btn.dataset.rate) || 0.05;
+        recalculate();
+      });
+    });
+
+    recalculate();
+  })();
+</script></main></div></body></html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-container": "#c4a66a",
+          "surface-variant": "#e4e0d8",
+          "tertiary": "#705c30",
+          "surface-dim": "#dbd7cf",
+          "secondary-container": "#f0e8db",
+          "surface": "#faf6f0",
+          "on-primary": "#ffffff",
+          "secondary": "#6b6358",
+          "surface-tint": "#4a7c59",
+          "on-secondary-container": "#5e5548",
+          "primary-fixed": "#c8e8d0",
+          "outline": "#74796e",
+          "on-tertiary-container": "#554020",
+          "on-secondary-fixed-variant": "#4a4538",
+          "outline-variant": "#c4c8bc",
+          "tertiary-fixed-dim": "#dcc48e",
+          "error": "#b83230",
+          "surface-container-low": "#f5f1ea",
+          "inverse-on-surface": "#f5f0e8",
+          "inverse-primary": "#8ecf9e",
+          "on-background": "#2e3230",
+          "primary": "#4a7c59",
+          "on-tertiary-fixed": "#221a05",
+          "on-secondary": "#ffffff",
+          "on-tertiary-fixed-variant": "#554020",
+          "on-primary-container": "#d8f0de",
+          "surface-container": "#f0ece4",
+          "surface-container-highest": "#e4e0d8",
+          "error-container": "#ffdad8",
+          "surface-bright": "#faf6f0",
+          "on-primary-fixed": "#002110",
+          "surface-container-high": "#eae6de",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed": "#f0e8db",
+          "background": "#faf6f0",
+          "on-primary-fixed-variant": "#2a6038",
+          "on-error-container": "#690005",
+          "on-surface-variant": "#4a4e4a",
+          "tertiary-fixed": "#f8e0a8",
+          "secondary-fixed-dim": "#d4ccbf",
+          "on-tertiary": "#ffffff",
+          "inverse-surface": "#2e3230",
+          "primary-container": "#78a886",
+          "on-secondary-fixed": "#1e1a13",
+          "on-error": "#ffffff",
+          "primary-fixed-dim": "#8ecf9e",
+          "on-surface": "#2e3230"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.5rem",
+          "lg": "1rem",
+          "xl": "1.5rem",
+          "full": "9999px"
+        },
+        "spacing": {},
+        "fontFamily": {
+          "headline": [
+            "Literata"
+          ],
+          "display": [
+            "Literata"
+          ],
+          "body": [
+            "Nunito Sans"
+          ],
+          "label": [
+            "Nunito Sans"
+          ]
+        },
+        "fontSize": {}
+      }
+    }
+  }</script></head><body class="bg-background font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between py-5 px-4 shadow-[0_1px_8px_rgba(46,50,48,0.05)]"><div class="flex flex-col gap-5"><div class="flex items-center gap-3 px-2"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline font-bold text-lg shadow-[0_4px_20px_rgba(46,50,48,0.08)]"><span class="material-symbols-outlined text-2xl">holiday_village</span></div><div class="flex flex-col min-w-0"><span class="font-headline font-semibold text-sm tracking-tight text-on-surface leading-tight truncate">Palm Crest Living</span><span class="text-[11px] font-medium tracking-wide text-secondary uppercase leading-none mt-0.5">LANCON Estate Ops</span></div></div><div class="bg-secondary-container/80 rounded-xl px-3 py-2.5 flex items-center justify-between transition-colors"><div class="flex items-center gap-2.5 min-w-0"><span class="material-symbols-outlined text-tertiary text-lg shrink-0">location_city</span><div class="min-w-0 flex flex-col"><span class="text-[10px] tracking-wider uppercase font-semibold text-tertiary leading-none">Active Estate</span><span class="text-xs font-semibold text-on-secondary-container truncate mt-0.5">Palm Crest · Lekki Ph 1</span></div></div><span class="material-symbols-outlined text-on-secondary-container text-base shrink-0">unfold_more</span></div><nav class="flex flex-col gap-1 overflow-y-auto max-h-[calc(100vh-270px)] pr-1" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(46,50,48,0.08)]"><a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-xl transition-all bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(46,50,48,0.08)]" data-path="overview" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">dashboard</span><span>Overview / Command</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="units-and-properties" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">apartment</span><span>Units &amp; Property Register</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="occupancy-and-approvals" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">how_to_reg</span><span>Occupancy &amp; Approvals</span></div><span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-tertiary-container text-on-tertiary-container">4</span></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="tenancy-and-escalations" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">assignment_late</span><span>Tenancy &amp; Escalations</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="treasury-and-finance" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">account_balance_wallet</span><span>Treasury &amp; Finance</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="security-and-gate-access" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">shield</span><span>Security &amp; Gate Access</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="maintenance-and-work-orders" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">build</span><span>Maintenance &amp; Orders</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="facilities-and-amenities" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">pool</span><span>Facilities &amp; Amenities</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="announcements-and-notices" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">campaign</span><span>Announcements &amp; Notices</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="settings-and-staff-roles" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">admin_panel_settings</span><span>Settings &amp; Staff Roles</span></div></a></nav></div><div class="pt-4 px-2 bg-surface-container rounded-xl flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 pb-3"><span class="material-symbols-outlined text-primary text-base">verified_user</span><div class="flex flex-col min-w-0"><span class="text-[11px] font-semibold text-on-surface truncate">LANCON Ops v2.4</span><span class="text-[10px] text-secondary truncate">Security Sync: Online</span></div></div><span class="h-2 w-2 rounded-full bg-primary shrink-0 mb-3"></span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 flex items-center justify-between px-8 gap-4"><div class="flex items-center gap-6"><div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container/70 text-on-secondary-container text-xs font-semibold"><span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span><span class="tracking-wide text-[11px]">LIVE TELEMETRY · 98.4% POWER YIELD</span></div><div class="hidden xl:flex items-center gap-1.5 text-xs text-secondary font-medium"><span class="material-symbols-outlined text-sm">schedule</span><span>WAT · Lagos</span></div></div><div class="flex items-center gap-4 flex-1 max-w-md"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-secondary/70 text-xs rounded-xl pl-9 pr-4 py-2 focus:outline-none focus:bg-surface-container transition-all" placeholder="Search unit (e.g. Block C4), resident name, pass code..." type="text"/></div></div><div class="flex items-center gap-3 shrink-0"><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-error-container text-on-error-container text-xs font-bold hover:bg-error hover:text-on-error transition-colors"><span class="material-symbols-outlined text-base">fmd_bad</span><span>SOS</span></button><button class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-3 pl-2"><div class="hidden sm:flex flex-col text-right"><span class="text-xs font-semibold text-on-surface">Engr. Mustapha Aliyu</span><span class="text-[10px] text-secondary">General Manager</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-8 py-8 flex flex-col gap-8 max-w-[1600px] mx-auto w-full">
+<!-- Executive Greeting & Action Toolbar -->
+<section class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-2">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[11px] font-bold uppercase tracking-widest text-primary">Operations Executive Suite</span>
+<span class="text-xs text-secondary/60">/</span>
+<span class="text-xs font-semibold text-secondary">Lekki Phase 1 Precinct</span>
+</div>
+<h1 class="font-headline text-3xl xl:text-4xl font-normal text-on-surface tracking-tight leading-tight">
+          Good morning, <span class="italic font-normal text-primary">Engr. Mustapha</span>
+</h1>
+<p class="text-sm text-secondary font-medium tracking-normal">
+          Palm Crest Residences · 248 Total Units · Operational Matrix Active
+        </p>
+</div>
+<!-- Action Buttons & Synced Status -->
+<div class="flex flex-col sm:flex-row sm:items-center gap-3">
+<div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container text-xs font-medium text-secondary">
+<span class="material-symbols-outlined text-primary text-base">cloud_done</span>
+<span>14:30 WAT · Ledger Balanced</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-high hover:bg-surface-variant text-on-surface text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm text-primary">request_quote</span>
+<span>Demand Notices</span>
+</button>
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-high hover:bg-surface-variant text-on-surface text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm text-primary">domain_add</span>
+<span>Register Unit</span>
+</button>
+<button class="px-3.5 py-2 rounded-xl bg-surface-container-high hover:bg-surface-variant text-on-surface text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm text-primary">campaign</span>
+<span>New Broadcast</span>
+</button>
+<button class="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm hover:opacity-90">
+<span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+<span>Export Ops Report</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Hero KPI Metric Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: Units -->
+<div class="relative bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Total Portfolio Units</span>
+<span class="font-headline text-3xl font-semibold text-on-surface mt-1">248</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">apartment</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-2">
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 94.4%"></div>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="font-semibold text-on-surface">234 Occupied <span class="text-secondary font-normal">(14 Vacant)</span></span>
+<span class="text-primary font-bold inline-flex items-center">
+<span class="material-symbols-outlined text-xs mr-0.5">trending_up</span>94.4% (+1.2%)
+            </span>
+</div>
+</div>
+</div>
+<!-- Card 2: Verified Residents -->
+<div class="relative bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Verified Residents</span>
+<span class="font-headline text-3xl font-semibold text-on-surface mt-1">612</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/30 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">groups</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-secondary font-medium">Adults: <strong class="text-on-surface font-semibold">489</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-secondary font-medium">Dependants: <strong class="text-on-surface font-semibold">123</strong></span>
+</div>
+</div>
+</div>
+<!-- Card 3: Estate Collections -->
+<div class="relative bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Q1 Estate Collections</span>
+<span class="font-headline text-2xl xl:text-3xl font-semibold text-on-surface mt-1 tracking-tight">₦46.25M</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">account_balance</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex flex-col gap-2">
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 93.2%"></div>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-secondary">Target: ₦49.60M</span>
+<span class="text-tertiary font-bold">₦3.35M Pending</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Gate Security Metric -->
+<div class="relative bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Gate Flow (Today)</span>
+<span class="font-headline text-3xl font-semibold text-on-surface mt-1">148</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 text-on-primary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">shield_person</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-sm">verified</span>
+<span class="text-on-surface font-semibold">0 Incidents</span>
+</div>
+<span class="text-secondary font-medium">24 On Premises</span>
+</div>
+</div>
+</section>
+<!-- Operational Split Board -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Critical Workboards (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<!-- Queue 1: Pending Approvals Queue -->
+<div class="bg-surface-container-low rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-tertiary/10 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">how_to_reg</span>
+</div>
+<div>
+<h2 class="font-headline text-lg font-semibold text-on-surface">Critical Review Queue</h2>
+<p class="text-xs text-secondary font-medium">4 pending move-in and unit registration dossiers</p>
+</div>
+</div>
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#">
+<span>View All</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+<div class="flex flex-col gap-3 mt-2">
+<!-- Row 1 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl bg-surface-container gap-3 transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline font-semibold text-xs shrink-0">
+                  AO
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Dr. Adeleke Ogunlesi</span>
+<span class="text-[11px] text-secondary">Block D2, Villa 14 · Owner Resident</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end sm:self-center">
+<span class="px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary text-[10px] font-bold uppercase tracking-wider">KYC Complete</span>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:opacity-90 transition-opacity">Approve</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface text-xs font-semibold hover:bg-surface-variant transition-colors">Review</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl bg-surface-container gap-3 transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline font-semibold text-xs shrink-0">
+                  FE
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Folashade &amp; Emeka Anyaoku</span>
+<span class="text-[11px] text-secondary">Block A5, Apt 03 · New Tenant</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end sm:self-center">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">Bond Cleared</span>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:opacity-90 transition-opacity">Approve</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface text-xs font-semibold hover:bg-surface-variant transition-colors">Review</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl bg-surface-container gap-3 transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline font-semibold text-xs shrink-0">
+                  KM
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Kester &amp; Maria Monye</span>
+<span class="text-[11px] text-secondary">Block C1, Villa 08 · Modification Permit</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end sm:self-center">
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">Drawings Ready</span>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:opacity-90 transition-opacity">Approve</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface text-xs font-semibold hover:bg-surface-variant transition-colors">Review</button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl bg-surface-container gap-3 transition-colors hover:bg-surface-container-high">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline font-semibold text-xs shrink-0">
+                  TI
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Tariq Ibrahim</span>
+<span class="text-[11px] text-secondary">Block F4, Apt 11 · Domestic Staff Pass</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end sm:self-center">
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-secondary text-[10px] font-bold uppercase tracking-wider">ID Verified</span>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:opacity-90 transition-opacity">Approve</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface text-xs font-semibold hover:bg-surface-variant transition-colors">Review</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Tenancy Expiry Watchlist -->
+<div class="bg-surface-container-low rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-error/10 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">event_busy</span>
+</div>
+<div>
+<h2 class="font-headline text-lg font-semibold text-on-surface">Tenancy Expiry Watchlist</h2>
+<p class="text-xs text-secondary font-medium">3 active leases expiring in less than 60 calendar days</p>
+</div>
+</div>
+<span class="text-xs font-bold text-tertiary bg-tertiary/10 px-2.5 py-1 rounded-full">3 Critical Notices</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Item 1: High Priority -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-error/15 text-error flex items-center justify-center font-bold text-sm shrink-0">
+                  18d
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">Penthouse 02 · Babatunde Balogun</span>
+<span class="px-2 py-0.2 rounded bg-error-container text-on-error-container text-[10px] font-bold uppercase">Escalate</span>
+</div>
+<p class="text-xs text-secondary mt-0.5">Annual Service Charge &amp; Lease renewal notice unanswered (Sent 45d ago)</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end md:self-center shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-error text-on-error text-xs font-bold hover:opacity-90">Issue Demand</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface text-xs font-semibold">Contact Tenant</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary/15 text-tertiary flex items-center justify-center font-bold text-sm shrink-0">
+                  34d
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">Block B2, Villa 04 · Chief Anthony Nnamdi</span>
+<span class="px-2 py-0.2 rounded bg-tertiary-container text-on-tertiary-container text-[10px] font-bold uppercase">In Negotiation</span>
+</div>
+<p class="text-xs text-secondary mt-0.5">Lease term renewal agreement drafted; awaiting counterpart signature</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end md:self-center shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface text-xs font-semibold">Track Legal</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-sm shrink-0">
+                  52d
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">Block E1, Apt 07 · Mrs. Halima Bello</span>
+<span class="px-2 py-0.2 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase">Intent to Vacate</span>
+</div>
+<p class="text-xs text-secondary mt-0.5">Inspection scheduled for Q2 handover; pre-move inventory log initiated</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end md:self-center shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface text-xs font-semibold">Book Inspection</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Power & Estate Telemetry Grid -->
+<div class="bg-surface-container-low rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">bolt</span>
+</div>
+<div>
+<h2 class="font-headline text-lg font-semibold text-on-surface">Microgrid &amp; Utilities Telemetry</h2>
+<p class="text-xs text-secondary font-medium">Lekki Substation #4 Feed · Autonomous Hybrid Microgrid</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+              Grid Synchronized
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Telemetry 1 -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-secondary">Solar Array Yield</span>
+<span class="material-symbols-outlined text-tertiary text-lg">solar_power</span>
+</div>
+<div class="my-3">
+<span class="font-headline text-2xl font-bold text-on-surface">98.4%</span>
+<p class="text-[11px] text-secondary mt-0.5">340 kWh Solar Harvesting</p>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 98.4%"></div>
+</div>
+</div>
+<!-- Telemetry 2 -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-secondary">Diesel Backup</span>
+<span class="material-symbols-outlined text-primary text-lg">local_gas_station</span>
+</div>
+<div class="my-3">
+<span class="font-headline text-2xl font-bold text-on-surface">82%</span>
+<p class="text-[11px] text-secondary mt-0.5">14,200L Reserved (Standby)</p>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<!-- Telemetry 3 -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-secondary">Central Water Tower</span>
+<span class="material-symbols-outlined text-primary text-lg">water_drop</span>
+</div>
+<div class="my-3">
+<span class="font-headline text-2xl font-bold text-on-surface">91%</span>
+<p class="text-[11px] text-secondary mt-0.5">Borehole Filtration Steady</p>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 91%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Gate Stream & Quick Matrix (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Real-Time Gate 01 Stream -->
+<div class="bg-surface-container-low rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">qr_code_scanner</span>
+</div>
+<div>
+<h2 class="font-headline text-lg font-semibold text-on-surface">Gate 01 Live Access Stream</h2>
+<p class="text-xs text-secondary font-medium">Automatic optical barcode &amp; ANPR sync</p>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Access Log 1 -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">directions_car</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">Oluwaseun Danladi</span>
+<span class="text-[10px] font-semibold text-secondary px-1.5 py-0.5 rounded bg-surface-container-high">Guest</span>
+</div>
+<span class="text-[11px] text-secondary">Dest: Block C4, Villa 12 · Pass #QR-8821</span>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-secondary">2m ago</span>
+</div>
+<!-- Access Log 2 -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">local_shipping</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">DHL Delivery Express</span>
+<span class="text-[10px] font-semibold text-secondary px-1.5 py-0.5 rounded bg-surface-container-high">Service</span>
+</div>
+<span class="text-[11px] text-secondary">Dest: Penthouse 01 · Driver K. Adams</span>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-secondary">9m ago</span>
+</div>
+<!-- Access Log 3 -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">person</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">Amina Bello (Resident)</span>
+<span class="text-[10px] font-semibold text-primary px-1.5 py-0.5 rounded bg-primary/10">RFID Key</span>
+</div>
+<span class="text-[11px] text-secondary">Dest: Block B1, Apt 02 · Pedestrian Turnstile</span>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-secondary">16m ago</span>
+</div>
+<!-- Access Log 4 -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl">engineering</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface">EcoClean Waste Logistics</span>
+<span class="text-[10px] font-semibold text-tertiary px-1.5 py-0.5 rounded bg-tertiary/10">Contractor</span>
+</div>
+<span class="text-[11px] text-secondary">Scheduled estate refuse extraction · Gate 02</span>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-secondary">24m ago</span>
+</div>
+</div>
+</div>
+<!-- Open Maintenance & Work Orders -->
+<div class="bg-surface-container-low rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">handyman</span>
+</div>
+<div>
+<h2 class="font-headline text-lg font-semibold text-on-surface">Maintenance Dispatch</h2>
+<p class="text-xs text-secondary font-medium">5 active tasks in work order pipeline</p>
+</div>
+</div>
+<span class="text-xs font-bold text-error bg-error-container text-on-error-container px-2 py-0.5 rounded-full">1 Critical</span>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- Order 1: Critical -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-lg">plumbing</span>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold text-on-surface">Main Trunk Valve Leak</span>
+<span class="text-[9px] font-bold text-error bg-error/10 px-1.5 py-0.2 rounded uppercase">Critical</span>
+</div>
+<span class="text-[11px] text-secondary">Block C · Assigned to Facility Team Lead</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-highest text-xs font-bold text-on-surface hover:bg-surface-variant">Update</button>
+</div>
+<!-- Order 2 -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg">lightbulb</span>
+<div>
+<span class="text-xs font-bold text-on-surface">Perimeter Bollard Lighting Fault</span>
+<span class="text-[11px] text-secondary block">East Walkway · 2 bulbs offline</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-highest text-xs font-bold text-on-surface hover:bg-surface-variant">Update</button>
+</div>
+<!-- Order 3 -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">yard</span>
+<div>
+<span class="text-xs font-bold text-on-surface">Clubhouse Landscaping &amp; Pruning</span>
+<span class="text-[11px] text-secondary block">Central Lawn · In Progress</span>
+</div>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-highest text-xs font-bold text-on-surface hover:bg-surface-variant">Update</button>
+</div>
+</div>
+</div>
+<!-- Shortcut Matrix -->
+<div class="bg-surface-container-low rounded-xl p-6 shadow-sm">
+<h2 class="font-headline text-sm font-semibold text-on-surface uppercase tracking-wider mb-4">Command Shortcuts</h2>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-left group">
+<span class="material-symbols-outlined text-primary text-xl group-hover:scale-110 transition-transform">assignment_late</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Tenancy Escalation</span>
+<span class="text-[10px] text-secondary">Notice workflows</span>
+</div>
+</button>
+<button class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-left group">
+<span class="material-symbols-outlined text-primary text-xl group-hover:scale-110 transition-transform">map</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Master Site Plan</span>
+<span class="text-[10px] text-secondary">Interactive plot map</span>
+</div>
+</button>
+<button class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-left group">
+<span class="material-symbols-outlined text-primary text-xl group-hover:scale-110 transition-transform">receipt_long</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Ledger Audit</span>
+<span class="text-[10px] text-secondary">Service reconciliation</span>
+</div>
+</button>
+<button class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-left group">
+<span class="material-symbols-outlined text-primary text-xl group-hover:scale-110 transition-transform">vpn_key</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Gate Manual Override</span>
+<span class="text-[10px] text-secondary">Security bypass</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

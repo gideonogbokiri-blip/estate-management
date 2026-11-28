@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary": "#6b6358", "primary-fixed-dim": "#8ecf9e", "outline": "#74796e", "on-secondary": "#ffffff", "surface-variant": "#e4e0d8", "tertiary-fixed-dim": "#dcc48e", "on-tertiary-container": "#554020", "surface-bright": "#faf6f0", "surface-container": "#f0ece4", "inverse-on-surface": "#f5f0e8", "on-secondary-fixed-variant": "#4a4538", "tertiary": "#705c30", "on-background": "#2e3230", "primary-fixed": "#c8e8d0", "surface": "#faf6f0", "on-secondary-fixed": "#1e1a13", "secondary-fixed": "#f0e8db", "surface-tint": "#4a7c59", "on-tertiary": "#ffffff", "outline-variant": "#c4c8bc", "surface-container-high": "#eae6de", "secondary-container": "#f0e8db", "on-error-container": "#690005", "on-error": "#ffffff", "on-primary-fixed-variant": "#2a6038", "on-surface-variant": "#4a4e4a", "on-primary": "#ffffff", "on-primary-container": "#d8f0de", "inverse-surface": "#2e3230", "on-surface": "#2e3230", "inverse-primary": "#8ecf9e", "error-container": "#ffdad8", "tertiary-container": "#c4a66a", "on-tertiary-fixed": "#221a05", "primary": "#4a7c59", "on-tertiary-fixed-variant": "#554020", "error": "#b83230", "tertiary-fixed": "#f8e0a8", "on-primary-fixed": "#002110", "surface-dim": "#dbd7cf", "background": "#faf6f0", "primary-container": "#78a886", "secondary-fixed-dim": "#d4ccbf", "surface-container-highest": "#e4e0d8", "surface-container-lowest": "#ffffff", "on-secondary-container": "#5e5548", "surface-container-low": "#f5f1ea" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, spacing: {}, fontFamily: { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] }, fontSize: {} } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-20 px-5 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-xl bg-primary-fixed/50 flex items-center justify-center text-primary flex-shrink-0"><span class="material-symbols-outlined text-[26px]">domain</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-2"><span class="text-[11px] font-label font-bold tracking-wider uppercase text-primary">Terra Crest</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-label font-semibold bg-primary-fixed text-on-primary-fixed-variant"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Resident Tier 1</span></div><h1 class="text-base font-headline font-semibold text-on-surface truncate">Home</h1></div></div><div class="flex items-center gap-2 flex-shrink-0"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="relative flex items-center justify-center"><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary-fixed" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-primary rounded-full ring-2 ring-surface"></span></div></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Toast Notification -->
+<div class="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none scale-95" id="copy-toast">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">check_circle</span>
+<span class="text-xs font-label font-medium" id="toast-message">Account number copied to clipboard!</span>
+</div>
+<!-- Screen Subheader Bar -->
+<div class="px-5 pt-3 pb-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div>
+<h2 class="text-lg font-headline font-bold text-on-surface leading-tight">Top Up Escrow Wallet</h2>
+<p class="text-xs font-label text-on-surface-variant font-medium">Dr. Funke Adeyemi · Villa Lotus 12</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-label font-semibold bg-primary-fixed text-on-primary-fixed-variant shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        CBN &amp; NDPA Compliant
+      </span>
+</div>
+<!-- Current Balance Floating Micro-Pill -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-[11px] font-label uppercase tracking-wider text-on-surface-variant font-bold">Current Escrow Balance</p>
+<p class="text-base font-headline font-bold text-on-surface">₦115,000.00 <span class="text-xs font-label font-normal text-on-surface-variant">spendable</span></p>
+</div>
+</div>
+<span class="text-[11px] font-label font-semibold text-primary flex items-center gap-1 bg-surface px-2.5 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Instant
+      </span>
+</div>
+</div>
+<div class="px-5 flex flex-col gap-5">
+<!-- Hero Payment Card: Dedicated Virtual Account (DVA) -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary via-primary to-primary-container text-on-primary p-5 shadow-md">
+<!-- Ambient organic background watermark -->
+<div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-surface/10 blur-xl pointer-events-none"></div>
+<div class="absolute -left-6 -bottom-6 w-36 h-36 rounded-full bg-primary-container/20 blur-lg pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-4">
+<!-- Badge row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed">token</span>
+<span class="text-xs font-label uppercase tracking-wider font-bold text-primary-fixed">Primary Top-Up Rail</span>
+</div>
+<span class="bg-surface/15 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[10px] font-label font-bold tracking-wide text-on-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span> Wema · Titan Trust (Paystack)
+          </span>
+</div>
+<!-- Account details showcase -->
+<div>
+<p class="text-xs font-label text-on-primary-container font-medium mb-1">Your Dedicated Virtual Account (DVA)</p>
+<div class="flex items-baseline justify-between bg-inverse-surface/20 backdrop-blur-sm p-3 rounded-lg">
+<div>
+<p class="text-2xl font-headline font-bold tracking-wider text-surface-container-lowest" id="dva-account-num">9920 184 920</p>
+<p class="text-xs font-label text-on-primary-container mt-0.5 font-semibold">LANCON-TC / Funke Adeyemi</p>
+</div>
+<button class="flex items-center gap-1.5 bg-surface text-primary px-3 py-1.5 rounded-md font-label font-bold text-xs shadow-sm hover:bg-surface-bright active:scale-95 transition-all" id="copy-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+</div>
+<!-- SLA Perks & Explanatory Tag -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1 bg-surface/20 text-surface-container-lowest px-2 py-0.5 rounded text-[11px] font-label font-medium">
+<span class="material-symbols-outlined text-[14px]">timer</span> Settlement: ~3–10 secs
+            </span>
+<span class="inline-flex items-center gap-1 bg-surface/20 text-surface-container-lowest px-2 py-0.5 rounded text-[11px] font-label font-medium">
+<span class="material-symbols-outlined text-[14px]">percent</span> Zero Transfer Fee (Resident Tier 1)
+            </span>
+</div>
+<p class="text-[11px] font-body text-on-primary-container leading-relaxed">
+            Permanent automated escrow account. Transfers from any Nigerian mobile bank app or USSD reflect instantly in your spendable balance without teller receipts.
+          </p>
+</div>
+</div>
+</section>
+<!-- Dynamic Top-Up Amount & Funding Intent Generator -->
+<section class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 shadow-sm">
+<div class="flex items-center justify-between">
+<label class="text-xs font-label font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-1.5" for="topup-amount">
+<span class="material-symbols-outlined text-[16px] text-primary">add_circle</span>
+          Enter Top-Up Amount (NGN)
+        </label>
+<span class="text-[11px] font-label text-tertiary font-bold bg-secondary-container px-2 py-0.5 rounded">Min ₦1,000</span>
+</div>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 text-xl font-headline font-bold text-on-surface-variant">₦</span>
+<input class="w-full bg-surface-container-lowest text-on-surface text-xl font-headline font-bold pl-9 pr-14 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary shadow-inner" id="topup-amount" inputmode="numeric" placeholder="0.00" type="text" value="50,000"/>
+<button class="absolute right-3.5 text-on-surface-variant hover:text-on-surface text-xs font-label font-bold px-1.5 py-1 bg-surface-container rounded transition-colors" id="clear-amount">Clear</button>
+</div>
+<!-- Quick Preset Chips -->
+<div class="grid grid-cols-4 gap-2 pt-1">
+<button class="preset-chip py-1.5 px-1 text-center bg-surface-container hover:bg-surface-container-high rounded-md text-xs font-label font-semibold text-on-surface transition-all active:scale-95" data-val="20000" type="button">+₦20k</button>
+<button class="preset-chip py-1.5 px-1 text-center bg-primary-fixed text-on-primary-fixed-variant font-bold rounded-md text-xs font-label transition-all active:scale-95" data-val="50000" type="button">+₦50k</button>
+<button class="preset-chip py-1.5 px-1 text-center bg-surface-container hover:bg-surface-container-high rounded-md text-xs font-label font-semibold text-on-surface transition-all active:scale-95" data-val="100000" type="button">+₦100k</button>
+<button class="preset-chip py-1.5 px-1 text-center bg-surface-container hover:bg-surface-container-high rounded-md text-xs font-label font-semibold text-on-surface transition-all active:scale-95" data-val="250000" type="button">+₦250k</button>
+</div>
+<!-- Live Calculation Projection -->
+<div class="mt-1 bg-surface-container rounded-lg p-2.5 flex items-center justify-between text-xs font-label">
+<span class="text-on-surface-variant">Projected New Balance:</span>
+<span class="font-bold text-on-surface" id="projected-balance">₦165,000.00</span>
+</div>
+<!-- Idempotency & Server Intent notice -->
+<div class="flex items-start gap-2 bg-surface-container-high/60 p-2.5 rounded-lg text-[11px] font-label text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary flex-shrink-0 mt-0.5">fingerprint</span>
+<div class="min-w-0">
+<p class="font-semibold text-on-surface">Server Intent: <span class="font-mono text-[10px] text-primary">#TX-FND-882910</span></p>
+<p class="leading-relaxed mt-0.5">Pending funding attempts never alter spendable balance until verified by cryptographically signed Paystack webhook.</p>
+</div>
+</div>
+</section>
+<!-- Alternative Instant Payment Rails -->
+<section class="flex flex-col gap-2.5">
+<h3 class="text-xs font-label font-bold uppercase tracking-wider text-on-surface-variant px-1">Alternative Instant Rails</h3>
+<!-- Card / Apple Pay Accordion-Style Card -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">credit_card</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<p class="text-sm font-label font-bold text-on-surface">Debit Card / Apple Pay</p>
+<span class="bg-primary-fixed/60 text-on-primary-fixed-variant text-[9px] font-bold px-1.5 py-0.5 rounded">Instant</span>
+</div>
+<p class="text-xs font-body text-on-surface-variant">Visa, Mastercard, Verve via Paystack checkout</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-0.5 transition-transform text-[20px]">chevron_right</span>
+</div>
+<!-- USSD Dial Code Rails -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">dialpad</span>
+</div>
+<div>
+<p class="text-sm font-label font-bold text-on-surface">Instant USSD Banking Code</p>
+<p class="text-xs font-body text-on-surface-variant">Dial string for selected funding amount</p>
+</div>
+</div>
+<span class="text-xs font-label font-semibold text-primary">Live String</span>
+</div>
+<!-- USSD Chips with Direct Dial Action -->
+<div class="grid grid-cols-3 gap-2 pt-1">
+<a class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-center hover:bg-surface-container-high transition-colors" href="tel:*737*2*50000*9920184920#">
+<span class="text-[11px] font-label font-bold text-on-surface">GTBank</span>
+<span class="font-mono text-[10px] text-primary font-medium mt-0.5">*737*50k#</span>
+</a>
+<a class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-center hover:bg-surface-container-high transition-colors" href="tel:*901*2*50000*9920184920#">
+<span class="text-[11px] font-label font-bold text-on-surface">Access Bank</span>
+<span class="font-mono text-[10px] text-primary font-medium mt-0.5">*901*50k#</span>
+</a>
+<a class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-center hover:bg-surface-container-high transition-colors" href="tel:*966*2*50000*9920184920#">
+<span class="text-[11px] font-label font-bold text-on-surface">Zenith Bank</span>
+<span class="font-mono text-[10px] text-primary font-medium mt-0.5">*966*50k#</span>
+</a>
+</div>
+</div>
+<!-- Internet Banking Direct Debit -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[22px]">account_balance</span>
+</div>
+<div>
+<p class="text-sm font-label font-bold text-on-surface">Internet Banking Direct Debit</p>
+<p class="text-xs font-body text-on-surface-variant">Authorize directly from online banking portal</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-0.5 transition-transform text-[20px]">chevron_right</span>
+</div>
+</section>
+<!-- Double-Entry Ledger Invariant Guarantee & Micro-Callout -->
+<section class="bg-secondary-container/60 rounded-xl p-3.5 flex flex-col gap-2">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-secondary flex-shrink-0 mt-0.5">verified_user</span>
+<div class="min-w-0">
+<h4 class="text-xs font-label font-bold text-on-secondary-container">Double-Entry Invariant Guarantee</h4>
+<p class="text-[11px] font-body text-on-secondary-container leading-relaxed mt-0.5">
+            Verified webhook atomically posts <span class="font-mono font-semibold">Debit: Paystack Clearing</span> → <span class="font-mono font-semibold">Credit: Resident Escrow (#84920)</span>. Protected against duplicate replays.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-outline-variant/30 text-xs font-label">
+<span class="text-on-secondary-container font-medium">Experiencing delays?</span>
+<button class="text-primary font-bold inline-flex items-center gap-1 hover:underline" id="reconcile-trigger" type="button">
+<span class="material-symbols-outlined text-[15px]">chevron_forward</span>
+          Instant Auto-Reconciler
+        </button>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2.5 pt-2">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary py-3.5 px-4 rounded-xl font-label font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-transform active:scale-98" id="check-status-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+<span>I Have Made the Transfer / Check Status</span>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-xl font-label font-bold text-xs flex items-center justify-center gap-2 transition-colors active:scale-98" id="card-popup-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Pay via Card / Paystack Popup</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function initFundingScreen() {
+    const copyBtn = document.getElementById('copy-btn');
+    const toast = document.getElementById('copy-toast');
+    const toastMsg = document.getElementById('toast-message');
+    const amountInput = document.getElementById('topup-amount');
+    const clearBtn = document.getElementById('clear-amount');
+    const projectedSpan = document.getElementById('projected-balance');
+    const presetChips = document.querySelectorAll('.preset-chip');
+    const checkStatusBtn = document.getElementById('check-status-btn');
+    const reconcileBtn = document.getElementById('reconcile-trigger');
+    const cardPopupBtn = document.getElementById('card-popup-btn');
+
+    const BASE_BALANCE = 115000;
+
+    function showToast(text) {
+      if (!toast) return;
+      toastMsg.textContent = text;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+      toast.classList.add('opacity-100', 'scale-100');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+        toast.classList.remove('opacity-100', 'scale-100');
+      }, 2600);
+    }
+
+    // Copy Account Action
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const accNum = document.getElementById('dva-account-num')?.textContent?.replace(/\s+/g, '') || '9920184920';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(accNum).catch(() => {});
+        }
+        showToast('Wema Bank 9920184920 copied!');
+      });
+    }
+
+    // Amount Calculation & Presets
+    function updateProjected() {
+      const rawVal = parseFloat((amountInput.value || '0').replace(/,/g, '')) || 0;
+      const total = BASE_BALANCE + rawVal;
+      projectedSpan.textContent = '₦' + total.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    if (amountInput) {
+      amountInput.addEventListener('input', (e) => {
+        let val = e.target.value.replace(/[^0-9]/g, '');
+        if (val) {
+          const num = parseInt(val, 10);
+          e.target.value = num.toLocaleString('en-NG');
+        } else {
+          e.target.value = '';
+        }
+        updateProjected();
+      });
+    }
+
+    if (clearBtn && amountInput) {
+      clearBtn.addEventListener('click', () => {
+        amountInput.value = '';
+        updateProjected();
+        presetChips.forEach(c => {
+          c.classList.remove('bg-primary-fixed', 'text-on-primary-fixed-variant', 'font-bold');
+          c.classList.add('bg-surface-container', 'text-on-surface');
+        });
+      });
+    }
+
+    presetChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        presetChips.forEach(c => {
+          c.classList.remove('bg-primary-fixed', 'text-on-primary-fixed-variant', 'font-bold');
+          c.classList.add('bg-surface-container', 'text-on-surface');
+        });
+        chip.classList.remove('bg-surface-container', 'text-on-surface');
+        chip.classList.add('bg-primary-fixed', 'text-on-primary-fixed-variant', 'font-bold');
+
+        const val = parseInt(chip.getAttribute('data-val') || '0', 10);
+        amountInput.value = val.toLocaleString('en-NG');
+        updateProjected();
+      });
+    });
+
+    // Verification Mock Action
+    if (checkStatusBtn) {
+      checkStatusBtn.addEventListener('click', () => {
+        const originalContent = checkStatusBtn.innerHTML;
+        checkStatusBtn.disabled = true;
+        checkStatusBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>Verifying Webhook Settlement...</span>';
+        setTimeout(() => {
+          checkStatusBtn.innerHTML = originalContent;
+          checkStatusBtn.disabled = false;
+          showToast('Escrow ledger synced: No pending uncredited transfer.');
+        }, 1800);
+      });
+    }
+
+    // Auto reconciler trigger
+    if (reconcileBtn) {
+      reconcileBtn.addEventListener('click', () => {
+        showToast('Initiating CBN NIP session probe for #84920...');
+      });
+    }
+
+    // Card modal trigger
+    if (cardPopupBtn) {
+      cardPopupBtn.addEventListener('click', () => {
+        showToast('Initializing secure Paystack modal checkout...');
+      });
+    }
+
+    updateProjected();
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-3"><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">cottage</span><span class="text-[11px] font-label font-medium">Home</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="access" href="#"><span class="material-symbols-outlined text-[24px]">shield_person</span><span class="text-[11px] font-label font-medium">Access</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="text-[11px] font-label font-medium">Services</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="kinship-profile" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-[11px] font-label font-medium">Kinship</span></a></div></nav></body></html>

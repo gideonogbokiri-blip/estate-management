@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface": "#0b1c30", "surface-container-highest": "#d3e4fe", "inverse-surface": "#213145", "tertiary-fixed": "#c8ead9", "surface-dim": "#cbdbf5", "surface-tint": "#3b6755", "surface-container-lowest": "#ffffff", "background": "#f8f9ff", "tertiary-fixed-dim": "#accebd", "on-secondary-fixed-variant": "#005236", "on-tertiary-container": "#86a797", "primary-container": "#0f3e2e", "on-error-container": "#93000a", "on-primary-fixed": "#002116", "secondary-fixed": "#6ffbbe", "surface-variant": "#d3e4fe", "inverse-on-surface": "#eaf1ff", "on-background": "#0b1c30", "on-secondary-container": "#00714d", "primary-fixed-dim": "#a2d1ba", "outline-variant": "#c0c8c2", "error-container": "#ffdad6", "on-error": "#ffffff", "tertiary": "#06261b", "surface-container-high": "#dce9ff", "primary": "#00271b", "on-tertiary-fixed-variant": "#2e4d40", "surface-container": "#e5eeff", "on-tertiary-fixed": "#012116", "secondary-fixed-dim": "#4edea3", "secondary-container": "#6cf8bb", "surface-bright": "#f8f9ff", "on-tertiary": "#ffffff", "surface": "#f8f9ff", "on-primary-container": "#7ba994", "primary-fixed": "#bdedd6", "on-primary": "#ffffff", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "on-secondary-fixed": "#002113", "on-primary-fixed-variant": "#224f3e", "on-surface-variant": "#414944", "tertiary-container": "#1e3c30", "secondary": "#006c49", "on-secondary": "#ffffff", "inverse-primary": "#a2d1ba", "outline": "#717974" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "space-xs": "0.25rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2rem", "gutter": "1rem", "gutter-lg": "2rem", "space-3xl": "4rem", "space-2xs": "0.125rem", "margin-lg": "2.5rem", "space-2xl": "3rem", "margin-md": "1.5rem", "gutter-md": "1.5rem", "margin": "1rem" }, "fontFamily": { "currency-display": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "code-mono": ["JetBrains Mono"], "body-sm": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "title-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"] }, "fontSize": { "currency-display": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.05em", "fontWeight": "700" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "code-mono": ["0.8125rem", { "lineHeight": "1.125rem", "fontWeight": "500" }], "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "title-md": ["1rem", { "lineHeight": "1.375rem", "fontWeight": "600" }], "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "title-lg": ["1.125rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.025em", "fontWeight": "600" }], "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }] } } } };</script><style>@layer base{html,body{width:100vw;min-height:100%;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-primary text-on-primary shadow-[0_4px_20px_rgba(0,39,27,0.16)]"><div class="h-20 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-11 h-11 rounded-lg bg-primary-container flex items-center justify-center shrink-0 text-secondary-fixed"><span class="material-symbols-outlined text-[24px]">shield</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-code-mono text-code-mono uppercase tracking-wider text-secondary-container font-bold truncate">GATE 01 • MAIN ENTRY</span><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-secondary/30 text-secondary-fixed uppercase tracking-wider">Active</span></div><div class="flex items-center gap-1.5 text-on-primary-container truncate"><span class="font-label-sm text-label-sm truncate">Ofc. Samuel Eze (SEC-4029)</span><span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed shrink-0"></span><span class="font-label-sm text-label-sm text-secondary-fixed-dim">Shift: 07:00-19:00</span></div></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Emergency Intercom or Panic Trigger" class="min-h-[44px] min-w-[44px] px-2.5 rounded-lg bg-error hover:bg-error/90 active:scale-95 text-on-error flex items-center justify-center gap-1 shadow-md transition-transform" type="button"><span class="material-symbols-outlined text-[20px] animate-pulse">e911_emergency</span><span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Panic</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-gutter pt-20 pb-28 bg-surface flex-grow"><div class="flex flex-col w-full pb-8 space-y-space-md">
+<!-- Compliance Protocol Alert Banner -->
+<aside class="relative overflow-hidden rounded-xl bg-primary-container p-space-md shadow-md text-on-primary">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/20 flex items-center justify-center shrink-0 text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div class="flex flex-col min-w-0 space-y-space-2xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-code-mono text-code-mono uppercase tracking-wider text-secondary-fixed font-bold">
+            Audited Manual Override Protocol
+          </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary/40 text-secondary-fixed uppercase tracking-wider font-bold">
+            NDPA 2023 • Sec 4.2
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-tertiary-container leading-relaxed">
+          Estate Security Clause 4.2: All manual admissions generate an immutable, bank-grade ledger hash, immediate SMS/Push push notification to the property resident, and executive dispatch sync.
+        </p>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 translate-x-3 translate-y-3 opacity-5 pointer-events-none text-secondary-fixed">
+<span class="material-symbols-outlined text-[100px]">lock_clock</span>
+</div>
+</aside>
+<!-- Manual Admission Entry Card -->
+<section class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary-container"></div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Emergency Admission Entry</h2>
+</div>
+<span class="font-code-mono text-code-mono text-secondary px-2 py-0.5 rounded-full bg-secondary-fixed/20 font-bold">
+        GATE 01 LIVE
+      </span>
+</div>
+<form class="space-y-space-md" id="emergencyAdmissionForm" onsubmit="event.preventDefault(); window.handleManualSubmit();">
+<!-- Destination Property Selector -->
+<div class="space-y-space-xs">
+<label class="flex items-center justify-between font-label-lg text-label-lg text-on-surface" for="propertySearch">
+<span>Destination Property <span class="text-error">*</span></span>
+<span class="font-code-mono text-code-mono text-secondary">Registry Synced</span>
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<input class="w-full h-11 pl-11 pr-10 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="propertySearch" placeholder="Search e.g. Villa 4B, Sector B, PC-001..." required="" type="text" value="Villa 4B - Palm Crest Sector B"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('propertySearch').value=''" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Allocated Resident:</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Chief A. Adeleke (Authorized Host)</span>
+</div>
+</div>
+<!-- Visitor Full Name -->
+<div class="space-y-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="visitorName">
+          Visitor / Transporter Full Name <span class="text-error">*</span>
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<input class="w-full h-11 pl-11 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="visitorName" placeholder="Legal name from verified national or worker ID" required="" type="text"/>
+</div>
+</div>
+<!-- Reason for Override Dropdown -->
+<div class="space-y-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="overrideReason">
+          Reason for Manual Override <span class="text-error">*</span>
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">crisis_alert</span>
+</div>
+<select class="w-full h-11 pl-11 pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="overrideReason" required="">
+<option disabled="" selected="" value="">Select mandatory override classification</option>
+<option value="Emergency Medical / First Responder">Emergency Medical / First Responder (Ambulance/Paramedic)</option>
+<option value="Utility Emergency (Fire / Water Leak)">Utility Emergency (Fire Brigade / Mainline Water Leak)</option>
+<option value="Resident Accompanied Entry (Unscheduled)">Resident Accompanied Entry (Unscheduled Direct Host Presence)</option>
+<option value="Official Government / Regulatory Inspection">Official Government / Regulatory Inspection (State/Federal)</option>
+<option value="Courier / Delivery (Host Intercom Confirmed)">Courier / Delivery (Host Intercom Confirmed Authorization)</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Officer Verification Note -->
+<div class="space-y-space-xs">
+<label class="flex items-center justify-between font-label-lg text-label-lg text-on-surface" for="officerNotes">
+<span>Officer Verification Note &amp; Credentials <span class="text-error">*</span></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Min. 10 chars</span>
+</label>
+<div class="relative">
+<textarea class="w-full p-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="officerNotes" placeholder="Specify intercom clearance time, officer radio callsign, caller identity confirmation, badge # or license inspect..." required="" rows="3"></textarea>
+</div>
+</div>
+<!-- Vehicle Plate Number (Optional) -->
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="plateNumber">
+            Vehicle License Plate
+          </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Optional for Pedestrians</span>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<input class="w-full h-11 pl-11 pr-4 rounded-lg bg-surface-container-low text-on-surface uppercase placeholder:text-on-surface-variant/60 font-code-mono text-code-mono focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="plateNumber" placeholder="e.g. LAG-904-XY (State / Code)" type="text"/>
+</div>
+</div>
+<!-- Host Intercom Confirmation Checkbox -->
+<label class="flex items-start gap-3 p-3 rounded-lg bg-surface-container cursor-pointer select-none">
+<div class="flex items-center h-5 mt-0.5">
+<input class="w-5 h-5 rounded text-primary focus:ring-0 focus:outline-none accent-primary" id="confirmHost" required="" type="checkbox"/>
+</div>
+<div class="flex flex-col text-on-surface">
+<span class="font-label-lg text-label-lg font-bold">
+            Formal Host Authorization Acknowledged
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            I solemnly confirm host permission was verified via estate gate intercom channel, or through an emergency executive commander directive.
+          </span>
+</div>
+</label>
+<!-- Action Button & Warning -->
+<div class="space-y-space-xs pt-space-xs">
+<button class="w-full h-13 py-3.5 px-space-md rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-bold tracking-wide flex items-center justify-center gap-space-xs active:scale-[0.98] shadow-md transition-all" id="submitOverrideBtn" type="submit">
+<span class="material-symbols-outlined text-[22px] text-secondary-fixed">verified_user</span>
+<span>Authorize Manual Entry &amp; Log Event</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-error">gavel</span>
+<p class="font-label-sm text-label-sm">
+            Unauthorized overrides incur immediate suspension per Estate Bylaws Schedule 7.
+          </p>
+</div>
+</div>
+</form>
+</section>
+<!-- Recent Manual Admissions Log Section -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between px-1">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Recent Emergency Logs</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active 24-hour immutable gate registry</p>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">history</span>
+<span class="font-code-mono text-code-mono font-bold">4 Recorded</span>
+</div>
+</div>
+<!-- Admission Log Cards -->
+<div class="space-y-space-sm" id="logsContainer">
+<!-- Log Card 1 -->
+<article class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm space-y-space-xs">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">ambulance</span>
+</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold">Med-Rescue Paramedic Dispatch</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Team Alpha • Driver: K. Danjuma</p>
+</div>
+</div>
+<span class="font-code-mono text-code-mono px-2 py-0.5 rounded bg-error-container text-on-error-container font-bold shrink-0">
+            EMERGENCY
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Property Target</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Villa 4B - Sector B</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Vehicle Plate</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface">AMB-883-HQ</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          "Resident distress call triggered at 14:18. Paramedic entry granted under protocol 4.2 emergency life-safety directive."
+        </p>
+<div class="flex items-center justify-between pt-1 border-t-0 text-on-surface-variant">
+<div class="flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">badge</span>
+<span>Ofc. Samuel Eze (SEC-4029)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-code-mono text-code-mono text-[11px] text-secondary font-bold">HASH #8F9A-4E</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm">14:21</span>
+</div>
+</div>
+</article>
+<!-- Log Card 2 -->
+<article class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm space-y-space-xs">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">plumbing</span>
+</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold">Metropolitan Water Corp Tech</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Engr. T. Balogun (ID-W903)</p>
+</div>
+</div>
+<span class="font-code-mono text-code-mono px-2 py-0.5 rounded bg-surface-container-high text-primary font-bold shrink-0">
+            UTILITY
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Property Target</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Block 12 Flat 3</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Vehicle Plate</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface">EKY-412-XA</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          "Major pressure line burst in service duct behind building. Host tenant confirmed permission via gate intercom line 1."
+        </p>
+<div class="flex items-center justify-between pt-1 border-t-0 text-on-surface-variant">
+<div class="flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">badge</span>
+<span>Ofc. Samuel Eze (SEC-4029)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-code-mono text-code-mono text-[11px] text-secondary font-bold">HASH #3B1C-70</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm">11:05</span>
+</div>
+</div>
+</article>
+<!-- Log Card 3 -->
+<article class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm space-y-space-xs">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold">DHL Express Courier</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rider: Joseph Obi</p>
+</div>
+</div>
+<span class="font-code-mono text-code-mono px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-bold shrink-0">
+            COURIER
+          </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Property Target</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">PC-001 (Penthouse A)</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Vehicle Plate</span>
+<span class="font-code-mono text-code-mono font-bold text-on-surface">KJA-203-QD</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          "Diplomatic parcel delivery. Resident verified directly via intercom video unit. Authorized 15-minute gate turnaround."
+        </p>
+<div class="flex items-center justify-between pt-1 text-on-surface-variant">
+<div class="flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">badge</span>
+<span>Ofc. Samuel Eze (SEC-4029)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-code-mono text-code-mono text-[11px] text-secondary font-bold">HASH #19DA-22</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm">09:44</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Interactive Modal Feedback on Successful Authorization -->
+<dialog class="p-0 rounded-2xl bg-surface-container-lowest max-w-sm w-[92%] backdrop:bg-on-surface/40 shadow-xl m-auto" id="admissionSuccessModal">
+<div class="p-space-lg flex flex-col items-center text-center space-y-space-sm text-on-surface">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed/30 text-secondary flex items-center justify-center animate-bounce">
+<span class="material-symbols-outlined text-[36px]">verified</span>
+</div>
+<div class="space-y-space-2xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Manual Admission Authorized</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Barrier Gate 01 is cycling open. Automated audit entry dispatched to property owner and command center.
+        </p>
+</div>
+<div class="w-full p-space-sm rounded-lg bg-surface-container-low text-left space-y-1 font-code-mono text-code-mono">
+<div class="flex justify-between text-on-surface">
+<span class="text-on-surface-variant">AUDIT HASH:</span>
+<span class="text-primary font-bold" id="modalHash">#AC90-88</span>
+</div>
+<div class="flex justify-between text-on-surface">
+<span class="text-on-surface-variant">TIMESTAMP:</span>
+<span class="text-on-surface font-bold" id="modalTime">LIVE</span>
+</div>
+<div class="flex justify-between text-on-surface">
+<span class="text-on-surface-variant">OFFICER:</span>
+<span>SEC-4029</span>
+</div>
+</div>
+<button class="w-full h-11 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-bold shadow-md hover:opacity-95" onclick="document.getElementById('admissionSuccessModal').close()" type="button">
+        Dismiss &amp; Monitor Gate Barrier
+      </button>
+</div>
+</dialog>
+</div>
+<script>
+  window.handleManualSubmit = function() {
+    const property = document.getElementById('propertySearch').value.trim();
+    const visitor = document.getElementById('visitorName').value.trim();
+    const reason = document.getElementById('overrideReason').value;
+    const notes = document.getElementById('officerNotes').value.trim();
+    const plate = document.getElementById('plateNumber').value.trim() || 'PEDESTRIAN';
+    const checkConfirm = document.getElementById('confirmHost').checked;
+
+    if (!property || !visitor || !reason || !notes || !checkConfirm) {
+      return;
+    }
+
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const randomHex = Math.floor(Math.random() * 0xFFFFFF).toString(16).toUpperCase().padStart(6, '0');
+    const newHash = '#' + randomHex.slice(0, 4) + '-' + randomHex.slice(4);
+
+    // Create and prepend new card to registry
+    const container = document.getElementById('logsContainer');
+    const card = document.createElement('article');
+    card.className = "p-space-md rounded-xl bg-surface-container-lowest shadow-sm space-y-space-xs transition-all";
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-space-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-secondary-fixed/40 text-on-secondary-fixed-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">emergency</span>
+          </span>
+          <div>
+            <h4 class="font-label-lg text-label-lg text-on-surface font-bold">${visitor}</h4>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">${reason}</p>
+          </div>
+        </div>
+        <span class="font-code-mono text-code-mono px-2 py-0.5 rounded bg-secondary-fixed/40 text-on-secondary-fixed-variant font-bold shrink-0">
+          JUST NOW
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-space-xs py-1.5 px-2 rounded-lg bg-surface-container-low text-on-surface">
+        <div>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant">Property Target</span>
+          <span class="font-body-sm text-body-sm font-semibold text-primary truncate block">${property}</span>
+        </div>
+        <div>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant">Vehicle Plate</span>
+          <span class="font-code-mono text-code-mono font-bold text-on-surface">${plate}</span>
+        </div>
+      </div>
+
+      <p class="font-body-sm text-body-sm text-on-surface-variant">"${notes}"</p>
+
+      <div class="flex items-center justify-between pt-1 border-t-0 text-on-surface-variant">
+        <div class="flex items-center gap-1 font-label-sm text-label-sm">
+          <span class="material-symbols-outlined text-[15px]">badge</span>
+          <span>Ofc. Samuel Eze (SEC-4029)</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="font-code-mono text-code-mono text-[11px] text-secondary font-bold">HASH ${newHash}</span>
+          <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+          <span class="font-label-sm text-label-sm">${timeStr}</span>
+        </div>
+      </div>
+    `;
+
+    container.insertBefore(card, container.firstChild);
+
+    // Update modal
+    document.getElementById('modalHash').textContent = newHash;
+    document.getElementById('modalTime').textContent = timeStr;
+    const modal = document.getElementById('admissionSuccessModal');
+    if (modal && typeof modal.showModal === 'function') {
+      modal.showModal();
+    }
+
+    // Reset fields except destination to allow rapid multi-entry if needed
+    document.getElementById('visitorName').value = '';
+    document.getElementById('overrideReason').selectedIndex = 0;
+    document.getElementById('officerNotes').value = '';
+    document.getElementById('plateNumber').value = '';
+    document.getElementById('confirmHost').checked = false;
+  };
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(11,28,48,0.06)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] w-full py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="verify-and-scan" href="#"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Verify &amp; Scan</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] w-full py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="live-visitors" href="#"><span class="material-symbols-outlined text-[22px]">group</span><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Live Visitors</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] w-full py-1 transition-colors text-primary font-bold" data-path="admissions" href="#"><span class="material-symbols-outlined text-[22px]">how_to_reg</span><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Admissions</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] w-full py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="incidents" href="#"><span class="material-symbols-outlined text-[22px]">report</span><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Incidents</span></a></div></nav></body></html>

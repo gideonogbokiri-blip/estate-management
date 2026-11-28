@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#00271b","on-tertiary-fixed-variant":"#2e4d40","tertiary-container":"#1e3c30","tertiary-fixed":"#c8ead9","surface-tint":"#3b6755","inverse-primary":"#a2d1ba","error":"#ba1a1a","on-secondary-fixed":"#002113","on-secondary-container":"#00714d","error-container":"#ffdad6","primary-container":"#0f3e2e","on-surface":"#0b1c30","on-background":"#0b1c30","secondary":"#006c49","on-surface-variant":"#414944","surface-variant":"#d3e4fe","secondary-container":"#6cf8bb","on-error-container":"#93000a","background":"#f8f9ff","on-primary-fixed":"#002116","on-primary":"#ffffff","tertiary":"#06261b","surface-container-high":"#dce9ff","surface-container-highest":"#d3e4fe","on-secondary":"#ffffff","secondary-fixed":"#6ffbbe","on-tertiary-container":"#86a797","on-primary-container":"#7ba994","surface-container-lowest":"#ffffff","on-tertiary-fixed":"#012116","on-primary-fixed-variant":"#224f3e","surface-container":"#e5eeff","surface-bright":"#f8f9ff","on-tertiary":"#ffffff","inverse-on-surface":"#eaf1ff","primary-fixed":"#bdedd6","outline-variant":"#c0c8c2","surface":"#f8f9ff","on-secondary-fixed-variant":"#005236","surface-dim":"#cbdbf5","on-error":"#ffffff","inverse-surface":"#213145","primary-fixed-dim":"#a2d1ba","outline":"#717974","secondary-fixed-dim":"#4edea3","surface-container-low":"#eff4ff","tertiary-fixed-dim":"#accebd"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter":"1rem","margin":"1rem","space-3xl":"4rem","gutter-md":"1.5rem","space-2xs":"0.125rem","margin-md":"1.5rem","space-2xl":"3rem","margin-lg":"2.5rem","space-xl":"2rem","gutter-lg":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem"},fontFamily:{"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"currency-display":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"code-mono":["JetBrains Mono"],"label-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"]},fontSize:{"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.01em","fontWeight":"700"}],"display-lg":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.03em","fontWeight":"800"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","fontWeight":"400"}],"title-lg":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.005em","fontWeight":"600"}],"display-lg-mobile":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"800"}],"currency-display":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.03em","fontWeight":"700"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.025em","fontWeight":"600"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"code-mono":["0.8125rem",{"lineHeight":"1.125rem","fontWeight":"500"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.05em","fontWeight":"700"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"600"}],"title-md":["1rem",{"lineHeight":"1.375rem","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-20 px-space-lg flex items-center gap-space-sm bg-tertiary"><div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-secondary-fixed"><span class="material-symbols-outlined text-[24px]">real_estate_agent</span></div><div class="flex flex-col"><span class="font-title-md text-title-md text-on-primary tracking-tight font-bold">LANCON ESTATE</span><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-widest">Palm Crest Portfolio</span></div></div><div class="px-space-md py-space-sm"><div class="p-space-sm rounded-lg bg-tertiary-container flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary-fixed text-[18px]">verified</span><span class="font-label-sm text-label-sm text-on-primary">Verified Portfolio</span></div><span class="font-code-mono text-code-mono text-secondary-container bg-primary px-space-xs py-space-2xs rounded">LAN-7049</span></div></div><nav class="flex flex-col gap-space-2xs px-space-md mt-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="overview-portfolio-yield" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span><span class="font-label-lg text-label-lg">Overview &amp; Yield</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="my-properties-units" href="#"><span class="material-symbols-outlined text-[20px]">apartment</span><span class="font-label-lg text-label-lg">My Properties &amp; Units</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="rent-ledger-entitlements" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label-lg text-label-lg">Rent Ledger &amp; Entitlements</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="tenancy-contracts-renewals" href="#"><span class="material-symbols-outlined text-[20px]">history_edu</span><span class="font-label-lg text-label-lg">Tenancy Contracts</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="property-maintenance-repairs" href="#"><span class="material-symbols-outlined text-[20px]">handyman</span><span class="font-label-lg text-label-lg">Maintenance &amp; Repairs</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="property-documents-deeds" href="#"><span class="material-symbols-outlined text-[20px]">folder_shared</span><span class="font-label-lg text-label-lg">Documents &amp; Deeds</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-tertiary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="payout-accounts-settings" href="#"><span class="material-symbols-outlined text-[20px]">account_balance</span><span class="font-label-lg text-label-lg">Payout Accounts &amp; Settings</span></a></nav></div><div class="p-space-md"><div class="p-space-md rounded-xl bg-tertiary flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-wider">Disbursement Pool</span><span class="font-code-mono text-code-mono text-secondary-fixed text-[11px]">Instant Escrow</span></div><div class="font-headline-sm text-headline-sm text-on-primary font-bold">₦ 48,250,000</div><div class="flex items-center gap-space-2xs text-secondary-container font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">lock</span><span>Institutional Security</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="w-full h-full px-space-xl flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low"><span class="material-symbols-outlined text-secondary text-[20px]">location_city</span><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Portfolio</span><span class="font-title-md text-title-md text-on-surface font-semibold">Palm Crest Luxury Enclave</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] ml-space-xs">expand_more</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed"><span class="material-symbols-outlined text-[16px] text-secondary">shield_with_heart</span><span class="font-label-sm text-label-sm font-bold">Chief A. Adeleke — Verified Owner</span></div></div><div class="flex items-center gap-space-lg"><div class="flex items-center bg-surface-container-low p-space-2xs rounded-lg"><button class="px-space-sm py-space-2xs rounded bg-surface-container-lowest font-label-md text-label-md font-bold text-on-surface shadow-[0_1px_8px_rgba(0,0,0,0.04)]">NGN (₦)</button><button class="px-space-sm py-space-2xs rounded font-label-md text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-colors">USD ($)</button></div><button class="relative p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col text-right hidden sm:flex"><span class="font-label-lg text-label-lg font-bold text-on-surface">Chief A. Adeleke</span><span class="font-label-sm text-label-sm text-secondary font-medium">HNW Tier 1 Syndication</span></div><div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Sovereign Dark Ambient Asset Command Banner -->
+<div class="relative w-full bg-primary text-on-primary px-space-xl py-space-xl overflow-hidden shadow-md">
+<div class="absolute -right-16 -top-24 w-96 h-96 rounded-full bg-secondary/15 blur-3xl pointer-events-none"></div>
+<div class="absolute right-1/3 -bottom-20 w-80 h-80 rounded-full bg-secondary-container/10 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-mono text-code-mono text-secondary-fixed bg-tertiary-container px-space-xs py-space-2xs rounded">PORTFOLIO PROTOCOL // MNT-REV-2026</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container">Statutory Asset Compliance</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg tracking-tight font-extrabold text-on-primary">Property Maintenance &amp; Asset Protection</h1>
+<p class="font-body-md text-body-md text-on-primary-container leading-relaxed">
+          Sovereign work-order governance across your Palm Crest units. Authorize major repairs exceeding standard threshold limits, verify resident-safe progress timelines, and preserve portfolio structural integrity.
+        </p>
+</div>
+<!-- Quick Escrow Reserve Snapshot Tile -->
+<div class="flex flex-col sm:flex-row items-stretch gap-space-md bg-tertiary p-space-md rounded-xl shadow-sm">
+<div class="flex flex-col justify-between pr-space-md">
+<div class="flex items-center gap-space-xs text-on-tertiary-container">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">savings</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Unit Sinking Reserve</span>
+</div>
+<div class="font-currency-display text-currency-display font-bold text-secondary-fixed mt-space-2xs">
+            ₦ 420,000<span class="text-label-md font-code-mono text-on-tertiary-container">.00</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-tertiary-container">Escrow Protected • Providus Custody</span>
+</div>
+<div class="flex flex-col justify-between p-space-sm rounded-lg bg-tertiary-container min-w-[200px]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-on-primary">Yield Auto-Replenish</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="replenishToggle" type="checkbox"/>
+<div class="w-9 h-5 bg-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-secondary-fixed after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<p class="font-label-sm text-label-sm text-on-tertiary-container mt-space-xs">
+            Deducts 2.5% of quarterly yields automatically to sustain emergency threshold headroom.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-space-xl py-space-xl flex flex-col gap-space-xl">
+<!-- Urgent Landlord Authorization Banner (Threshold Exceeded Alert) -->
+<div class="relative rounded-xl overflow-hidden bg-error-container text-on-error-container shadow-md transition-all duration-300" id="urgentAuthorizationBanner">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between p-space-lg gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-error flex items-center justify-center text-on-error shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">gavel</span>
+</div>
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-space-xs py-space-2xs rounded bg-error text-on-error font-label-sm text-label-sm uppercase tracking-wider font-bold">Mandatory Landlord Approval</span>
+<span class="font-code-mono text-code-mono font-bold bg-surface-container-lowest text-error px-space-xs py-space-2xs rounded">REQ-8921</span>
+<span class="font-label-sm text-label-sm text-on-error-container">• Exceeds Standard Tenant Limit (₦50,000)</span>
+</div>
+<h2 class="font-title-lg text-title-lg font-bold text-on-surface">
+              Main Inflow Pipe Pressure Leakage &amp; Master Valve Replacement at Villa 4B (Sector B)
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-4xl">
+              Resident reported sudden drop in hydrostatic water line. FlowTech artisan inspection confirmed heavy fracture in arterial copper connector. Quote value <strong class="text-error font-bold">₦85,000.00</strong> requires your sovereign release authorization before artisan procurement and structural wall opening.
+            </p>
+</div>
+</div>
+<div class="flex sm:items-center gap-space-sm shrink-0 flex-wrap sm:flex-nowrap">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm bg-primary text-on-primary hover:bg-primary-container rounded-lg font-label-lg text-label-lg font-bold shadow-sm transition-transform active:scale-95" onclick="approveWorkOrder('REQ-8921', 85000)">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">verified_user</span>
+<span>Approve ₦85,000 &amp; Dispatch</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-lowest text-on-surface hover:bg-surface-container-high rounded-lg font-label-lg text-label-lg font-semibold shadow-sm transition-colors" onclick="toggleModal('alternateQuoteModal')">
+<span class="material-symbols-outlined text-[20px] text-outline">tune</span>
+<span>Request Alternate Quote</span>
+</button>
+</div>
+</div>
+<div class="h-1 w-full bg-error"></div>
+</div>
+<!-- Filter & Analytical Switcher Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs bg-surface-container p-space-2xs rounded-xl overflow-x-auto">
+<button class="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md font-bold bg-surface-container-lowest text-primary shadow-sm transition-all whitespace-nowrap" id="filter-all" onclick="filterStatus('all')">
+          All Requests (4)
+        </button>
+<button class="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap flex items-center gap-space-2xs" id="filter-pending" onclick="filterStatus('pending')">
+<span>Pending Landlord Sign-off</span>
+<span class="w-5 h-5 rounded-full bg-error text-on-error flex items-center justify-center text-[10px] font-bold">1</span>
+</button>
+<button class="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap flex items-center gap-space-2xs" id="filter-progress" onclick="filterStatus('progress')">
+<span>In Progress</span>
+<span class="w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px] font-bold">1</span>
+</button>
+<button class="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md font-semibold text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap" id="filter-resolved" onclick="filterStatus('resolved')">
+          Resolved (2)
+        </button>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-2xs bg-surface-container-low px-space-sm py-space-xs rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">shield</span>
+<span class="font-label-sm text-label-sm">Owner Threshold: <strong class="text-on-surface font-code-mono">₦50,000</strong></span>
+</div>
+<button class="flex items-center gap-space-2xs text-secondary hover:text-primary font-label-md text-label-md font-bold p-space-xs rounded-lg transition-colors" onclick="toggleModal('policyModal')">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<span>Read Contract SLA</span>
+</button>
+</div>
+</div>
+<!-- Work Orders Grid (Bento Mosaic Format) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Card 1: Urgent Action Work Order (Pending Sign-off) -->
+<div class="order-card lg:col-span-12 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col justify-between" data-category="pending">
+<div class="p-space-lg flex flex-col lg:flex-row gap-space-lg">
+<!-- Architectural Visual Anchor -->
+<div class="relative w-full lg:w-72 h-48 lg:h-auto rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-alt="High quality architectural photo of modern luxury tropical estate villa piping utility access and neat brass manifold valves in deep forest green exterior housing with warm morning sunlight" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzEwkHk3AuKFAEVdXir02rdkWHTFZAUehV5DQcorY-vnvJC8TMwAW4rxQS2gjxHFxpAtjU_B2cS2012E7prZh7ztsABsI0gDlPrdCVnjeF5W1revPWOk8G9y5P4c7pNgLZpJ8y6n9Csxu2gFmJ1PtYEwouOx1-Oi2giWLL7dcc6hV5_SFqa2aTMFtR6Avj3gq_LmIPd3iKAb3LyyZ9jjNWt0YOMvmxax6RIVlNkIRT')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute top-space-xs left-space-xs px-space-xs py-space-2xs rounded bg-error text-on-error font-label-sm text-label-sm font-bold uppercase tracking-wider flex items-center gap-space-2xs">
+<span class="w-2 h-2 rounded-full bg-surface-container-lowest animate-ping"></span>
+              Awaiting Sign-Off
+            </div>
+<div class="absolute bottom-space-xs left-space-xs text-on-primary">
+<span class="font-label-sm text-label-sm block text-secondary-fixed">Residential Unit</span>
+<span class="font-title-md text-title-md font-bold">Villa 4B • Sector B</span>
+</div>
+</div>
+<!-- Main Technical Spec & Flow -->
+<div class="flex-1 flex flex-col justify-between gap-space-md">
+<div>
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-mono text-code-mono font-bold text-primary bg-surface-container px-space-xs py-space-2xs rounded">WO-REQ-8921</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">plumbing</span>
+                    Plumbing &amp; Drainage
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">• Logged via Tenant Resident App</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Estimated Authorized Outlay</span>
+<span class="font-headline-sm text-headline-sm font-extrabold text-error font-code-mono">₦ 85,000.00</span>
+</div>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface mt-space-xs">
+                Primary Hydrostatic Arterial Line Fracture &amp; Master Ball-Valve Procurement
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs leading-relaxed">
+                Emergency pressure isolation activated at 08:14. Resident reports partial kitchen pressure loss. Certified master artisan Engr. Kayode (FlowTech Ltd) carried out non-destructive ultrasonic moisture inspection and submitted high-grade schedule of replacement parts.
+              </p>
+<!-- Safe Sanitized Contract Compliance Box -->
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">engineering</span>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Assigned Estate Artisan</span>
+<span class="font-title-md text-title-md font-semibold text-on-surface">Engr. Kayode • FlowTech Engineering Ltd</span>
+</div>
+</div>
+<!-- Resident Progress Projector (Safe View) -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-sm py-space-xs rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">cell_tower</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Tenant Visible Status</span>
+<span class="font-label-md text-label-md font-bold text-primary">"Artisan inspected, awaiting owner part procurement clearance"</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Landlord Authority CTA Strip -->
+<div class="pt-space-md flex flex-wrap items-center justify-between gap-space-md bg-surface-container-lowest">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline">verified</span>
+<span class="font-label-sm text-label-sm">Automatic deduction will be drawn from Unit Reserve Escrow upon artisan sign-off.</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-sm transition-transform active:scale-95 flex items-center gap-space-2xs" onclick="approveWorkOrder('REQ-8921', 85000)">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">check_circle</span>
+<span>Approve ₦85,000 from Wallet</span>
+</button>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors" onclick="toggleModal('alternateQuoteModal')">
+                  Decline / Request Alternate Quote
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Active In-Progress Work Order -->
+<div class="order-card lg:col-span-6 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between" data-category="progress">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-mono text-code-mono font-bold text-primary bg-surface-container px-space-xs py-space-2xs rounded">REQ-8904</span>
+<span class="px-space-xs py-space-2xs rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold flex items-center gap-space-2xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                  In Progress
+                </span>
+</div>
+<span class="font-title-lg text-title-lg font-bold text-on-surface mt-space-2xs">Townhouse 07 • Palm Crescent West</span>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-low text-secondary">
+<span class="material-symbols-outlined text-[24px]">mode_fan</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-bold text-on-surface">Category:</span> HVAC, Ventilation &amp; Chilled Water Unit
+          </div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Scheduled bi-annual central multi-split inverter compressor flushing, filter carbon sanitization, and R410A refrigerant replenishment.
+          </p>
+<!-- Safe Progress Bar & Timeline -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs mt-space-xs">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface-variant">Artisan: <strong class="text-on-surface font-semibold">CoolAir Engineering Services</strong></span>
+<span class="font-code-mono text-secondary font-bold">Target: Today, 17:00 WAT</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-500" style="width: 65%;"></div>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Evaporator coil degreased</span>
+<span class="text-primary font-bold">Pressure testing manifold</span>
+</div>
+</div>
+<!-- Resident Visible Update Notice -->
+<div class="flex items-center gap-space-xs text-label-sm font-label-sm bg-surface-container px-space-xs py-space-2xs rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">visibility</span>
+<span>Resident live push update: <em>"Artisan on premises in mechanical plant zone."</em></span>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between mt-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pre-Authorized Levy</span>
+<span class="font-title-md text-title-md font-bold font-code-mono text-on-surface">₦ 38,000.00</span>
+</div>
+<button class="px-space-sm py-space-2xs rounded-lg bg-surface-container-high hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-2xs" onclick="inspectWorkOrder('REQ-8904')">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span>View Job Card</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Resolved Work Order (Penthouse 02) -->
+<div class="order-card lg:col-span-6 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between" data-category="resolved">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-mono text-code-mono font-bold text-primary bg-surface-container px-space-xs py-space-2xs rounded">REQ-8804</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container text-secondary font-label-sm text-label-sm font-bold flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Resolved &amp; Settled
+                </span>
+</div>
+<span class="font-title-lg text-title-lg font-bold text-on-surface mt-space-2xs">Penthouse 02 • Sky View Wings</span>
+</div>
+<div class="p-space-xs rounded-lg bg-surface-container-low text-secondary">
+<span class="material-symbols-outlined text-[24px]">electric_bolt</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-bold text-on-surface">Category:</span> Electrical &amp; Circuit Distribution
+          </div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Nuisance tripping occurring along the master bedroom HVAC sub-circuit during high ambient peak grid surges.
+          </p>
+<!-- Resolution Note (Contract Mandated) -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface font-bold">Audited Resolution Note</span>
+<span class="font-code-mono text-on-surface-variant">28 Nov 2026</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant italic">
+              "Replaced faulty thermal element 32A breaker with certified Schneider Electric Type C DIN-rail unit. Full busbar insulation load test completed at 238V."
+            </p>
+</div>
+<div class="flex items-center gap-space-xs text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">receipt</span>
+<span>Settled from Escrow Reserve Fund • Certified by Estate Facilities Office</span>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between mt-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Audited Cost Settled</span>
+<span class="font-title-md text-title-md font-bold font-code-mono text-secondary">₦ 24,000.00</span>
+</div>
+<button class="px-space-sm py-space-2xs rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-2xs" onclick="downloadSettlement('REQ-8804')">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Resolution Receipt</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Resolved Work Order (Villa 4B Borehole Calibration) -->
+<div class="order-card lg:col-span-12 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg" data-category="resolved">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[26px]">water</span>
+</div>
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-code-mono text-code-mono font-bold text-primary bg-surface-container px-space-xs py-space-2xs rounded">REQ-8651</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container text-secondary font-label-sm text-label-sm font-bold flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+                Resolved
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">• Completed on 14 Nov 2026</span>
+</div>
+<h4 class="font-title-md text-title-md font-bold text-on-surface">
+              Filtration Pressure Valve Calibration &amp; Backwash Cycle Restructuring • Villa 4B
+            </h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+              Automatic reverse osmosis pre-filter diaphragm valve calibrated to 3.2 BAR. Clean effluent analysis compliant with WHO potable water guidelines. Resident accepted sign-off via token.
+            </p>
+</div>
+</div>
+<div class="flex sm:items-center gap-space-md shrink-0 w-full sm:w-auto justify-between sm:justify-end">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Maintenance Levy</span>
+<span class="font-title-lg text-title-lg font-bold font-code-mono text-on-surface">₦ 16,500.00</span>
+</div>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-2xs" onclick="downloadSettlement('REQ-8651')">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>View Certificate</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Estate Asset Integrity & Sinking Fund Insights Bar -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Landlord Threshold Rule</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">₦50,000 Strict Gate</span>
+<span class="font-label-sm text-label-sm text-secondary">Zero unauthorized capital draw</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">lock_reset</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Data Privacy Guard</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">Contract Compliant</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tenant &amp; artisan private lines masked</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Estate Facility Overseer</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">Lancon Central FM</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">24/7 Rapid Artisan Dispatch</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal: Request Alternate Quote / Decline Work Order -->
+<div class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-sm hidden flex items-center justify-center p-space-md" id="alternateQuoteModal">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-primary font-bold font-title-lg text-title-lg">
+<span class="material-symbols-outlined text-[22px] text-secondary">tune</span>
+<span>Request Alternate Artisan Quote</span>
+</div>
+<button class="p-space-2xs text-on-surface-variant hover:text-on-surface rounded-lg" onclick="toggleModal('alternateQuoteModal')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Specify your grounds for requesting a second contractor schedule for <strong class="text-on-surface">REQ-8921 (Villa 4B)</strong>. Lancon Estate Facilities Command will assign an accredited tier-2 contractor within 4 business hours.
+      </p>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Directive Reason</label>
+<select class="w-full px-space-sm py-space-xs rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md">
+<option>Parts schedule unit cost appears inflated</option>
+<option>Request certified OEM replacement alternative</option>
+<option>Request structural second opinion on valve replacement</option>
+<option>Owner will provide independent certified artisan</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Landlord Audit Instructions</label>
+<textarea class="w-full p-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline" placeholder="Provide instructions for Estate Facilities Manager regarding quotation cap..." rows="3"></textarea>
+</div>
+<div class="flex items-center justify-end gap-space-xs pt-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold" onclick="toggleModal('alternateQuoteModal')">
+          Cancel
+        </button>
+<button class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold" onclick="submitAlternateQuote()">
+          Submit Formal SLA Re-quote
+        </button>
+</div>
+</div>
+</div>
+<!-- Modal: Landlord Maintenance Read Contract SLA Specification -->
+<div class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-sm hidden flex items-center justify-center p-space-md" id="policyModal">
+<div class="bg-surface-container-lowest rounded-xl max-w-xl w-full p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-primary font-bold font-title-lg text-title-lg">
+<span class="material-symbols-outlined text-[24px] text-secondary">verified_user</span>
+<span>Landlord Maintenance Read Contract SLA</span>
+</div>
+<button class="p-space-2xs text-on-surface-variant hover:text-on-surface rounded-lg" onclick="toggleModal('policyModal')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm text-body-sm font-body-sm text-on-surface-variant max-h-[614px] overflow-y-auto pr-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-space-2xs">
+<span class="font-bold text-on-surface">1. Scope of Viewable Asset Records</span>
+<p>The Landlord Portal renders exclusively work orders linked to properties under authenticated ownership (Palm Crest Villa 4B, Townhouse 07, Penthouse 02).</p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-space-2xs">
+<span class="font-bold text-on-surface">2. Privacy Sanitization Protocols</span>
+<p>Tenant personal phone numbers, raw file system asset paths, internal security patrol logs, and contractor banking codes are strictly stripped from all landlord and tenant JSON projections.</p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-space-2xs">
+<span class="font-bold text-on-surface">3. Financial Threshold Governance</span>
+<p>Any repair or replacement exceeding <strong>₦50,000.00</strong> requires active cryptographic sign-off or biometric wallet approval by the landlord prior to physical execution.</p>
+</div>
+</div>
+<div class="flex justify-end pt-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold" onclick="toggleModal('policyModal')">
+          Acknowledged &amp; Verified
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive Client Behavior Scripts -->
+<script>
+    function filterStatus(status) {
+      const cards = document.querySelectorAll('.order-card');
+      const tabs = document.querySelectorAll('.filter-tab');
+      
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-bold');
+        tab.classList.add('text-on-surface-variant', 'font-semibold');
+      });
+
+      const activeTab = document.getElementById(`filter-${status}`);
+      if (activeTab) {
+        activeTab.classList.remove('text-on-surface-variant', 'font-semibold');
+        activeTab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-bold');
+      }
+
+      cards.forEach(card => {
+        if (status === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          if (card.getAttribute('data-category') === status) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.toggle('hidden');
+      }
+    }
+
+    function approveWorkOrder(woId, amount) {
+      const confirmApprove = confirm(`Confirm debit authorization of ₦${amount.toLocaleString()} from your Palm Crest Escrow Reserve for ${woId}?`);
+      if (confirmApprove) {
+        const banner = document.getElementById('urgentAuthorizationBanner');
+        if (banner) {
+          banner.innerHTML = `
+            <div class="p-space-md bg-secondary text-on-secondary rounded-xl flex items-center justify-between gap-space-md animate-fadeIn">
+              <div class="flex items-center gap-space-sm">
+                <span class="material-symbols-outlined text-[28px] text-secondary-fixed">check_circle</span>
+                <div>
+                  <span class="font-title-md text-title-md font-bold block">Authorization Dispatched Successfully</span>
+                  <span class="font-body-md text-body-md text-secondary-fixed">₦${amount.toLocaleString()} authorized for Engr. Kayode. Procurement initiated. Resident notified.</span>
+                </div>
+              </div>
+              <span class="font-code-mono text-code-mono font-bold px-space-xs py-space-2xs bg-primary text-secondary-fixed rounded">SLA-ACK-9024</span>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function submitAlternateQuote() {
+      toggleModal('alternateQuoteModal');
+      alert('Formal Request for Alternate Quote submitted to Lancon Central Facility Command. Tender reassigned.');
+    }
+
+    function inspectWorkOrder(id) {
+      alert(`Accessing verified immutable ledger & live site job card for: ${id}`);
+    }
+
+    function downloadSettlement(id) {
+      alert(`Generating printable PDF settlement certificate and audited supplier receipt for ${id}`);
+    }
+  </script>
+</div></main></div></body></html>

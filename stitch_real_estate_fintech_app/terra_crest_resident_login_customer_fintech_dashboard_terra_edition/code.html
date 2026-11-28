@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra Crest • Emerald Living Sanctuary — Resident Gateway</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-fixed": "#002110",
+            "surface-container-high": "#eae6de",
+            "inverse-primary": "#8ecf9e",
+            "secondary-fixed": "#f0e8db",
+            "tertiary-container": "#c4a66a",
+            "on-secondary-fixed": "#1e1a13",
+            "primary-fixed-dim": "#8ecf9e",
+            "surface-tint": "#4a7c59",
+            "inverse-on-surface": "#f5f0e8",
+            "on-surface-variant": "#4a4e4a",
+            "secondary": "#6b6358",
+            "surface-bright": "#faf6f0",
+            "outline-variant": "#c4c8bc",
+            "on-primary-container": "#d8f0de",
+            "primary-container": "#78a886",
+            "surface-dim": "#dbd7cf",
+            "tertiary-fixed-dim": "#dcc48e",
+            "on-secondary-container": "#5e5548",
+            "surface-container-low": "#f5f1ea",
+            "inverse-surface": "#2e3230",
+            "on-background": "#2e3230",
+            "on-primary": "#ffffff",
+            "error": "#b83230",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#554020",
+            "surface-container-highest": "#e4e0d8",
+            "error-container": "#ffdad8",
+            "surface": "#faf6f0",
+            "on-tertiary-fixed": "#221a05",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#2e3230",
+            "background": "#faf6f0",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#c8e8d0",
+            "on-primary-fixed-variant": "#2a6038",
+            "surface-container": "#f0ece4",
+            "surface-variant": "#e4e0d8",
+            "secondary-fixed-dim": "#d4ccbf",
+            "primary": "#4a7c59",
+            "on-error-container": "#690005",
+            "outline": "#74796e",
+            "tertiary": "#705c30",
+            "on-secondary-fixed-variant": "#4a4538",
+            "on-tertiary-container": "#554020",
+            "secondary-container": "#f0e8db",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed": "#f8e0a8"
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            "headline": ["Literata", "serif"],
+            "display": ["Literata", "serif"],
+            "body": ["Nunito Sans", "sans-serif"],
+            "label": ["Nunito Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      body {
+        font-family: 'Nunito Sans', sans-serif;
+        background-color: #faf6f0;
+        color: #2e3230;
+        -webkit-font-smoothing: antialiased;
+      }
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f0ece4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c4c8bc;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #74796e;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed flex flex-col justify-between relative overflow-x-hidden">
+<!-- Ambient Topographic WebGL Shader Background -->
+<div class="fixed inset-0 w-full h-full pointer-events-none opacity-25 z-0">
+<canvas id="shader-canvas-ANIMATION_55" style="display:block;width:100%;height:100%"></canvas>
+<script>
+    (function() {
+      const canvas = document.getElementById('shader-canvas-ANIMATION_55');
+      function syncSize() {
+        const w = canvas.clientWidth || window.innerWidth || 1280;
+        const h = canvas.clientHeight || window.innerHeight || 720;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      }
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(syncSize).observe(canvas);
+      }
+      syncSize();
+
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) return;
+      const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+      const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f*f*(3.0-2.0*f);
+    return mix(mix(hash(i + vec2(0.0,0.0)), hash(i + vec2(1.0,0.0)), u.x),
+               mix(hash(i + vec2(0.0,1.0)), hash(i + vec2(1.0,1.0)), u.x), u.y);
+}
+
+float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.5));
+    for (int i = 0; i < 4; ++i) {
+        v += a * noise(p);
+        p = rot * p * 2.0 + vec2(0.1, 0.2);
+        a *= 0.5;
+    }
+    return v;
+}
+
+void main() {
+    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+    vec2 st = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.x, u_resolution.y);
+    float t = u_time * 0.15;
+
+    float n1 = fbm(st * 2.2 + vec2(t * 0.2, t * 0.15));
+    float n2 = fbm(st * 3.5 - vec2(t * 0.25, -t * 0.1) + n1);
+
+    float contour = sin((n2 + st.y * 1.5) * 22.0);
+    contour = smoothstep(0.85, 0.98, contour);
+
+    vec3 colDeepGreen = vec3(0.08, 0.22, 0.16);
+    vec3 colSage = vec3(0.23, 0.44, 0.33);
+    vec3 colWarmSun = vec3(0.88, 0.75, 0.51);
+
+    vec3 color = mix(colDeepGreen, colSage, smoothstep(0.2, 0.8, n1));
+    color = mix(color, colWarmSun * 0.4, smoothstep(0.4, 0.9, n2) * (1.0 - uv.y * 0.6));
+    color += colWarmSun * contour * 0.35;
+
+    float vig = smoothstep(1.3, 0.2, length(st));
+    color *= (0.7 + 0.3 * vig);
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+      function cs(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const pos = gl.getAttribLocation(prog, 'a_position');
+      gl.enableVertexAttribArray(pos);
+      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+      const uRes = gl.getUniformLocation(prog, 'u_resolution');
+      const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+      let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+      window.addEventListener('mousemove', (event) => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width && rect.height) {
+          const nx = (event.clientX - rect.left) / rect.width;
+          const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+          mouse.x = nx * canvas.width;
+          mouse.y = ny * canvas.height;
+        }
+      });
+
+      function render(t) {
+        if (typeof ResizeObserver === 'undefined') syncSize();
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        if (uTime) gl.uniform1f(uTime, t * 0.001);
+        if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+        if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(render);
+      }
+      render(0);
+    })();
+    </script>
+</div>
+<!-- BEGIN: TopGlobalHeader -->
+<header class="relative z-50 border-b border-outline-variant/50 bg-surface/90 backdrop-blur-md sticky top-0 px-4 lg:px-8 py-3.5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<!-- Brand & Biophilic Sanctuary Badge -->
+<div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl">nest_eco_leaf</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline font-semibold tracking-wider text-sm uppercase text-primary">TERRA CREST</span>
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wider bg-primary-fixed text-on-primary-fixed-variant border border-primary/20">BIO-RESIDENCE</span>
+</div>
+<p class="text-[11px] text-secondary tracking-wide">Emerald Living Sanctuary • Cluster Alpha-A</p>
+</div>
+</div>
+<!-- Mobile Telemetry pill -->
+<span class="md:hidden flex items-center gap-1.5 text-[11px] text-on-primary-fixed-variant bg-primary-fixed/60 border border-primary/20 px-2.5 py-1 rounded-full font-medium">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Safe Perimeter
+        </span>
+</div>
+<!-- Real-time Estate Microgrid & Environmental Telemetry Bar -->
+<div class="hidden xl:flex items-center gap-5 bg-surface-container/90 px-4 py-2 rounded-full border border-outline-variant/50 text-xs text-on-surface-variant shadow-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-secondary">Gate 01:</span>
+<span class="font-semibold text-primary">Biometric Active</span>
+</div>
+<div class="h-3.5 w-px bg-outline-variant/70"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-tertiary">wb_sunny</span>
+<span class="text-secondary">Solar Microgrid:</span>
+<span class="font-semibold text-on-surface">98.4% Solar Yield</span>
+</div>
+<div class="h-3.5 w-px bg-outline-variant/70"></div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-secondary">AQI Sanctuary:</span>
+<span class="font-semibold text-on-primary-fixed-variant">09 PM2.5 (Alpine Pure)</span>
+</div>
+</div>
+<!-- Resident Profile & Notification Controls -->
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<button aria-label="Notifications" class="relative p-2.5 rounded-full bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/50 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-xl leading-none block">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full ring-2 ring-surface"></span>
+</button>
+<!-- User Quick Card -->
+<div class="flex items-center gap-3 bg-surface-container-low border border-outline-variant/50 rounded-full pl-2 pr-3 py-1.5 shadow-sm">
+<div class="w-8 h-8 rounded-full ring-2 ring-primary/60 overflow-hidden shrink-0">
+<img alt="Dr. Funke Adeyemi" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/>
+</div>
+<div class="text-left hidden sm:block">
+<div class="text-xs font-semibold text-on-surface leading-tight">Dr. Funke Adeyemi</div>
+<div class="text-[10px] text-primary font-medium">Villa Lotus 12 • Prop A-104</div>
+</div>
+<button class="ml-1 text-secondary hover:text-on-surface transition-colors" title="Switch User or Logout">
+<span class="material-symbols-outlined text-base leading-none block">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- END: TopGlobalHeader -->
+<!-- BEGIN: MainDashboardLayout -->
+<main class="relative z-10 max-w-7xl mx-auto w-full px-4 lg:px-8 py-7 flex-1">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT PRIMARY COLUMN: Resident Identity, Wallet, Quick Services & Outstanding Payments -->
+<section class="lg:col-span-8 flex flex-col space-y-6 animate-fade-up" data-purpose="fintech-core-section">
+<!-- Hero Resident Identity Card -->
+<div class="bg-surface-container-low/95 backdrop-blur-sm border border-outline-variant/50 p-5 sm:p-6 rounded-3xl shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center gap-4 w-full justify-between">
+<div class="flex items-center gap-4">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-primary/50 border border-tertiary-container/60 shadow-sm">
+<img alt="Dr. Funke Adeyemi" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 bg-primary text-on-primary rounded-full border-2 border-surface flex items-center justify-center text-[10px] font-bold">✓</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="text-[10px] font-bold tracking-widest text-tertiary uppercase">GOOD AFTERNOON • RESIDENT HEAD</span>
+<span class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed-variant border border-tertiary-container/40">BIOMETRIC TIER-1</span>
+</div>
+<h1 class="font-headline text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">Dr. Funke Adeyemi</h1>
+<p class="text-xs text-secondary mt-0.5">Terra Crest Sanctuary • Villa Lotus 12 (Cluster Alpha-A) • Prop A-104</p>
+</div>
+</div>
+<div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-2">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary-fixed/70 border border-primary/25 rounded-xl text-xs text-on-primary-fixed-variant shadow-sm">
+<span class="material-symbols-outlined text-base text-primary">verified_user</span>
+<span class="font-semibold">Verified Sanctuary Gateway</span>
+</div>
+<span class="text-[11px] font-semibold text-tertiary bg-secondary-container px-2.5 py-1 rounded-lg border border-tertiary-container/40">Key Token: TC-ADE-9021</span>
+</div>
+</div>
+</div>
+<!-- BEGIN: HeroWalletCard -->
+<div class="relative bg-gradient-to-br from-[#4a7c59] via-[#3a6c49] to-[#2a6038] rounded-3xl p-6 sm:p-8 border border-primary/40 shadow-lg overflow-hidden text-on-primary">
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-12 w-48 h-48 bg-tertiary-fixed/15 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between">
+<span class="text-xs uppercase tracking-widest text-primary-fixed font-bold">MY WALLET BALANCE</span>
+<button aria-label="Wallet Settings" class="text-primary-fixed hover:text-white transition-colors p-1">
+<span class="material-symbols-outlined text-2xl">account_balance_wallet</span>
+</button>
+</div>
+<div class="mt-3 mb-7">
+<div class="font-headline text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white flex items-baseline gap-2.5">
+<span>₦125,000.00</span>
+<span class="font-body text-xs font-semibold text-on-primary-fixed-variant bg-primary-fixed px-2.5 py-1 rounded-full hidden sm:inline-block">PrimaryEscrow</span>
+</div>
+<div class="text-xs text-on-primary-container mt-2 flex flex-wrap items-center gap-2.5">
+<span>Auto-settlement: Active (GTBank •••• 4402)</span>
+<span class="inline-block w-1 h-1 rounded-full bg-primary-fixed"></span>
+<span>Solar credit surplus: +₦4,850/mo</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+<button class="flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-semibold py-3.5 px-5 rounded-2xl shadow-sm hover:shadow transition-all duration-150 active:scale-[0.98]">
+<span class="material-symbols-outlined text-lg text-primary">add_circle</span>
+<span class="text-sm">Add Money</span>
+</button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-semibold py-3.5 px-5 rounded-2xl shadow-sm hover:shadow transition-all duration-150 active:scale-[0.98]">
+<span class="material-symbols-outlined text-lg text-primary">north_east</span>
+<span class="text-sm">Pay Bills</span>
+</button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-semibold py-3.5 px-5 rounded-2xl shadow-sm hover:shadow transition-all duration-150 active:scale-[0.98]">
+<span class="material-symbols-outlined text-lg text-primary">receipt_long</span>
+<span class="text-sm">History</span>
+</button>
+</div>
+</div>
+</div>
+<!-- END: HeroWalletCard -->
+<!-- BEGIN: QuickServicesGrid (4x3) -->
+<div class="bg-surface-container/90 backdrop-blur-sm border border-outline-variant/50 rounded-3xl p-6 sm:p-7 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline text-lg sm:text-xl font-semibold text-on-surface">Quick Services</h2>
+<span class="text-xs text-secondary font-medium">Terra Crest Ecosystem</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">receipt</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Pay Levies</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">home</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">House Rent</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">bolt</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Electricity</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">call</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Airtime</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">badge</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Gate Pass</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">water_drop</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Water</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">recycling</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Waste</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">build</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Maintenance</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">calendar_month</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Facilities</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-error-container/50 border border-outline-variant/40 hover:border-error/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-error-container flex items-center justify-center text-error transition-colors">
+<span class="material-symbols-outlined text-xl">warning</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Emergency</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">description</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">Documents</span>
+</button>
+<button class="group flex flex-col items-center justify-center text-center p-3.5 rounded-2xl bg-surface-container-low hover:bg-surface-container-lowest border border-outline-variant/40 hover:border-primary/40 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+<div class="w-11 h-11 rounded-xl bg-surface-container group-hover:bg-primary-fixed/70 flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+</div>
+<span class="mt-2.5 text-xs font-semibold text-on-surface">More Services</span>
+</button>
+</div>
+</div>
+<!-- END: QuickServicesGrid -->
+<!-- BEGIN: OutstandingPaymentsSection -->
+<div class="space-y-3" data-purpose="outstanding-payments">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-lg font-semibold text-on-surface">Outstanding Payments</h3>
+<a class="text-xs text-primary hover:underline font-semibold" href="#view-all">View all</a>
+</div>
+<!-- Outstanding Item 1 -->
+<div class="bg-surface-container-low/95 border border-outline-variant/50 hover:border-primary/40 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-sm">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/70 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-on-surface">Q1 Security, Biometrics &amp; Landscaping Levy</h4>
+<p class="text-xs text-secondary">Due March 31, 2025 • Auto-deduct available from Escrow</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-4">
+<span class="font-headline text-base font-bold text-on-surface">₦45,000.00</span>
+<button class="px-4 py-2 bg-primary text-on-primary text-xs font-semibold rounded-xl hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+                Pay Now
+              </button>
+</div>
+</div>
+<!-- Outstanding Item 2 -->
+<div class="bg-surface-container-low/95 border border-outline-variant/50 hover:border-tertiary/40 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-sm">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/70 border border-tertiary-container/40 flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-xl">bolt</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-on-surface">Solar Microgrid Reserve &amp; Battery Replacement Fund</h4>
+<p class="text-xs text-secondary">Sinking Fund Contribution • Villa Lotus 12 allocation</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-4">
+<span class="font-headline text-base font-bold text-on-surface">₦18,500.00</span>
+<button class="px-4 py-2 bg-secondary-container border border-tertiary-container/40 text-on-secondary-container text-xs font-semibold rounded-xl hover:bg-tertiary-fixed-dim transition-colors">
+                Authorize
+              </button>
+</div>
+</div>
+</div>
+<!-- END: OutstandingPaymentsSection -->
+</section>
+<!-- RIGHT COLUMN: Terminal Gateway Login, Housing Archetype Telemetry & Multi-Gen Kinship -->
+<aside class="lg:col-span-4 flex flex-col space-y-6 animate-fade-up" data-purpose="gateway-and-architectural-panel" style="animation-delay: 80ms;">
+<!-- BEGIN: QuickTerminalGatewayLogin -->
+<div class="bg-surface-container-low/95 backdrop-blur-sm border border-outline-variant/60 rounded-3xl p-6 shadow-sm relative overflow-hidden" data-purpose="security-terminal">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="p-1.5 rounded-lg bg-primary-fixed/80 text-primary">
+<span class="material-symbols-outlined text-base leading-none block">lock</span>
+</span>
+<h2 class="font-headline text-sm font-semibold uppercase tracking-wide text-on-surface">Terminal Gateway Login</h2>
+</div>
+<span class="text-[10px] font-semibold text-on-primary-fixed-variant bg-primary-fixed px-2 py-0.5 rounded border border-primary/20">FIPS 140-3</span>
+</div>
+<p class="text-xs text-secondary mb-4">Switch Household Account or Authorize Visitor Gate Egress with 4-Digit Security Passcode.</p>
+<!-- Household Member Switcher -->
+<div class="mb-4">
+<label class="block text-[11px] font-semibold text-secondary uppercase tracking-wider mb-2">Authenticated Resident</label>
+<div class="flex items-center justify-between p-3 rounded-2xl bg-surface-container border border-outline-variant/50">
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="w-11 h-11 rounded-xl overflow-hidden ring-2 ring-primary/60 border border-tertiary-container/50">
+<img alt="Dr. Funke Adeyemi" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/>
+</div>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-primary rounded-full border-2 border-surface"></span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<div class="text-xs font-bold text-on-surface">Dr. Funke Adeyemi</div>
+<span class="text-[9px] px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-semibold">FIPS Auth</span>
+</div>
+<div class="text-[10px] text-secondary">Head of Household • Lotus 12</div>
+</div>
+</div>
+<button class="text-xs font-semibold text-primary hover:underline">Switch</button>
+</div>
+</div>
+<!-- Interactive 4-Digit Household Child Safety Barrier PIN -->
+<div class="mb-5">
+<div class="flex items-center justify-between text-xs mb-2">
+<span class="text-secondary font-medium">Child Barrier Security Key</span>
+<span class="text-primary font-semibold text-[11px]">4 / 4 Verified</span>
+</div>
+<div class="flex justify-center gap-3 my-3">
+<span class="w-3.5 h-3.5 rounded-full bg-primary shadow-sm"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-primary shadow-sm"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-primary shadow-sm"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-primary shadow-sm"></span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">1</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">2</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">3</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">4</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">5</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">6</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">7</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">8</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">9</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-surface-container-high border border-outline-variant/50 text-secondary transition">Del</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-on-surface transition">0</button>
+<button class="p-2.5 rounded-xl bg-surface hover:bg-primary-fixed/50 border border-outline-variant/50 text-primary font-bold transition">OK</button>
+</div>
+</div>
+<button class="w-full py-3.5 bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-semibold rounded-2xl shadow-sm transition active:scale-[0.99] flex items-center justify-center gap-2 text-sm">
+<span>Enter Sanctuary Gateway</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+<!-- END: QuickTerminalGatewayLogin -->
+<!-- BEGIN: ArchitecturalArchetypeCard -->
+<div class="bg-surface-container-low/95 backdrop-blur-sm border border-outline-variant/60 rounded-3xl p-6 shadow-sm" data-purpose="architectural-telemetry">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline text-sm font-semibold text-on-surface uppercase tracking-wider">Housing Archetype Telemetry</h3>
+<span class="text-[11px] font-semibold text-primary">Villa Type A1</span>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-4">
+<div class="p-3 bg-surface-container rounded-2xl border border-outline-variant/40">
+<span class="text-[10px] uppercase text-secondary tracking-wider block">Footprint</span>
+<span class="text-sm font-bold text-on-surface">420 sqm Courtyard</span>
+</div>
+<div class="p-3 bg-surface-container rounded-2xl border border-outline-variant/40">
+<span class="text-[10px] uppercase text-secondary tracking-wider block">Ventilation</span>
+<span class="text-sm font-bold text-primary">6.8 ACH Natural Flow</span>
+</div>
+<div class="p-3 bg-surface-container rounded-2xl border border-outline-variant/40">
+<span class="text-[10px] uppercase text-secondary tracking-wider block">Rooftop Solar</span>
+<span class="text-sm font-bold text-tertiary">18.4 kWp Bifacial</span>
+</div>
+<div class="p-3 bg-surface-container rounded-2xl border border-outline-variant/40">
+<span class="text-[10px] uppercase text-secondary tracking-wider block">Rainwater Tank</span>
+<span class="text-sm font-bold text-on-primary-fixed-variant">12,500 L (94% Full)</span>
+</div>
+</div>
+<div class="p-3 rounded-2xl bg-primary-fixed/50 border border-primary/20 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant font-medium">Central Courtyard Canopy:</span>
+<span class="font-semibold text-on-primary-fixed-variant">Passive Thermal Buffer -3.4°C</span>
+</div>
+</div>
+<!-- END: ArchitecturalArchetypeCard -->
+<!-- BEGIN: FamilyKinshipStatusCard -->
+<div class="bg-surface-container-low/95 backdrop-blur-sm border border-outline-variant/60 rounded-3xl p-6 shadow-sm" data-purpose="generational-family-kinship">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">diversity_1</span>
+<h3 class="font-headline text-sm font-semibold text-on-surface uppercase tracking-wider">Multi-Gen Kinship Status</h3>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-2xl border border-outline-variant/40 hover:border-primary/40 transition-all text-xs">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-tertiary-fixed border border-tertiary-container/40 flex items-center justify-center font-headline font-bold text-xs text-on-tertiary-fixed-variant shrink-0">GR</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-semibold text-on-surface">Grandmother Ruth</span>
+<span class="text-[9px] px-1.5 py-0.5 bg-tertiary-fixed/70 text-on-tertiary-fixed-variant rounded font-medium">Senior Care</span>
+</div>
+<span class="text-[10px] text-secondary flex items-center gap-1 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Chamomile Botanical Trail
+                  </span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] text-on-primary-fixed-variant bg-primary-fixed/80 border border-primary/20 px-2 py-1 rounded-lg block font-semibold">BPM 71 • Safe</span>
+<span class="text-[9px] text-tertiary mt-0.5 block">Flora Walk Zone</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-2xl border border-outline-variant/40 hover:border-primary/40 transition-all text-xs">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed border border-primary/25 flex items-center justify-center font-headline font-bold text-xs text-on-primary-fixed-variant shrink-0">TK</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-semibold text-on-surface">Tayo &amp; Kemi (Kids)</span>
+<span class="text-[9px] px-1.5 py-0.5 bg-primary-fixed/70 text-on-primary-fixed-variant rounded font-medium">Preschool</span>
+</div>
+<span class="text-[10px] text-secondary flex items-center gap-1 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Montessori Canopy Woods
+                  </span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[10px] text-on-primary-fixed-variant bg-primary-fixed/80 border border-primary/20 px-2 py-1 rounded-lg block font-semibold">Geofence Guarded</span>
+<span class="text-[9px] text-primary mt-0.5 block">Safe Play Orbit</span>
+</div>
+</div>
+</div>
+</div>
+<!-- END: FamilyKinshipStatusCard -->
+</aside>
+</div>
+</main>
+<!-- END: MainDashboardLayout -->
+<!-- BEGIN: BottomStatusBar -->
+<footer class="relative z-10 border-t border-outline-variant/50 bg-surface-container-low/90 px-4 lg:px-8 py-4 mt-8">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-secondary">
+<div class="flex items-center gap-3">
+<span>© 2025 Terra Crest Estate Management Fintech Ltd.</span>
+<span class="hidden sm:inline">•</span>
+<span class="text-on-surface-variant font-medium">Escrow Licensure: CBN/PSSP-88910</span>
+</div>
+<div class="flex items-center gap-4">
+<a class="hover:text-primary transition" href="#support">Estate Helpdesk</a>
+<a class="hover:text-primary transition" href="#gate">Physical Security Intercom (Ext. 001)</a>
+<a class="hover:text-primary transition" href="#privacy">Biometric Privacy Protocol</a>
+</div>
+</div>
+</footer>
+<!-- END: BottomStatusBar -->
+</body></html>

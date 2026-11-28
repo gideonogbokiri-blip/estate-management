@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@100..900&family=Nunito+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf6f0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-fixed-variant": "#4a4538", "surface-container-highest": "#e4e0d8", "surface-bright": "#faf6f0", "surface-dim": "#dbd7cf", "on-primary-fixed-variant": "#2a6038", "outline-variant": "#c4c8bc", "background": "#faf6f0", "on-tertiary-fixed-variant": "#554020", "on-surface": "#2e3230", "surface-container-high": "#eae6de", "on-secondary-container": "#5e5548", "secondary-fixed": "#f0e8db", "outline": "#74796e", "primary-fixed": "#c8e8d0", "on-secondary": "#ffffff", "on-secondary-fixed": "#1e1a13", "on-primary-container": "#d8f0de", "tertiary-fixed": "#f8e0a8", "on-primary-fixed": "#002110", "tertiary-fixed-dim": "#dcc48e", "on-error": "#ffffff", "inverse-primary": "#8ecf9e", "surface-container-lowest": "#ffffff", "primary-container": "#78a886", "on-error-container": "#690005", "error": "#b83230", "tertiary": "#705c30", "secondary-fixed-dim": "#d4ccbf", "surface-container-low": "#f5f1ea", "surface": "#faf6f0", "primary-fixed-dim": "#8ecf9e", "on-tertiary-fixed": "#221a05", "primary": "#4a7c59", "on-primary": "#ffffff", "inverse-surface": "#2e3230", "on-tertiary-container": "#554020", "on-tertiary": "#ffffff", "surface-container": "#f0ece4", "error-container": "#ffdad8", "on-surface-variant": "#4a4e4a", "tertiary-container": "#c4a66a", "surface-variant": "#e4e0d8", "inverse-on-surface": "#f5f0e8", "on-background": "#2e3230", "secondary-container": "#f0e8db", "secondary": "#6b6358", "surface-tint": "#4a7c59" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, fontFamily: { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-20 px-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0 flex-1"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0"><span class="material-symbols-outlined text-[22px]">nest_eco_leaf</span></div><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5"><h1 class="text-xs font-semibold uppercase tracking-wider text-primary truncate">Palm Crest Residences</h1><span class="text-[10px] text-on-surface-variant/70">•</span><span class="text-[11px] font-medium text-on-surface-variant truncate">Lekki</span></div><p class="text-sm font-headline font-bold text-on-surface truncate leading-tight">Chief Adeleke Obi</p><p class="text-[11px] font-medium text-secondary truncate">Multi-Unit Owner</p></div></div><div class="flex items-center gap-1.5 shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2 right-2 min-w-[18px] h-[18px] px-1 bg-error text-on-error rounded-full text-[10px] font-bold flex items-center justify-center ring-2 ring-surface">2</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col w-full px-4 pt-20 pb-28 bg-surface"><div class="flex flex-col w-full gap-5">
+<!-- Registered Cadastre Vault Header -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-low p-5 shadow-sm">
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-primary-container/20 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[11px] font-bold tracking-wide uppercase">Alausa Digital Registry Sync</span>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-tertiary font-semibold bg-tertiary-fixed/30 px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+<span>RTK GPS Certified</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-xl text-on-surface font-semibold tracking-tight">Cryptographic Land Title & Cadastre Dossier</h2>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+          Lagos State Lands Bureau & Physical Planning Authority cryptographic validation for high-value estate assets.
+        </p>
+</div>
+<!-- Quick Metrics Ribbon -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="flex items-center gap-2.5 bg-surface-container-lowest/80 backdrop-blur-sm p-2.5 rounded-lg shadow-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[18px]">domain_verification</span>
+</div>
+<div class="min-w-0">
+<p class="text-[11px] font-medium text-on-surface-variant leading-none">Registered Parcels</p>
+<p class="text-sm font-bold text-on-surface mt-0.5 truncate">4 Freehold Estates</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5 bg-surface-container-lowest/80 backdrop-blur-sm p-2.5 rounded-lg shadow-sm">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="min-w-0">
+<p class="text-[11px] font-medium text-on-surface-variant leading-none">Consent Status</p>
+<p class="text-sm font-bold text-primary mt-0.5 truncate">Gov. Consent & C of O</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Filter Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 scrollbar-none">
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-bold shrink-0 shadow-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">folder_special</span>
+<span>All 4 Titles</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-semibold shrink-0 hover:bg-surface-container-highest transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">water</span>
+<span>Waterfront Sector</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-semibold shrink-0 hover:bg-surface-container-highest transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+<span>High-Rise Units</span>
+</button>
+</div>
+<!-- Verified Property Deed Cards -->
+<div class="flex flex-col gap-4">
+<!-- Featured Deed: Penthouse 02 (Block C) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full pointer-events-none"></div>
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Architectural photograph of a luxurious coastal penthouse balcony terrace in Lekki Lagos Nigeria with warm sunset lighting, teak wood louvers and lush potted bougainvillea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkaqY6_BlJ23FbuXP2Qw6yUW22F9x6FnjFBXJRqhTL5qXsoPyvOWUV0lLsr2ZryQlMxxh6QSwQFmPZVmQraGAxQjbjn9PzEXX21PR1eV5dooqIR2D8Cvm6rrpfKoJbD8Cd_ROmT6mBXHFCqZDoj4PEUeXoj_ojq0z_ysuj1qYyXFkPC2omiFGnd_-u6QQlU3LOSxgSeGxujZg62SIQlskNIrY4y8Wl0VXgu2pF0G4Z"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">Active C of O</span>
+<span class="text-[11px] text-tertiary font-semibold">99-Yr Residue</span>
+</div>
+<h3 class="font-headline text-base font-bold text-on-surface mt-1 truncate">Penthouse 02 (Block C)</h3>
+<p class="text-xs text-on-surface-variant font-mono">Reg #LA-2021-998 • Deed of Sublease</p>
+</div>
+</div>
+<button aria-label="Toggle details" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors shrink-0" onclick="toggleCardDetails('card-penthouse-actions')">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<!-- Cadastral Blueprint / Coordinates Strip -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">my_location</span>
+            RTK GPS Survey Boundary
+          </span>
+<span class="font-mono text-primary font-bold text-[11px]">Lat 6.4382° N, Long 3.4912° E</span>
+</div>
+<!-- Mini Visual Spatial Footprint -->
+<div class="h-14 w-full bg-surface-container rounded flex items-center justify-between px-3 relative overflow-hidden">
+<svg class="absolute inset-0 w-full h-full opacity-20 text-outline" preserveaspectratio="none" viewbox="0 0 200 40">
+<path d="M0,20 Q50,5 100,20 T200,20" fill="none" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1"></path>
+<rect fill="currentColor" fill-opacity="0.2" height="24" rx="4" width="60" x="70" y="8"></rect>
+</svg>
+<div class="z-10 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<div class="leading-none">
+<span class="text-[10px] text-on-surface-variant block uppercase font-bold">Cadastre Lot</span>
+<span class="text-xs font-semibold text-on-surface">Sub-Sector 4A • Block C02</span>
+</div>
+</div>
+<div class="z-10 text-right leading-none">
+<span class="text-[10px] text-on-surface-variant block">Precision Index</span>
+<span class="text-xs font-bold text-primary font-mono">±0.003m RTK-FIX</span>
+</div>
+</div>
+</div>
+<!-- Expandable Actions Panel -->
+<div class="flex flex-col gap-2 pt-1" id="card-penthouse-actions">
+<div class="grid grid-cols-1 gap-2">
+<button class="w-full py-2.5 px-3 rounded-lg bg-primary text-on-primary font-label text-xs font-bold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity" onclick="simulateAction('Downloading verified legal Certificate of Occupancy PDF...')">
+<span class="material-symbols-outlined text-[17px]">download_for_offline</span>
+<span>Download Verified C of O (PDF)</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 rounded-lg bg-secondary-container text-on-secondary-container font-label text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors" onclick="simulateAction('Opening secure encrypted auditor access link...')">
+<span class="material-symbols-outlined text-[16px]">forward_to_inbox</span>
+<span class="truncate">Share with Auditor</span>
+</button>
+<button class="py-2 px-3 rounded-lg bg-surface-container text-on-surface font-label text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors" onclick="simulateAction('Generating tamper-proof cryptographic QR badge...')">
+<span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+<span class="truncate">Generate Badge</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Deed 2: Villa Lotus 08 (Waterfront Sector Plot #408) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Lush green botanical landscape view of modern private villa perimeter wall with palm fronds and tranquil lagoon water shoreline in Lekki Lagos Nigeria" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlqk2uv7K_ZrMLykUcZC62qeGaDZHeXm7mG5oGqX9IB-Q5pgE0RxEypWeXsHP55T1_59gLZIQVxC30oFpP7eJrEUWt_XIX111BNrBuwHV6t4EakNb9r7rZm2u2jTg52b4DHxT844UoaKIOVJ9BSET8uAPu1WIyo74ZnMg02YLlkVkpUNqxDS6rIz70UmTbMzVh2eRSZ-jTRrm7TvaysibgQAxaJLDo5Pb79JhXdMvz"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed">Governor's Consent</span>
+<span class="text-[11px] text-primary font-bold">Freehold</span>
+</div>
+<h3 class="font-headline text-base font-bold text-on-surface mt-1 truncate">Villa Lotus 08</h3>
+<p class="text-xs text-on-surface-variant font-mono">Waterfront Sector Plot #408</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs bg-surface-container-low p-2.5 rounded-lg">
+<div>
+<span class="text-[10px] text-on-surface-variant block uppercase font-bold">Instrument No.</span>
+<span class="font-mono text-on-surface font-semibold">#GC-2018-0419</span>
+</div>
+<div>
+<span class="text-[10px] text-on-surface-variant block uppercase font-bold">Spatial Footprint</span>
+<span class="text-on-surface font-semibold">340 m² waterfront</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-on-surface-variant flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-primary">token</span>
+          Clean Title Deed • Alausa Verified
+        </span>
+<button class="text-primary font-bold text-xs hover:underline flex items-center gap-0.5" onclick="simulateAction('Inspecting Villa Lotus Cadastre Record...')">
+          View Cadastre
+          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Deed 3: Maisonette 07 (Garden Enclave Lot #0707) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Modern organic duplex townhouse entrance with natural clay brickwork, tropical potted monstera plants, and warm ambient entryway lanterns in Lagos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT610__xXTjZguFdROUjZ2zlhPzvUbiJoETxwf0w_Lqaofu2syB9Rce_6bRnxjIAKUMyL-mQHrxcDoRjx_2qVL4d4YhaK6q3rjcxMcSVGeQxnU-WL7UrcK73UYMmQe0qnCHkKsWT2GO4jOH30iWse8UWLbhW2_jEd-gj8vlm6s0ElnuHCAZJjnh4ZDcJKIQsCDMciv53A_uAqKF7BF9MG24iF3jPhhcEMVF0kt1B9Y"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-surface-container-high text-on-secondary-container">Deed of Conveyance</span>
+<span class="text-[11px] text-secondary font-semibold">280 m²</span>
+</div>
+<h3 class="font-headline text-base font-bold text-on-surface mt-1 truncate">Maisonette 07</h3>
+<p class="text-xs text-on-surface-variant font-mono">Garden Enclave Lot #0707</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg text-xs">
+<div>
+<span class="text-[10px] text-on-surface-variant block uppercase font-bold">Registration Reference</span>
+<span class="font-mono text-on-surface font-semibold">#DC-2019-112</span>
+</div>
+<div class="text-right">
+<span class="text-[10px] text-on-surface-variant block uppercase font-bold">Encumbrance</span>
+<span class="text-primary font-bold">Zero Liens</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-on-surface-variant flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tertiary">history_edu</span>
+          Deed Stamped & Registered
+        </span>
+<button class="text-primary font-bold text-xs hover:underline flex items-center gap-0.5" onclick="simulateAction('Opening conveyance instrument deed...')">
+          View Instrument
+          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Deed 4: Apartment 3A (Lotus Heights Lot #0114) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Sunlit architectural interior of a contemporary upscale apartment living room with expansive bay windows overlooking Lagos city line at daytime" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeHh2s9O_S3uo5dAzvOAcj7lGNvRfc4CctfI6zVLb5N1JjbFBz8I9oNA4l5djsQ9wwtzwH1wkBhH1pOeOK5SAK2I1UPE8Fep0wjnuhFn09n86_eZkAwkaucYo6bYN6ji4xI0hS5fV-62p44rW6-WrmhqcS9D1L6V5qAiY3pMiH7ULhWs2jqgCvsLlYRiL4hUcYt4VpUpbXoBhCz8HJGFpU8QoWiZBee5nSyRlHt3FS"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-primary-fixed-dim text-on-primary-fixed">Strata Title</span>
+<span class="text-[11px] text-on-surface-variant font-medium">Unit 3A</span>
+</div>
+<h3 class="font-headline text-base font-bold text-on-surface mt-1 truncate">Apartment 3A</h3>
+<p class="text-xs text-on-surface-variant font-mono">Lotus Heights Lot #0114</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg text-xs">
+<div>
+<span class="text-[10px] text-on-surface-variant block uppercase font-bold">Certificate Number</span>
+<span class="font-mono text-on-surface font-semibold">#ST-2022-089</span>
+</div>
+<div class="text-right">
+<span class="text-[10px] text-on-surface-variant block uppercase font-bold">Common Ground Share</span>
+<span class="text-on-surface font-semibold">12.5% Undivided</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-on-surface-variant flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-primary">security</span>
+          Perpetual Strata Guarantee
+        </span>
+<button class="text-primary font-bold text-xs hover:underline flex items-center gap-0.5" onclick="simulateAction('Inspecting Strata Certificate...')">
+          View Strata
+          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Security & Legal Immutability Seal -->
+<div class="bg-surface-container-high/90 rounded-xl p-5 shadow-sm flex flex-col gap-3 relative overflow-hidden">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<h3 class="font-headline text-sm font-bold text-on-surface">Legal Immutability Seal</h3>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">NDPA 2023</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5 leading-relaxed">
+          Nigeria Data Protection Act (NDPA) certified encrypted vault. All title deeds and cadastre plots carry dual SHA-256 cryptographic signatures verified in real-time against the Lagos State Ministry of Physical Planning & Urban Development blockchain notary nodes.
+        </p>
+</div>
+</div>
+<!-- Live Node Consensus Box -->
+<div class="p-3 bg-surface-container-lowest/80 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-mono text-on-surface font-semibold">LASG-NOTARY://alausa-node-04</span>
+</div>
+<span class="text-[11px] font-bold text-primary">Signature Match: 100%</span>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-outline-variant/30 text-[11px] text-on-surface-variant">
+<span>Key Fingerprint: 89F2...C7E1</span>
+<button class="font-bold text-primary hover:underline" onclick="simulateAction('Exporting complete cryptographically signed audit package...')">
+        Export Audit Dossier
+      </button>
+</div>
+</div>
+<!-- Micro-interaction Notification Toast (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 transform -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50 max-w-[90%]" id="vault-toast">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">task_alt</span>
+<span class="truncate" id="vault-toast-msg">Action completed successfully</span>
+</div>
+</div>
+<script>
+  function toggleCardDetails(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    if (el.classList.contains('hidden')) {
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  }
+
+  let toastTimeout;
+  function simulateAction(message) {
+    const toast = document.getElementById('vault-toast');
+    const msg = document.getElementById('vault-toast-msg');
+    if (!toast || !msg) return;
+
+    msg.textContent = message;
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+    toast.classList.add('opacity-100', 'translate-y-0');
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+    }, 2800);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-2"><a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 transition-colors text-primary font-bold" data-path="portfolio" href="#"><span class="material-symbols-outlined text-[24px]">query_stats</span><span class="text-[11px] font-medium tracking-tight">Portfolio</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="units" href="#"><span class="material-symbols-outlined text-[24px]">apartment</span><span class="text-[11px] font-medium tracking-tight">Units</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="rent-escrow" href="#"><span class="material-symbols-outlined text-[24px]">account_balance_wallet</span><span class="text-[11px] font-medium tracking-tight">Rent Escrow</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="tenancy" href="#"><span class="material-symbols-outlined text-[24px]">handshake</span><span class="text-[11px] font-medium tracking-tight">Tenancy</span></a></div></nav></body></html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "error-container": "#ffdad8", "error": "#b83230", "surface-bright": "#faf6f0", "on-surface": "#2e3230", "surface-container": "#f0ece4", "surface-container-highest": "#e4e0d8", "secondary": "#6b6358", "tertiary-container": "#c4a66a", "on-error": "#ffffff", "on-secondary-container": "#5e5548", "on-tertiary-container": "#554020", "inverse-primary": "#8ecf9e", "on-error-container": "#690005", "surface-variant": "#e4e0d8", "primary": "#4a7c59", "surface-container-low": "#f5f1ea", "inverse-on-surface": "#f5f0e8", "outline": "#74796e", "on-secondary-fixed-variant": "#4a4538", "primary-fixed-dim": "#8ecf9e", "inverse-surface": "#2e3230", "on-primary-container": "#d8f0de", "outline-variant": "#c4c8bc", "tertiary-fixed": "#f8e0a8", "on-tertiary": "#ffffff", "primary-container": "#78a886", "on-surface-variant": "#4a4e4a", "tertiary": "#705c30", "surface-tint": "#4a7c59", "on-primary": "#ffffff", "on-primary-fixed": "#002110", "secondary-container": "#f0e8db", "on-tertiary-fixed": "#221a05", "tertiary-fixed-dim": "#dcc48e", "secondary-fixed": "#f0e8db", "secondary-fixed-dim": "#d4ccbf", "on-background": "#2e3230", "surface-dim": "#dbd7cf", "on-secondary": "#ffffff", "primary-fixed": "#c8e8d0", "surface": "#faf6f0", "surface-container-high": "#eae6de", "on-primary-fixed-variant": "#2a6038", "background": "#faf6f0", "on-tertiary-fixed-variant": "#554020", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#1e1a13" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, spacing: {}, fontFamily: { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] }, fontSize: {} } } }</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; min-height: 100%; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_2px_12px_rgba(46,50,48,0.04)]"><div class="h-16 px-4 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5 min-w-0"><div class="w-9 h-9 rounded-xl bg-surface-container-low flex items-center justify-center text-primary shrink-0 shadow-[0_2px_8px_rgba(46,50,48,0.04)]"><span class="material-symbols-outlined text-[20px]">shield</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary animate-pulse shrink-0"></span><span class="text-[11px] font-label font-semibold tracking-wider uppercase text-primary truncate">Gate 01 • Baobab North</span></div><h1 class="text-sm font-headline font-bold text-on-surface truncate">Access Verification</h1></div></div><div class="flex items-center gap-2 shrink-0"><div class="px-2 py-0.5 rounded-full bg-surface-container-high text-[11px] font-label font-medium text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-primary">lock_open</span><span>Secure</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Sub-Header & Navigation Backflow -->
+<div class="px-4 py-3 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-label font-semibold active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Manifest Ledger</span>
+</a>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-[11px] font-label font-bold tracking-wide">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span>LIVE MESH 01</span>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline justify-between">
+<h2 class="text-xl font-headline font-bold text-on-surface tracking-tight">Corridor Telemetry</h2>
+<span class="text-[11px] font-label font-medium text-tertiary">EST. ARRIVAL 1.5 MIN</span>
+</div>
+<p class="text-xs font-body text-on-surface-variant">Engr. Babatunde Balogun • Villa Lotus 12</p>
+</div>
+<!-- Regulatory Compliance Tag -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-[11px] font-body text-secondary">
+<span class="material-symbols-outlined text-[15px] text-primary">verified_user</span>
+<span class="truncate">NDPA 2023 Compliant • Non-Resident Telemetry Stream</span>
+</div>
+</div>
+<!-- Main Active Visitor & Vehicle Card -->
+<div class="px-4 mb-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_20px_rgba(46,50,48,0.05)] flex flex-col gap-3.5">
+<!-- Profile & Badges -->
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img class="w-13 h-13 w-12 h-12 rounded-xl object-cover" data-alt="Warm natural portrait of Engr Babatunde Balogun, a dignified Nigerian gentleman in his 40s wearing a modern tailored earth-tone linen tunic, smiling gently in warm sanctuary natural light, biophilic background with soft focus foliage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMdtiwXTTFStW7Ee4jDuSrpXbQR53X8Gk9snVgVl7ivHMF2WvbTBFkRWUBCTsQ1y5JTvPD6MXwfmcwb8H5nUJtadTvMzWQghaVd02OquZDhXEuWXBEamSo7dXu6PL-CFPiQ-QPdvzNQYQf04rwaAzW6h7smAbF2QQImn6KEIMZdw9YHu5gvnv5zsDzIqY61cm0NXIPBrUHc9wQDteouvNaKVY-CcgaKctai_0CXLHW"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[10px]">priority_high</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h3 class="text-sm font-headline font-bold text-on-surface truncate">Engr. B. Balogun</h3>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-label font-semibold">Priority</span>
+</div>
+<p class="text-xs font-body text-on-surface-variant truncate">Guest of Dr. Funke Adeyemi</p>
+<span class="text-[11px] font-label text-primary font-medium">Cleared 16:42:18 (3m ago)</span>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="text-[10px] font-label uppercase text-secondary font-bold tracking-wider">Permit Type</div>
+<div class="text-xs font-label font-semibold text-on-surface">Escort VIP-A</div>
+</div>
+</div>
+<!-- Vehicle Metadata Mosaic -->
+<div class="grid grid-cols-2 gap-2 pt-2 bg-surface-container-low p-3 rounded-lg">
+<div class="flex flex-col min-w-0">
+<span class="text-[10px] font-label text-secondary font-semibold uppercase tracking-wider">Registered Vehicle</span>
+<span class="text-xs font-body font-bold text-on-surface truncate">Toyota Land Cruiser</span>
+<span class="text-[11px] font-body text-on-surface-variant">Midnight Slate</span>
+</div>
+<div class="flex flex-col items-end min-w-0">
+<span class="text-[10px] font-label text-secondary font-semibold uppercase tracking-wider">ANPR Verified Plate</span>
+<div class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-mono font-bold text-xs tracking-wider shadow-inner">
+            LND-842-EY
+          </div>
+<span class="text-[10px] font-label text-primary flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            Match 99.4%
+          </span>
+</div>
+</div>
+<!-- Real-Time Speed & Sanctuary Threshold -->
+<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+</div>
+<div>
+<div class="text-xs font-label font-bold text-on-surface">11 km/h <span class="font-normal text-[11px] text-on-surface-variant">Telemetry Speed</span></div>
+<div class="text-[10px] font-body text-secondary">Eco-Zone Ceiling: 15 km/h</div>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-[11px] font-label font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Compliant</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Corridor Interactive Schematic Map -->
+<div class="px-4 mb-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_20px_rgba(46,50,48,0.05)] flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">share_location</span>
+<h4 class="text-xs font-headline font-bold text-on-surface uppercase tracking-wider">Biophilic Corridor Track</h4>
+</div>
+<span class="text-[11px] font-label font-medium text-primary bg-primary-fixed/60 px-2 py-0.5 rounded-full">Zone 01 Active</span>
+</div>
+<!-- Stylized Biophilic Route Canvas / SVG Visualizer -->
+<div class="relative w-full h-40 bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center">
+<!-- Background Terrain Texture / Architectural Overlay -->
+<div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#4a7c59 1px, transparent 1px); background-size: 16px 16px;"></div>
+<!-- Schematic Route Vector Path -->
+<svg class="w-full h-full p-4" fill="none" viewbox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+<!-- Sanctuary Geofence Boundaries -->
+<path d="M 20 110 C 60 110, 80 80, 130 80 C 180 80, 210 35, 300 35" opacity="0.35" stroke="#c4c8bc" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"></path>
+<!-- Route Base Path -->
+<path d="M 20 110 C 60 110, 80 80, 130 80 C 180 80, 210 35, 300 35" stroke="#f0ece4" stroke-linecap="round" stroke-width="7"></path>
+<!-- Traveled Segment -->
+<path d="M 20 110 C 60 110, 80 80, 130 80 C 150 80, 168 62, 190 52" stroke="#4a7c59" stroke-dasharray="4 2" stroke-linecap="round" stroke-width="5"></path>
+<!-- Checkpoint 1: Gate 01 -->
+<circle cx="20" cy="110" fill="#4a7c59" r="7"></circle>
+<circle cx="20" cy="110" fill="#ffffff" r="3"></circle>
+<text fill="#5e5548" font-family="Nunito Sans" font-size="9" font-weight="600" x="24" y="128">Gate 01</text>
+<!-- Checkpoint 2: Olive Grove -->
+<circle cx="130" cy="80" fill="#4a7c59" r="6"></circle>
+<circle cx="130" cy="80" fill="#ffffff" r="2.5"></circle>
+<text fill="#5e5548" font-family="Nunito Sans" font-size="9" font-weight="600" x="122" y="100">Olive Grove</text>
+<!-- Vehicle Current Pulse Point (Checkpoint 3) -->
+<circle class="animate-ping" cx="190" cy="52" fill="#4a7c59" opacity="0.2" r="14"></circle>
+<circle cx="190" cy="52" fill="#4a7c59" r="8"></circle>
+<circle cx="190" cy="52" fill="#faf6f0" r="3.5"></circle>
+<text fill="#2a6038" font-family="Literata" font-size="10" font-weight="700" x="175" y="32">180m</text>
+<!-- Checkpoint 4: Villa Lotus 12 -->
+<circle cx="300" cy="35" fill="#c4a66a" r="7"></circle>
+<circle cx="300" cy="35" fill="#ffffff" r="3"></circle>
+<text fill="#554020" font-family="Nunito Sans" font-size="9" font-weight="700" x="260" y="55">Villa Lotus 12</text>
+</svg>
+<!-- Dynamic Overlay Pill -->
+<div class="absolute bottom-2 left-2 right-2 bg-surface/90 backdrop-blur-sm px-2.5 py-1.5 rounded-md flex items-center justify-between text-[11px] font-label shadow-sm">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-bold">Lotus Botanical Lane</span>
+</div>
+<span class="text-primary font-bold">180m remaining</span>
+</div>
+</div>
+<!-- Geofence Audit Flag -->
+<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-xs font-body">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">fence</span>
+<span class="text-on-surface font-medium">Transit Geofence Integrity</span>
+</div>
+<span class="text-[11px] font-label font-bold text-primary">0 Deviations</span>
+</div>
+<!-- Checkpoint Progression Stepper -->
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Step 1 -->
+<div class="flex items-start gap-3">
+<div class="flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</div>
+<div class="w-0.5 h-6 bg-primary"></div>
+</div>
+<div class="flex-1 -mt-0.5 min-w-0">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-bold text-on-surface">Gate 01 Baobab North Terminal</span>
+<span class="text-[10px] font-label text-secondary">16:42:18</span>
+</div>
+<p class="text-[11px] font-body text-on-surface-variant">Cleared &amp; stamped • ANPR tag matched</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-3">
+<div class="flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</div>
+<div class="w-0.5 h-6 bg-primary"></div>
+</div>
+<div class="flex-1 -mt-0.5 min-w-0">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-bold text-on-surface">Olive Grove Intersection Sensor</span>
+<span class="text-[10px] font-label text-secondary">16:44:02</span>
+</div>
+<p class="text-[11px] font-body text-on-surface-variant">Optical telemetry verified • Speed 12 km/h</p>
+</div>
+</div>
+<!-- Step 3 (Current) -->
+<div class="flex items-start gap-3">
+<div class="flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-primary-fixed flex items-center justify-center text-primary animate-pulse">
+<span class="material-symbols-outlined text-[14px]">navigation</span>
+</div>
+<div class="w-0.5 h-6 bg-surface-container-highest"></div>
+</div>
+<div class="flex-1 -mt-0.5 min-w-0">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-bold text-primary">Lotus Botanical Lane Waypoint</span>
+<span class="text-[10px] font-label font-semibold text-primary">NOW</span>
+</div>
+<p class="text-[11px] font-body text-on-surface-variant">Current point • Pace 11 km/h • Distance 180m</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex items-start gap-3">
+<div class="flex flex-col items-center">
+<div class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[13px]">home_pin</span>
+</div>
+</div>
+<div class="flex-1 -mt-0.5 min-w-0">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-semibold text-on-surface-variant">Villa Lotus 12 Arrival Bay</span>
+<span class="text-[10px] font-label text-secondary">~16:47:00</span>
+</div>
+<p class="text-[11px] font-body text-secondary">Perimeter arrival beacon ready</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Environmental & Corridor Ambient Telemetry Mosaic -->
+<div class="px-4 mb-4">
+<div class="grid grid-cols-3 gap-2">
+<!-- Acoustic Sensor -->
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-[0_2px_12px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-primary">
+<span class="material-symbols-outlined text-[18px]">volume_down</span>
+<span class="text-[10px] font-label font-bold px-1 rounded bg-primary-fixed text-on-primary-fixed-variant">OK</span>
+</div>
+<div class="mt-2">
+<div class="text-base font-headline font-bold text-on-surface">42 <span class="text-[10px] font-body font-normal text-secondary">dB</span></div>
+<div class="text-[10px] font-body text-on-surface-variant leading-tight">Acoustic Limit</div>
+</div>
+</div>
+<!-- Microgrid Lightway -->
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-[0_2px_12px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-tertiary">
+<span class="material-symbols-outlined text-[18px]">wb_twilight</span>
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+</div>
+<div class="mt-2">
+<div class="text-xs font-headline font-bold text-on-surface">Eco-Path</div>
+<div class="text-[10px] font-body text-on-surface-variant leading-tight">Curb Lit 40%</div>
+</div>
+</div>
+<!-- Host Notification -->
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-[0_2px_12px_rgba(46,50,48,0.04)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-primary">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+<span class="text-[10px] font-label font-bold text-primary">SENT</span>
+</div>
+<div class="mt-2">
+<div class="text-xs font-headline font-bold text-on-surface">Host Ping</div>
+<div class="text-[10px] font-body text-on-surface-variant leading-tight">Dr. Adeyemi</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Security Officer Action & Intervention Palette -->
+<div class="px-4 flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-secondary">Terminal Gate Actions</span>
+<span class="text-[11px] font-body text-secondary">Officer On-Duty: Off. Adeleke</span>
+</div>
+<!-- Primary Affirmative Action -->
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-[0_4px_16px_rgba(74,124,89,0.24)]" id="btnAcknowledge">
+<span class="material-symbols-outlined text-[19px]">task_alt</span>
+<span>Acknowledge Arrival at Villa 12</span>
+</button>
+<!-- Intercom & Quick Contact Grid -->
+<div class="grid grid-cols-2 gap-2">
+<button class="h-11 rounded-xl bg-surface-container-highest text-on-surface font-label font-bold text-xs flex items-center justify-center gap-1.5 active:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px]">ring_volume</span>
+<span>Intercom Villa 12</span>
+</button>
+<button class="h-11 rounded-xl bg-surface-container-highest text-on-surface font-label font-bold text-xs flex items-center justify-center gap-1.5 active:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[18px]">headset_mic</span>
+<span>Escort Radio Ch.4</span>
+</button>
+</div>
+<!-- Safety Override / Deviation Trigger (Carefully Damped Neutral-Error styling) -->
+<button class="w-full h-11 rounded-xl bg-error-container text-on-error-container font-label font-bold text-xs flex items-center justify-center gap-2 active:opacity-90 transition-opacity" id="btnDeviation">
+<span class="material-symbols-outlined text-[18px]">emergency_share</span>
+<span>Flag Route Deviation / Emergency Halt</span>
+</button>
+</div>
+<!-- Micro-interaction Notification Toast (Hidden by default) -->
+<div class="fixed bottom-20 left-4 right-4 z-50 transform translate-y-32 opacity-0 transition-all duration-300 pointer-events-none" id="actionToast">
+<div class="bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-inverse-primary text-[20px]" id="toastIcon">check_circle</span>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-label font-bold text-inverse-on-surface" id="toastTitle">Arrival Acknowledged</p>
+<p class="text-[11px] font-body text-surface-container-high truncate" id="toastBody">Status logged to Gate 01 Sanctuary Manifest.</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const btnAcknowledge = document.getElementById('btnAcknowledge');
+    const btnDeviation = document.getElementById('btnDeviation');
+    const toast = document.getElementById('actionToast');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastBody = document.getElementById('toastBody');
+    const toastIcon = document.getElementById('toastIcon');
+
+    let toastTimer = null;
+
+    function showToast(title, body, iconName, isError) {
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTitle.textContent = title;
+      toastBody.textContent = body;
+      toastIcon.textContent = iconName;
+      if (isError) {
+        toastIcon.className = "material-symbols-outlined text-error-container text-[20px]";
+      } else {
+        toastIcon.className = "material-symbols-outlined text-inverse-primary text-[20px]";
+      }
+
+      toast.classList.remove('translate-y-32', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-32', 'opacity-0');
+      }, 3500);
+    }
+
+    if (btnAcknowledge) {
+      btnAcknowledge.addEventListener('click', function () {
+        this.innerHTML = '<span class="material-symbols-outlined text-[19px] animate-spin">progress_activity</span><span>Verifying Perimeter...</span>';
+        setTimeout(() => {
+          this.innerHTML = '<span class="material-symbols-outlined text-[19px]">check_circle</span><span>Arrival Stamped</span>';
+          this.classList.remove('bg-primary');
+          this.classList.add('bg-secondary-container', 'text-on-secondary-container');
+          showToast(
+            'Vehicle Logged at Villa 12',
+            'Transit completed in 4 mins 12 secs. Perimeter gate sealed.',
+            'task_alt',
+            false
+          );
+        }, 700);
+      });
+    }
+
+    if (btnDeviation) {
+      btnDeviation.addEventListener('click', function () {
+        const confirmed = confirm('Initiate sanctuary perimeter geofence alert for Toyota Land Cruiser LND-842-EY?');
+        if (confirmed) {
+          showToast(
+            'Corridor Alert Dispatched',
+            'Tactical beacon engaged on Lotus Botanical Lane. Control room alerted.',
+            'warning',
+            true
+          );
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(46,50,48,0.06)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="access-verification" href="#"><span class="material-symbols-outlined text-[22px]">badge</span><span class="text-[11px] font-label font-medium">Access</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="sanctuary-monitoring" href="#"><span class="material-symbols-outlined text-[22px]">sensor_door</span><span class="text-[11px] font-label font-medium">Gate Ops</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="admission-manifest" href="#"><span class="material-symbols-outlined text-[22px]">fact_check</span><span class="text-[11px] font-label font-medium">Manifest</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="terminal-diagnostics" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span class="text-[11px] font-label font-medium">Status</span></a></div></nav></body></html>

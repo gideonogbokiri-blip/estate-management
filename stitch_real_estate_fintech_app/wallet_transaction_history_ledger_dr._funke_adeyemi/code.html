@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary": "#6b6358", "primary-fixed-dim": "#8ecf9e", "outline": "#74796e", "on-secondary": "#ffffff", "surface-variant": "#e4e0d8", "tertiary-fixed-dim": "#dcc48e", "on-tertiary-container": "#554020", "surface-bright": "#faf6f0", "surface-container": "#f0ece4", "inverse-on-surface": "#f5f0e8", "on-secondary-fixed-variant": "#4a4538", "tertiary": "#705c30", "on-background": "#2e3230", "primary-fixed": "#c8e8d0", "surface": "#faf6f0", "on-secondary-fixed": "#1e1a13", "secondary-fixed": "#f0e8db", "surface-tint": "#4a7c59", "on-tertiary": "#ffffff", "outline-variant": "#c4c8bc", "surface-container-high": "#eae6de", "secondary-container": "#f0e8db", "on-error-container": "#690005", "on-error": "#ffffff", "on-primary-fixed-variant": "#2a6038", "on-surface-variant": "#4a4e4a", "on-primary": "#ffffff", "on-primary-container": "#d8f0de", "inverse-surface": "#2e3230", "on-surface": "#2e3230", "inverse-primary": "#8ecf9e", "error-container": "#ffdad8", "tertiary-container": "#c4a66a", "on-tertiary-fixed": "#221a05", "primary": "#4a7c59", "on-tertiary-fixed-variant": "#554020", "error": "#b83230", "tertiary-fixed": "#f8e0a8", "on-primary-fixed": "#002110", "surface-dim": "#dbd7cf", "background": "#faf6f0", "primary-container": "#78a886", "secondary-fixed-dim": "#d4ccbf", "surface-container-highest": "#e4e0d8", "surface-container-lowest": "#ffffff", "on-secondary-container": "#5e5548", "surface-container-low": "#f5f1ea" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, spacing: {}, fontFamily: { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] }, fontSize: {} } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-20 px-5 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-xl bg-primary-fixed/50 flex items-center justify-center text-primary flex-shrink-0"><span class="material-symbols-outlined text-[26px]">domain</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-2"><span class="text-[11px] font-label font-bold tracking-wider uppercase text-primary">Terra Crest</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-label font-semibold bg-primary-fixed text-on-primary-fixed-variant"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Resident Tier 1</span></div><h1 class="text-base font-headline font-semibold text-on-surface truncate">Home</h1></div></div><div class="flex items-center gap-2 flex-shrink-0"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="relative flex items-center justify-center"><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary-fixed" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-primary rounded-full ring-2 ring-surface"></span></div></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-4 pt-2 pb-8 gap-5 font-body">
+<!-- Top Context Header & Actions -->
+<div class="flex items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2.5 min-w-0">
+<a aria-label="Return to Dashboard" class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors flex-shrink-0" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</a>
+<div class="flex flex-col min-w-0">
+<h2 class="text-base font-headline font-bold text-on-surface tracking-tight truncate leading-tight">Ledger &amp; Wallet</h2>
+<span class="text-[11px] font-label text-on-surface-variant font-medium truncate">Acct #TC-WAL-84920 · Villa Lotus 12</span>
+</div>
+</div>
+<!-- Quick Export & Filter Actions -->
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<button class="h-9 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-[12px] font-label font-semibold flex items-center gap-1.5 transition-colors" id="openFilterBtn">
+<span class="material-symbols-outlined text-[17px] text-primary">tune</span>
+<span>Filter</span>
+</button>
+<button class="w-9 h-9 rounded-xl bg-primary-fixed/50 hover:bg-primary-fixed text-primary flex items-center justify-center transition-colors" id="exportStatementBtn" title="Export Ledger Statement (CSV/PDF)">
+<span class="material-symbols-outlined text-[19px]">download</span>
+</button>
+</div>
+</div>
+<!-- Escrow Balance Summary Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-high p-5 shadow-sm">
+<!-- Subtle Botanical Organic Glow -->
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-primary/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-12 -top-12 w-36 h-36 rounded-full bg-tertiary/10 blur-xl pointer-events-none"></div>
+<div class="relative flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">account_balance_wallet</span>
+<span class="text-[11px] font-label font-semibold tracking-wider uppercase text-on-surface-variant">Spendable Escrow Balance</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-label font-bold bg-primary text-on-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-pulse"></span>
+          Live Ledger
+        </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface tracking-tight">₦115,000.00</span>
+<span class="text-xs font-label text-on-surface-variant font-medium">NGN</span>
+</div>
+<!-- Inflow & Outflow Pill Tonal Split -->
+<div class="grid grid-cols-2 gap-2.5 pt-1">
+<div class="bg-surface-container-lowest/80 rounded-xl p-3 flex flex-col gap-0.5 shadow-sm">
+<div class="flex items-center gap-1 text-[11px] font-label font-semibold text-primary">
+<span class="material-symbols-outlined text-[16px]">arrow_downward_alt</span>
+<span>Monthly Inflow</span>
+</div>
+<span class="text-sm font-headline font-semibold text-on-surface">+₦320,000.00</span>
+<span class="text-[10px] font-label text-on-surface-variant">2 incoming deposits</span>
+</div>
+<div class="bg-surface-container-lowest/80 rounded-xl p-3 flex flex-col gap-0.5 shadow-sm">
+<div class="flex items-center gap-1 text-[11px] font-label font-semibold text-secondary">
+<span class="material-symbols-outlined text-[16px]">arrow_upward_alt</span>
+<span>Monthly Outflow</span>
+</div>
+<span class="text-sm font-headline font-semibold text-on-surface">-₦205,000.00</span>
+<span class="text-[10px] font-label text-on-surface-variant">4 automated debits</span>
+</div>
+</div>
+<!-- Reconciled Compliance Bar -->
+<div class="flex items-center justify-between pt-1 text-[10px] font-label text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px]">verified_user</span>
+<span class="font-medium">Double-Entry Reconciled</span>
+</div>
+<span class="font-semibold text-tertiary">CBN &amp; NDPA 2023 Compliant</span>
+</div>
+</div>
+</div>
+<!-- Interactive Filter Category Pills -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar -mx-4 px-4">
+<button class="filter-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-label font-bold transition-all bg-primary text-on-primary" data-category="all">
+      All Entries
+    </button>
+<button class="filter-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-label font-medium transition-all bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-category="inflow">
+      Inflow / Top-ups
+    </button>
+<button class="filter-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-label font-medium transition-all bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-category="utility">
+      Utility Vending
+    </button>
+<button class="filter-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-label font-medium transition-all bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-category="levies">
+      Levies &amp; Rent
+    </button>
+<button class="filter-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-label font-medium transition-all bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-category="amenity">
+      Sanctuary Services
+    </button>
+</div>
+<!-- Expandable Detail Drawer / Modal Preview (Latest Transaction Highlight) -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 transition-all duration-300" id="quickInspectionCard">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-primary"></span>
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-primary">Latest Balanced Journal Receipt</span>
+</div>
+<button class="text-xs font-label font-semibold text-primary hover:text-on-primary-fixed-variant flex items-center gap-0.5" id="toggleInspectionBtn">
+<span id="inspectionToggleLabel">Details</span>
+<span class="material-symbols-outlined text-[16px] transition-transform" id="inspectionToggleIcon">expand_more</span>
+</button>
+</div>
+<!-- Collapsible Journal Content -->
+<div class="flex flex-col gap-3 pt-1" id="inspectionContent">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h4 class="text-sm font-headline font-bold text-on-surface">STS Electricity Meter Vending (70.4 kWh)</h4>
+<p class="text-[11px] font-label text-on-surface-variant">TX-882190-2026 · Nov 20, 2026 · 14:32 WAT</p>
+</div>
+<span class="text-sm font-headline font-bold text-on-surface text-right">-₦10,000.00</span>
+</div>
+<!-- Journal Pair Visual Grid -->
+<div class="bg-surface-container-lowest/90 rounded-lg p-3 grid grid-cols-2 gap-2 text-[11px] font-label">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-medium">Debit Posting</span>
+<span class="font-bold text-on-surface truncate">Resident Wallet (#84920)</span>
+<span class="text-secondary font-semibold">₦10,000.00</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-medium">Credit Posting</span>
+<span class="font-bold text-on-surface truncate">Power Utility Clearing (#004)</span>
+<span class="text-primary font-semibold">₦10,000.00</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-label pt-0.5">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">key</span>
+<span>STS Token: <strong class="text-on-surface font-mono">4819-2041-8930-1102</strong></span>
+</div>
+<button class="px-2.5 py-1 rounded-md bg-secondary-container hover:bg-surface-container-highest text-on-secondary-container text-[11px] font-bold flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">receipt_long</span>
+<span>PDF Receipt</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Chronological Feed -->
+<div class="flex flex-col gap-4">
+<!-- Group 1: Today -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant">Today · 20 Nov 2026</span>
+<span class="text-[11px] font-label text-on-surface-variant font-medium">2 postings</span>
+</div>
+<!-- Item 1: Power Meter Vending -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container-low transition-colors cursor-pointer group" onclick="highlightTx('TX-882190-2026')">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/60 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-headline font-bold text-on-surface truncate">STS Electricity Meter (70.4 kWh)</span>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant truncate">Villa Lotus 12 · Meter #4502-8821-094</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="text-[10px] font-label font-mono text-tertiary">JRN-2026-1120-0042</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-label text-primary font-semibold">Settled</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="text-xs font-headline font-bold text-on-surface">-₦10,000.00</span>
+<span class="text-[10px] font-label text-on-surface-variant mt-0.5">14:32</span>
+</div>
+</div>
+<!-- Item 2: Gate Locker Reversal -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-headline font-bold text-on-surface truncate">Gate Locker Deposit Reversal</span>
+<span class="text-[11px] font-label text-on-surface-variant truncate">DHL Express Deposit #DP-4019 Refund</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="text-[10px] font-label font-mono text-tertiary">JRN-2026-1120-0018</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-label text-primary font-semibold">Compensated</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="text-xs font-headline font-bold text-primary">+₦500.00</span>
+<span class="text-[10px] font-label text-on-surface-variant mt-0.5">09:15</span>
+</div>
+</div>
+</div>
+<!-- Group 2: Yesterday -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant">Yesterday · 19 Nov 2026</span>
+<span class="text-[11px] font-label text-on-surface-variant font-medium">2 postings</span>
+</div>
+<!-- Item 3: Estate Service Charge -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-headline font-bold text-on-surface truncate">Q1 2026 Estate Service Charge</span>
+<span class="text-[11px] font-label text-on-surface-variant truncate">Estate Treasury · Rec #EST-REC-2026-00812</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="text-[10px] font-label font-mono text-tertiary">JRN-2026-1119-0914</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-label text-secondary font-semibold">Vault Sealed</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="text-xs font-headline font-bold text-on-surface">-₦185,000.00</span>
+<span class="text-[10px] font-label text-on-surface-variant mt-0.5">17:40</span>
+</div>
+</div>
+<!-- Item 4: Instant Wallet Top-up (Paystack) -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/80 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">add_card</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-headline font-bold text-on-surface truncate">Instant Wallet Top-up</span>
+<span class="text-[11px] font-label text-on-surface-variant truncate">Paystack DVA · Wema Bank 9920194821</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="text-[10px] font-label font-mono text-tertiary">PSTK_TRX_99214A</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-label text-primary font-semibold">Verified</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="text-xs font-headline font-bold text-primary">+₦250,000.00</span>
+<span class="text-[10px] font-label text-on-surface-variant mt-0.5">11:05</span>
+</div>
+</div>
+</div>
+<!-- Group 3: Earlier This Month -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<span class="text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant">Earlier This Month · 14 Nov 2026</span>
+<span class="text-[11px] font-label text-on-surface-variant font-medium">2 postings</span>
+</div>
+<!-- Item 5: Biophilic Pavilion & Clubhouse -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">cottage</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-headline font-bold text-on-surface truncate">Biophilic Pavilion Hold</span>
+<span class="text-[11px] font-label text-on-surface-variant truncate">Sanctuary Banquet Hall #FAC-D4BF590EC2</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="text-[10px] font-label font-mono text-tertiary">JRN-2026-1114-0412</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-label text-tertiary font-semibold">Reserved</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="text-xs font-headline font-bold text-on-surface">-₦10,000.00</span>
+<span class="text-[10px] font-label text-on-surface-variant mt-0.5">16:18</span>
+</div>
+</div>
+<!-- Item 6: Household Eco-Points Rebate -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-sm hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">recycling</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-headline font-bold text-on-surface truncate">Eco-Points Recycling Rebate</span>
+<span class="text-[11px] font-label text-on-surface-variant truncate">840 Pts · Glass &amp; Bio-polymer Segregation</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="text-[10px] font-label font-mono text-tertiary">JRN-2026-1114-0105</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-label text-primary font-semibold">Credited</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="text-xs font-headline font-bold text-primary">+₦2,500.00</span>
+<span class="text-[10px] font-label text-on-surface-variant mt-0.5">08:44</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Regulatory Audit & Proof of Solvency Footer Note -->
+<div class="mt-2 p-3.5 rounded-xl bg-surface-container flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+</div>
+<div class="flex flex-col min-w-0 text-[10px] font-label leading-relaxed">
+<span class="font-bold text-on-surface">Immutable Ledger Backed by Prisma &amp; PostgreSQL</span>
+<span class="text-on-surface-variant">Audit log hash reference <span class="font-mono text-primary font-semibold">#AUD-2026-9042</span>. Monthly reconciliation reviewed by Terra Estate Board.</span>
+</div>
+</div>
+<!-- Toast Notification Container -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 px-4 py-2 bg-on-surface text-surface rounded-full text-xs font-label font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" id="actionToast">
+    Statement generation initiated
+  </div>
+</div>
+<script>
+  // Inspection card collapsible drawer behavior
+  const toggleBtn = document.getElementById('toggleInspectionBtn');
+  const inspectionContent = document.getElementById('inspectionContent');
+  const toggleIcon = document.getElementById('inspectionToggleIcon');
+  const toggleLabel = document.getElementById('inspectionToggleLabel');
+  let isExpanded = true;
+
+  toggleBtn.addEventListener('click', () => {
+    isExpanded = !isExpanded;
+    if (isExpanded) {
+      inspectionContent.classList.remove('hidden');
+      toggleIcon.style.transform = 'rotate(0deg)';
+      toggleLabel.textContent = 'Collapse';
+    } else {
+      inspectionContent.classList.add('hidden');
+      toggleIcon.style.transform = 'rotate(180deg)';
+      toggleLabel.textContent = 'View';
+    }
+  });
+
+  // Filter Chips toggle
+  const filterChips = document.querySelectorAll('.filter-chip');
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+        c.classList.add('bg-surface-container', 'text-on-surface-variant', 'font-medium');
+      });
+      chip.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+      chip.classList.remove('bg-surface-container', 'text-on-surface-variant', 'font-medium');
+      showToast('Filtered by: ' + chip.textContent.trim());
+    });
+  });
+
+  // Export action toast feedback
+  const exportBtn = document.getElementById('exportStatementBtn');
+  const toast = document.getElementById('actionToast');
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2200);
+  }
+
+  exportBtn.addEventListener('click', () => {
+    showToast('Exporting Statement (Nov 2026 PDF)...');
+  });
+
+  function highlightTx(txId) {
+    showToast('Journal ' + txId + ' loaded in audit inspector');
+    if (!isExpanded) {
+      toggleBtn.click();
+    }
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-3"><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">cottage</span><span class="text-[11px] font-label font-medium">Home</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="access" href="#"><span class="material-symbols-outlined text-[24px]">shield_person</span><span class="text-[11px] font-label font-medium">Access</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="text-[11px] font-label font-medium">Services</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="kinship-profile" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-[11px] font-label font-medium">Kinship</span></a></div></nav></body></html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-container": "#c4a66a",
+          "surface-variant": "#e4e0d8",
+          "tertiary": "#705c30",
+          "surface-dim": "#dbd7cf",
+          "secondary-container": "#f0e8db",
+          "surface": "#faf6f0",
+          "on-primary": "#ffffff",
+          "secondary": "#6b6358",
+          "surface-tint": "#4a7c59",
+          "on-secondary-container": "#5e5548",
+          "primary-fixed": "#c8e8d0",
+          "outline": "#74796e",
+          "on-tertiary-container": "#554020",
+          "on-secondary-fixed-variant": "#4a4538",
+          "outline-variant": "#c4c8bc",
+          "tertiary-fixed-dim": "#dcc48e",
+          "error": "#b83230",
+          "surface-container-low": "#f5f1ea",
+          "inverse-on-surface": "#f5f0e8",
+          "inverse-primary": "#8ecf9e",
+          "on-background": "#2e3230",
+          "primary": "#4a7c59",
+          "on-tertiary-fixed": "#221a05",
+          "on-secondary": "#ffffff",
+          "on-tertiary-fixed-variant": "#554020",
+          "on-primary-container": "#d8f0de",
+          "surface-container": "#f0ece4",
+          "surface-container-highest": "#e4e0d8",
+          "error-container": "#ffdad8",
+          "surface-bright": "#faf6f0",
+          "on-primary-fixed": "#002110",
+          "surface-container-high": "#eae6de",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed": "#f0e8db",
+          "background": "#faf6f0",
+          "on-primary-fixed-variant": "#2a6038",
+          "on-error-container": "#690005",
+          "on-surface-variant": "#4a4e4a",
+          "tertiary-fixed": "#f8e0a8",
+          "secondary-fixed-dim": "#d4ccbf",
+          "on-tertiary": "#ffffff",
+          "inverse-surface": "#2e3230",
+          "primary-container": "#78a886",
+          "on-secondary-fixed": "#1e1a13",
+          "on-error": "#ffffff",
+          "primary-fixed-dim": "#8ecf9e",
+          "on-surface": "#2e3230"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.5rem",
+          "lg": "1rem",
+          "xl": "1.5rem",
+          "full": "9999px"
+        },
+        "spacing": {},
+        "fontFamily": {
+          "headline": [
+            "Literata"
+          ],
+          "display": [
+            "Literata"
+          ],
+          "body": [
+            "Nunito Sans"
+          ],
+          "label": [
+            "Nunito Sans"
+          ]
+        },
+        "fontSize": {}
+      }
+    }
+  }</script></head><body class="bg-background font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between py-5 px-4 shadow-[0_1px_8px_rgba(46,50,48,0.05)]"><div class="flex flex-col gap-5"><div class="flex items-center gap-3 px-2"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline font-bold text-lg shadow-[0_4px_20px_rgba(46,50,48,0.08)]"><span class="material-symbols-outlined text-2xl">holiday_village</span></div><div class="flex flex-col min-w-0"><span class="font-headline font-semibold text-sm tracking-tight text-on-surface leading-tight truncate">Palm Crest Living</span><span class="text-[11px] font-medium tracking-wide text-secondary uppercase leading-none mt-0.5">LANCON Estate Ops</span></div></div><div class="bg-secondary-container/80 rounded-xl px-3 py-2.5 flex items-center justify-between transition-colors"><div class="flex items-center gap-2.5 min-w-0"><span class="material-symbols-outlined text-tertiary text-lg shrink-0">location_city</span><div class="min-w-0 flex flex-col"><span class="text-[10px] tracking-wider uppercase font-semibold text-tertiary leading-none">Active Estate</span><span class="text-xs font-semibold text-on-secondary-container truncate mt-0.5">Palm Crest · Lekki Ph 1</span></div></div><span class="material-symbols-outlined text-on-secondary-container text-base shrink-0">unfold_more</span></div><nav class="flex flex-col gap-1 overflow-y-auto max-h-[calc(100vh-270px)] pr-1" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(46,50,48,0.08)]"><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="overview" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">dashboard</span><span>Overview / Command</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="units-and-properties" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">apartment</span><span>Units &amp; Property Register</span></div></a><a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-xl transition-all bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(46,50,48,0.08)]" data-path="occupancy-and-approvals" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">how_to_reg</span><span>Occupancy &amp; Approvals</span></div><span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-tertiary-container text-on-tertiary-container">4</span></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="tenancy-and-escalations" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">assignment_late</span><span>Tenancy &amp; Escalations</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="treasury-and-finance" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">account_balance_wallet</span><span>Treasury &amp; Finance</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="security-and-gate-access" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">shield</span><span>Security &amp; Gate Access</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="maintenance-and-work-orders" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">build</span><span>Maintenance &amp; Orders</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="facilities-and-amenities" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">pool</span><span>Facilities &amp; Amenities</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="announcements-and-notices" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">campaign</span><span>Announcements &amp; Notices</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="settings-and-staff-roles" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">admin_panel_settings</span><span>Settings &amp; Staff Roles</span></div></a></nav></div><div class="pt-4 px-2 bg-surface-container rounded-xl flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 pb-3"><span class="material-symbols-outlined text-primary text-base">verified_user</span><div class="flex flex-col min-w-0"><span class="text-[11px] font-semibold text-on-surface truncate">LANCON Ops v2.4</span><span class="text-[10px] text-secondary truncate">Security Sync: Online</span></div></div><span class="h-2 w-2 rounded-full bg-primary shrink-0 mb-3"></span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 flex items-center justify-between px-8 gap-4"><div class="flex items-center gap-6"><div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container/70 text-on-secondary-container text-xs font-semibold"><span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span><span class="tracking-wide text-[11px]">LIVE TELEMETRY · 98.4% POWER YIELD</span></div><div class="hidden xl:flex items-center gap-1.5 text-xs text-secondary font-medium"><span class="material-symbols-outlined text-sm">schedule</span><span>WAT · Lagos</span></div></div><div class="flex items-center gap-4 flex-1 max-w-md"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-secondary/70 text-xs rounded-xl pl-9 pr-4 py-2 focus:outline-none focus:bg-surface-container transition-all" placeholder="Search unit (e.g. Block C4), resident name, pass code..." type="text"/></div></div><div class="flex items-center gap-3 shrink-0"><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-error-container text-on-error-container text-xs font-bold hover:bg-error hover:text-on-error transition-colors"><span class="material-symbols-outlined text-base">fmd_bad</span><span>SOS</span></button><button class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-3 pl-2"><div class="hidden sm:flex flex-col text-right"><span class="text-xs font-semibold text-on-surface">Engr. Mustapha Aliyu</span><span class="text-[10px] text-secondary">General Manager</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-8 py-8 flex flex-col gap-8 max-w-[1600px] mx-auto w-full">
+<!-- Top Action & Header Panel -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-2">
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wide">
+<span class="h-1.5 w-1.5 rounded-full bg-primary animate-ping"></span>
+            COMPLIANCE ENGINE ACTIVE
+          </span>
+<span class="text-xs text-secondary font-mono">KYR-REV·2026.04</span>
+</div>
+<h1 class="text-3xl lg:text-4xl font-headline font-semibold text-on-surface tracking-tight leading-tight">
+          Occupancy Verification &amp; Resident Approvals Queue
+        </h1>
+<p class="text-sm text-secondary font-body leading-relaxed">
+          Palm Crest Residences · Strict Know-Your-Resident (KYR) &amp; Lagos Tenancy Law Compliance. Gate credential provisioning tied to immutable identity checks.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high text-secondary text-xs font-semibold cursor-not-allowed opacity-60 transition-all shadow-sm" disabled="" id="batchApproveBtn">
+<span class="material-symbols-outlined text-base">task_alt</span>
+<span id="batchCountLabel">Approve Selected (0)</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-all shadow-sm">
+<span class="material-symbols-outlined text-base text-tertiary">download</span>
+<span>Export KYR Audit Log</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-all shadow-sm">
+<span class="material-symbols-outlined text-base">tune</span>
+<span>Verification Settings</span>
+</button>
+</div>
+</div>
+<!-- Workflow Tabs with Status Counts -->
+<div class="flex items-center gap-3 overflow-x-auto pb-1 text-xs">
+<button class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-primary text-on-primary font-semibold shadow-sm transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-base">how_to_reg</span>
+<span>Pending Resident Join Requests</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-bold">4 Active</span>
+</button>
+<button class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container text-secondary font-semibold hover:text-on-surface hover:bg-surface-container-high transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-base">diversity_3</span>
+<span>Household Member &amp; Kinship</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">3</span>
+</button>
+<button class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container text-secondary font-semibold hover:text-on-surface hover:bg-surface-container-high transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-base">swap_horizontal_circle</span>
+<span>Tenancy Change of Occupancy</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">2</span>
+</button>
+<button class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-surface-container text-secondary font-semibold hover:text-on-surface hover:bg-surface-container-high transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-base">history_edu</span>
+<span>Historical Decision Audit</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-[11px] font-semibold">148</span>
+</button>
+</div>
+<!-- Primary Layout Grid: Review Dossier & Queue + Compliance Sidebar -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Queue Column (70%) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Filter Bar -->
+<div class="bg-surface-container-low rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<label class="flex items-center gap-2 text-xs font-semibold text-secondary cursor-pointer">
+<input class="rounded text-primary focus:ring-0 bg-surface-container w-4 h-4" id="selectAllCheckbox" type="checkbox"/>
+<span>Select All (4)</span>
+</label>
+<span class="h-3.5 w-px bg-surface-variant"></span>
+<div class="flex items-center gap-2 text-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-sm">sort</span>
+<span>Sorted by SLA urgency: <strong>Oldest First</strong></span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-xs text-secondary">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Estimated Queue Clearance: <strong>35 mins</strong></span>
+</div>
+</div>
+<!-- Multi-Item Queue -->
+<div class="flex flex-col gap-5">
+<!-- ITEM 1: Expanded Primary Review Matrix -->
+<div class="relative bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_20px_rgba(46,50,48,0.06)] flex flex-col gap-6 overflow-hidden">
+<!-- Accent indicator stripe -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<!-- Header Row -->
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pl-2">
+<div class="flex items-start gap-4">
+<input class="resident-select-item rounded text-primary focus:ring-0 bg-surface-container w-4 h-4 mt-1" type="checkbox"/>
+<div class="relative">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of Dr. Kemi Balogun, a Nigerian medical professional in her late 30s wearing a modern sage green blouse with warm natural lighting, warm cream background, sharp professional headshot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvJ3cRXGQhzF_F2FOtklApJQJW5ydOgvbIZGyV17B4nuFZvTKptUamwvwyA-DpV1kiuCpKeRDcegaKTOX5F2U1x4K8qdYe3H2XfplkZe_3e4ouhWibXHdwmHFEZM1KJjj7ImAVtzcBPHFqaqeqrTAOLlq3-E525A8SfMv8xNfYqrpS7M0wpXHf-4e88bw3gv3ULQA3HrBF5UcFribV3m4uW4Kl4RsC-uuESae-t1Ya"/>
+</div>
+<span class="absolute -bottom-1 -right-1 bg-primary text-on-primary rounded-full p-0.5 material-symbols-outlined text-xs">verified</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h3 class="text-lg font-headline font-semibold text-on-surface">Dr. Kemi Balogun</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-bold">Co-Occupant</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary text-[10px] font-mono">APP-2026-0941</span>
+</div>
+<span class="text-xs text-secondary mt-0.5">Submitted 2 hours ago · Auto-validated with Identity NIMC &amp; LASRRA API</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-auto">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary text-xs font-semibold">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>SLA: 4h Left</span>
+</span>
+</div>
+</div>
+<!-- Target Residence Context -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-surface-container-low rounded-xl p-4">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-semibold text-secondary tracking-wider">Assigned Unit</span>
+<span class="text-sm font-semibold text-on-surface mt-0.5">Penthouse 02 · Block C</span>
+<span class="text-[11px] text-secondary">4 Bed Sky Residence · 4th Floor</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-semibold text-secondary tracking-wider">Primary Lease Holder</span>
+<span class="text-sm font-semibold text-on-surface mt-0.5">Engr. Babatunde Balogun</span>
+<span class="text-[11px] text-primary font-medium">Digital Spousal Consent: On File</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-semibold text-secondary tracking-wider">Cred Request</span>
+<div class="flex items-center gap-1.5 text-xs font-semibold text-on-surface mt-1">
+<span class="material-symbols-outlined text-primary text-sm">contactless</span>
+<span>Turnstile NFC</span>
+<span class="text-secondary">&amp;</span>
+<span class="material-symbols-outlined text-primary text-sm">fingerprint</span>
+<span>Gate 01 Bio-Key</span>
+</div>
+</div>
+</div>
+<!-- Documents & Attestation Review Cards -->
+<div class="flex flex-col gap-3">
+<span class="text-xs font-semibold text-secondary uppercase tracking-wider">Verified Proofs &amp; Compliance Dossier (3/3)</span>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Doc 1 -->
+<div class="bg-surface rounded-xl p-3 flex flex-col justify-between gap-3 group hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">badge</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">LASRRA State ID</span>
+<span class="text-[10px] text-secondary font-mono">LA-2024-8841X</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+<div class="h-16 rounded-lg bg-surface-container-high overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Official government issued Lagos State Resident Registration Agency LASRRA card scan preview with holographic seal watermark in high fidelity, warm muted background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHUQhXlQWk1CvgCd1W6C43dx7riC3pO_KIRpt26Ezow4P8mxgzcxOKIXNkPpKlCQSxJ0dWolEPryVsplglSutlYDruhyrJ67sB164RQXKlIyKuWw22FzBAV4X6LGQLIMYQ81sJbBpOXSqcDi3J2VrMZ9em-Ro8y23jklSccpi-eb5n9oEGmH-avVTrAUZqRh2EUPv1lFnnLxS0BdkUqzDWWzBl3pWTGMOVssgShvoO"/>
+<div class="absolute inset-0 bg-inverse-surface/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-[10px] text-on-primary bg-primary/90 px-2 py-0.5 rounded-full font-semibold">Inspect</span>
+</div>
+</div>
+<span class="text-[10px] text-secondary">Verified match 99.8% with NIMC biometric registry</span>
+</div>
+<!-- Doc 2 -->
+<div class="bg-surface rounded-xl p-3 flex flex-col justify-between gap-3 group hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">history_edu</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Occupancy Consent</span>
+<span class="text-[10px] text-secondary font-mono">DocuSign #4901</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+<div class="h-16 rounded-lg bg-surface-container-high p-2 flex flex-col justify-center gap-1">
+<div class="flex items-center gap-1 text-[11px] font-semibold text-on-surface">
+<span class="material-symbols-outlined text-xs text-primary">draw</span>
+<span class="truncate">Engr. Babatunde B.</span>
+</div>
+<span class="text-[9px] text-secondary font-mono truncate">PKI Key: 8f9a2e... signed via OTP</span>
+</div>
+<span class="text-[10px] text-secondary">Signed under Lagos Tenancy Law 2011 Sec 14</span>
+</div>
+<!-- Doc 3 -->
+<div class="bg-surface rounded-xl p-3 flex flex-col justify-between gap-3 group hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">domain_verification</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Employment Proof</span>
+<span class="text-[10px] text-secondary truncate">LUTH · Consultant</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+<div class="h-16 rounded-lg bg-surface-container-high p-2 flex flex-col justify-center">
+<span class="text-[11px] font-semibold text-on-surface">Lagos Univ. Hospital</span>
+<span class="text-[9px] text-secondary">HR Letterhead verified via phone</span>
+</div>
+<span class="text-[10px] text-secondary">Valid Medical Registration verified (MDCN)</span>
+</div>
+</div>
+</div>
+<!-- Decision Controls Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 pt-3 bg-surface-container-low/50 -mx-6 -mb-6 px-6 py-4 rounded-b-xl">
+<div class="flex items-center gap-2 text-xs text-secondary">
+<span class="material-symbols-outlined text-base text-primary">security</span>
+<span>Gate 01 turns immediate upon clearance confirmation.</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3.5 py-2 rounded-xl text-error text-xs font-semibold hover:bg-error-container hover:text-on-error-container transition-colors">
+                  Reject with Reason
+                </button>
+<button class="px-3.5 py-2 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors">
+                  Request Additional Info
+                </button>
+<button class="px-5 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold hover:bg-primary-container hover:text-on-primary-container transition-all flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-base">verified</span>
+<span>Approve &amp; Provision Bio-Key</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ITEM 2: Chukwuma Obi -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_2px_12px_rgba(46,50,48,0.04)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:shadow-[0_4px_20px_rgba(46,50,48,0.07)] transition-shadow">
+<div class="flex items-center gap-4 min-w-0">
+<input class="resident-select-item rounded text-primary focus:ring-0 bg-surface-container w-4 h-4 shrink-0" type="checkbox"/>
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of Mr. Chukwuma Obi, an Igbo entrepreneur in his early 40s wearing an earth-toned casual blazer, friendly confident smile, warm studio backlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD83dRe5davFsSQivhoM4XFMXz_LlGtbpfA_Sc6ZfYp2UZzEU47MxGHkLRorQyZNwfaMPrDTJ2mPKDeuXkRD5Up4qEcGtQKVY8Z3UrDOgX0B41BzLnFMKASgZlw2bBsAxeBmZqdM_x0hZIk-iM2pSgiqgnhGkArpok-H3dr_5UbmPTla7INZgPakVvxVKPdRoPmb1OyzNBUpty4VuQ4D0_PnPkn3Pv8Aycnw9aMWoWp"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h4 class="text-sm font-headline font-semibold text-on-surface">Mr. Chukwuma Obi</h4>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">New Tenant</span>
+<span class="text-xs text-secondary">· Villa Lotus 08 (Zone B)</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-secondary mt-1">
+<span>Landlord: <strong>Chief Adebayo Adeleke</strong></span>
+<span>·</span>
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-xs">verified</span>
+<span>NIN &amp; Payment Cleared</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end shrink-0 pt-2 md:pt-0">
+<button class="px-3 py-1.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors">
+                Review Dossier
+              </button>
+<button class="px-4 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container hover:text-on-primary-container transition-all">
+                Quick Approve
+              </button>
+</div>
+</div>
+<!-- ITEM 3: Mrs. Amaka Adeleke -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_2px_12px_rgba(46,50,48,0.04)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:shadow-[0_4px_20px_rgba(46,50,48,0.07)] transition-shadow">
+<div class="flex items-center gap-4 min-w-0">
+<input class="resident-select-item rounded text-primary focus:ring-0 bg-surface-container w-4 h-4 shrink-0" type="checkbox"/>
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="Headshot of Mrs. Amaka Adeleke, an elegant Nigerian woman in traditional modern attire with warm earthy cream tones, serene and poised expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxRUU-OmY-ZuwWPJ0QTqWkkDu2nPTLlAzhxfKI9nD2fb-Tpc_sjHl3fyfSRMH8ylWIPgkyeYGcrwE1FVQMM5d6tDUFXV7vbQ-Ql6uCDl-qWR6qyF23SajIxztrYq24Kk6AXh8Z6Fa3WF5Y37VhPeTDSaKaPByEh7ct1TTCMcf9nd9A0imSzniBap8FKNtIFOv4qDduUwvj1OYpU8lPly5pxaNz1UMxPV3PsAyPf1wy"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h4 class="text-sm font-headline font-semibold text-on-surface">Mrs. Amaka Adeleke</h4>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-bold">Household Dependant</span>
+<span class="text-xs text-secondary">· Villa 04</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-secondary mt-1">
+<span>Adult Household Member (No independent billing privilege)</span>
+<span>·</span>
+<span class="text-primary font-medium">Guardian Signature Verified</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end shrink-0 pt-2 md:pt-0">
+<button class="px-3 py-1.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors">
+                Review Dossier
+              </button>
+<button class="px-4 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container hover:text-on-primary-container transition-all">
+                Quick Approve
+              </button>
+</div>
+</div>
+<!-- ITEM 4: Tunde Olatunji -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0_2px_12px_rgba(46,50,48,0.04)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:shadow-[0_4px_20px_rgba(46,50,48,0.07)] transition-shadow">
+<div class="flex items-center gap-4 min-w-0">
+<input class="resident-select-item rounded text-primary focus:ring-0 bg-surface-container w-4 h-4 shrink-0" type="checkbox"/>
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of Mr. Tunde Olatunji, a professional Nigerian driver in a crisp collared khaki shirt, attentive and responsible expression, soft warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN5WhKpEJGSiFeaD1oSA-qKFVpfz7rF3fMbHkvK3PDmTRFykn-ltMjC7xOlQfoUu6ZwiZg4BY6BvAwi6XE9-qu_sbGBbZWkbOU25U_I-pEAyITM-1jfXzZA52t1Jblv7DfiSjKrt448d0PFmBSLC21BxyLjLASvaqhamhc1ji7wLqBalPh1JrAcJIavqHWZ9Tdiq0BprrGKN3KhODsNc6Vu8oOBdSmyr3hq12oC7qC"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h4 class="text-sm font-headline font-semibold text-on-surface">Tunde Olatunji</h4>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary text-[10px] font-bold">Domestic Staff / Driver</span>
+<span class="text-xs text-secondary">· Villa Lotus 12</span>
+</div>
+<div class="flex items-center gap-2 text-xs text-secondary mt-1">
+<span class="inline-flex items-center gap-1 text-tertiary font-semibold">
+<span class="material-symbols-outlined text-xs">nest_clock_farsight_analog</span>
+<span>Restricted Pass: Gate 01 window 06:00 – 20:00 WAT</span>
+</span>
+<span>·</span>
+<span>Vetting Form Cleared</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end shrink-0 pt-2 md:pt-0">
+<button class="px-3 py-1.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors">
+                Review Dossier
+              </button>
+<button class="px-4 py-1.5 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container hover:text-on-primary-container transition-all">
+                Quick Approve
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Verification Audit Policy & Compliance Sidebar (30%) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Verification Checklist Policy Widget -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-5 shadow-[0_4px_20px_rgba(46,50,48,0.04)]">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-headline font-semibold text-on-surface">KYR Protocol Checklist</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-primary/10 text-primary uppercase">v2026.1 Mandatory</span>
+</div>
+<div class="flex flex-col gap-3.5 text-xs">
+<div class="flex items-start gap-3 bg-surface rounded-xl p-3">
+<span class="material-symbols-outlined text-primary text-lg shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Proof of Tenancy / Ownership</span>
+<span class="text-secondary text-[11px] leading-relaxed mt-0.5">Valid registered sub-lease or Deed of Assignment verified through Estate Legal Secretary.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 bg-surface rounded-xl p-3">
+<span class="material-symbols-outlined text-primary text-lg shrink-0 mt-0.5">fingerprint</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Government ID (NIN / LASRRA)</span>
+<span class="text-secondary text-[11px] leading-relaxed mt-0.5">Automated token matching against NIMC central gateway with 95%+ confidence score threshold.</span>
+</div>
+</div>
+<div class="flex items-start gap-3 bg-surface rounded-xl p-3">
+<span class="material-symbols-outlined text-primary text-lg shrink-0 mt-0.5">mark_email_read</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Digital Landlord Consent</span>
+<span class="text-secondary text-[11px] leading-relaxed mt-0.5">Two-factor authenticated clearance from title holder before Gate Turnstile pass enrollment.</span>
+</div>
+</div>
+</div>
+<!-- Progress Ring Stats -->
+<div class="bg-surface rounded-xl p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Queue Vetting Accuracy</span>
+<span class="text-[11px] text-secondary mt-0.5">Zero unverified entries in 90 days</span>
+</div>
+<div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="98, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[11px] font-bold text-on-surface font-mono">98%</span>
+</div>
+</div>
+</div>
+<!-- Compliance & Legal NDPA 2023 Callout -->
+<div class="bg-secondary-container/60 rounded-xl p-6 flex flex-col gap-4 text-xs">
+<div class="flex items-center gap-2 text-on-secondary-container font-semibold">
+<span class="material-symbols-outlined text-tertiary text-lg">privacy_tip</span>
+<span class="text-xs uppercase tracking-wider">NDPA 2023 Compliance Notice</span>
+</div>
+<p class="text-secondary leading-relaxed text-[11px]">
+            Under the Nigeria Data Protection Act (NDPA) 2023, personal data, biometric markers, and identity verification tokens collected during this onboarding workflow are strictly confidential, end-to-end encrypted, and accessible only by authenticated Compliance Officers.
+          </p>
+<div class="flex items-center justify-between text-[11px] font-medium pt-2 border-none">
+<span class="text-secondary">Data Protection Officer:</span>
+<span class="text-on-secondary-container font-semibold">Barr. N. Chime (LANCON Legal)</span>
+</div>
+</div>
+<!-- Quick Access Gate Live Status -->
+<div class="bg-surface-container-low rounded-xl p-5 flex flex-col gap-3">
+<span class="text-xs font-semibold text-secondary uppercase tracking-wider">Gate Access Hardware Status</span>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span class="font-medium text-on-surface">Gate 01 Main Turnstile</span>
+</div>
+<span class="text-secondary font-mono text-[11px]">Ready · Latency 24ms</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span class="font-medium text-on-surface">Gate 02 Staff Portal</span>
+</div>
+<span class="text-secondary font-mono text-[11px]">Ready · Latency 31ms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple multi-select counter logic for desktop review
+  const selectAll = document.getElementById('selectAllCheckbox');
+  const items = document.querySelectorAll('.resident-select-item');
+  const batchBtn = document.getElementById('batchApproveBtn');
+  const batchLabel = document.getElementById('batchCountLabel');
+
+  function updateCount() {
+    const checkedCount = document.querySelectorAll('.resident-select-item:checked').length;
+    batchLabel.textContent = `Approve Selected (${checkedCount})`;
+    if (checkedCount > 0) {
+      batchBtn.removeAttribute('disabled');
+      batchBtn.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-surface-container-high', 'text-secondary');
+      batchBtn.classList.add('bg-primary', 'text-on-primary', 'cursor-pointer', 'shadow-md');
+    } else {
+      batchBtn.setAttribute('disabled', 'true');
+      batchBtn.classList.add('opacity-60', 'cursor-not-allowed', 'bg-surface-container-high', 'text-secondary');
+      batchBtn.classList.remove('bg-primary', 'text-on-primary', 'cursor-pointer', 'shadow-md');
+    }
+  }
+
+  if (selectAll) {
+    selectAll.addEventListener('change', (e) => {
+      items.forEach(cb => cb.checked = e.target.checked);
+      updateCount();
+    });
+  }
+
+  items.forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (selectAll) {
+        selectAll.checked = document.querySelectorAll('.resident-select-item:checked').length === items.length;
+      }
+      updateCount();
+    });
+  });
+</script></main></div></body></html>

@@ -325,41 +325,95 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
         ),
       );
 
-  Widget _quickServices() => TerraCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TerraSectionTitle(
-              title: 'Quick Services',
-              trailing: const TerraLabel('Terra Crest Ecosystem'),
+  Widget _quickServices() => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TerraSectionTitle(
+            title: 'Community Essentials',
+            trailing: TextButton(
+              onPressed: () => setState(() => _tab = 2),
+              child: const Text('Customise',
+                  style: TextStyle(color: TerraColors.forest, fontSize: 11)),
             ),
-            const SizedBox(height: 16),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 560 ? 4 : 3;
-                return GridView.count(
-                  crossAxisCount: crossAxisCount,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 1.25,
+          ),
+          const SizedBox(height: 12),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 1.55,
+            children: [
+              _essentialCard(
+                icon: Icons.qr_code_2_outlined,
+                title: 'Visitor Pass',
+                subtitle: 'Gate QR & PIN',
+                badge: '1 Incoming',
+                onTap: () => AppNavigation.push(context, servicePage('gate-pass')),
+              ),
+              _essentialCard(
+                icon: Icons.bolt_outlined,
+                title: 'Power Vending',
+                subtitle: 'Meter STS-0491',
+                badge: '74.2 kWh',
+                onTap: () => AppNavigation.push(context, servicePage('electricity')),
+              ),
+              _essentialCard(
+                icon: Icons.calendar_month_outlined,
+                title: 'Facility Booking',
+                subtitle: 'Sanctuary / Tennis',
+                badge: 'Reserve',
+                onTap: () => AppNavigation.push(context, servicePage('facilities')),
+              ),
+              _essentialCard(
+                icon: Icons.build_outlined,
+                title: 'Maintenance',
+                subtitle: 'Facility Desk',
+                badge: '0 Pending',
+                onTap: () => AppNavigation.push(context, servicePage('maintenance')),
+              ),
+            ],
+          ),
+        ],
+      );
+
+  Widget _essentialCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required String badge,
+    required VoidCallback onTap,
+  }) =>
+      Material(
+        color: TerraColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    for (final service in residentServices())
-                      TerraServiceTile(
-                        icon: service.icon,
-                        label: service.label,
-                        danger: service.id == 'emergency',
-                        onTap: () => AppNavigation.push(
-                          context,
-                          service.open(_serviceContext),
-                        ),
-                      ),
+                    Icon(icon, color: TerraColors.forest, size: 20),
+                    const Spacer(),
+                    TerraBadge(label: badge, tone: TerraBadgeTone.sage),
                   ],
-                );
-              },
+                ),
+                const Spacer(),
+                Text(title,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w700, fontSize: 14)),
+                const SizedBox(height: 2),
+                Text(subtitle,
+                    style: const TextStyle(
+                        color: TerraColors.muted, fontSize: 11)),
+              ],
             ),
-          ],
+          ),
         ),
       );
 

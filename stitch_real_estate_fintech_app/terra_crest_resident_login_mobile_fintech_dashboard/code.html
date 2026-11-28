@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary": "#6b6358", "primary-fixed-dim": "#8ecf9e", "outline": "#74796e", "on-secondary": "#ffffff", "surface-variant": "#e4e0d8", "tertiary-fixed-dim": "#dcc48e", "on-tertiary-container": "#554020", "surface-bright": "#faf6f0", "surface-container": "#f0ece4", "inverse-on-surface": "#f5f0e8", "on-secondary-fixed-variant": "#4a4538", "tertiary": "#705c30", "on-background": "#2e3230", "primary-fixed": "#c8e8d0", "surface": "#faf6f0", "on-secondary-fixed": "#1e1a13", "secondary-fixed": "#f0e8db", "surface-tint": "#4a7c59", "on-tertiary": "#ffffff", "outline-variant": "#c4c8bc", "surface-container-high": "#eae6de", "secondary-container": "#f0e8db", "on-error-container": "#690005", "on-error": "#ffffff", "on-primary-fixed-variant": "#2a6038", "on-surface-variant": "#4a4e4a", "on-primary": "#ffffff", "on-primary-container": "#d8f0de", "inverse-surface": "#2e3230", "on-surface": "#2e3230", "inverse-primary": "#8ecf9e", "error-container": "#ffdad8", "tertiary-container": "#c4a66a", "on-tertiary-fixed": "#221a05", "primary": "#4a7c59", "on-tertiary-fixed-variant": "#554020", "error": "#b83230", "tertiary-fixed": "#f8e0a8", "on-primary-fixed": "#002110", "surface-dim": "#dbd7cf", "background": "#faf6f0", "primary-container": "#78a886", "secondary-fixed-dim": "#d4ccbf", "surface-container-highest": "#e4e0d8", "surface-container-lowest": "#ffffff", "on-secondary-container": "#5e5548", "surface-container-low": "#f5f1ea" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, spacing: {}, fontFamily: { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] }, fontSize: {} } } }</script></head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-20 px-5 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-xl bg-primary-fixed/50 flex items-center justify-center text-primary flex-shrink-0"><span class="material-symbols-outlined text-[26px]">domain</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-2"><span class="text-[11px] font-label font-bold tracking-wider uppercase text-primary">Terra Crest</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-label font-semibold bg-primary-fixed text-on-primary-fixed-variant"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Resident Tier 1</span></div><h1 class="text-base font-headline font-semibold text-on-surface truncate">Home</h1></div></div><div class="flex items-center gap-2 flex-shrink-0"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="relative flex items-center justify-center"><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary-fixed" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-primary rounded-full ring-2 ring-surface"></span></div></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-10 space-y-5 px-4">
+<!-- 1. RESIDENT PROFILE HERO CARD -->
+<section class="bg-surface-container rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-start gap-3.5">
+<div class="relative flex-shrink-0">
+<img alt="Dr. Funke Adeyemi" class="w-16 h-16 rounded-xl object-cover ring-2 ring-primary-fixed shadow-sm" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/>
+<div class="absolute -bottom-1 -right-1 bg-primary text-on-primary w-5 h-5 rounded-full flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<span class="text-[11px] font-label font-bold text-tertiary tracking-wide uppercase">Good Afternoon · Resident Head</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-label font-bold bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Biometric Tier-1
+          </span>
+</div>
+<h2 class="text-lg font-headline font-semibold text-on-surface truncate">Dr. Funke Adeyemi</h2>
+<p class="text-xs text-on-surface-variant truncate font-body">Villa Lotus 12 · Alpha-A · Prop A-104</p>
+<div class="flex items-center gap-2 mt-1.5">
+<span class="px-2 py-0.5 bg-surface rounded text-[10px] font-mono font-medium text-secondary tracking-tight">
+            Key: TC-ADE-9021
+          </span>
+<span class="text-[10px] font-label text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">lock_open</span> Gate 01 Ready
+          </span>
+</div>
+</div>
+</div>
+<!-- Environmental Micro-Ribbon -->
+<div class="grid grid-cols-3 gap-1.5 bg-surface-container-low rounded-lg p-2 text-center">
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1 text-primary text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[14px]">sensors</span>
+<span>Active</span>
+</div>
+<span class="text-[9px] text-on-surface-variant font-label">Gate 01 Biometric</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1 text-primary text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[14px]">wb_sunny</span>
+<span>98.4%</span>
+</div>
+<span class="text-[9px] text-on-surface-variant font-label">Solar Microgrid</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1 text-tertiary text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[14px]">air</span>
+<span>AQI 09</span>
+</div>
+<span class="text-[9px] text-on-surface-variant font-label">Alpine Pure PM2.5</span>
+</div>
+</div>
+</section>
+<!-- 2. EMERALD FINTECH WALLET CARD -->
+<section class="bg-gradient-to-br from-[#1e3e2b] to-[#2d5a3f] rounded-xl p-5 text-on-primary shadow-md relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-36 h-36 bg-primary-fixed-dim/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute right-4 bottom-3 opacity-10 text-white pointer-events-none">
+<span class="material-symbols-outlined text-[90px]">energy_savings_leaf</span>
+</div>
+<div class="relative z-10 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-primary-fixed text-xs font-label tracking-wide uppercase font-semibold">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+<span>My Wallet Balance</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label font-bold bg-primary/40 text-on-primary backdrop-blur-sm">
+          Primary Escrow
+        </span>
+</div>
+<div class="flex flex-col">
+<div class="text-3xl font-display font-semibold tracking-tight text-surface-bright">
+          ₦125,000.00
+        </div>
+<p class="text-[11px] text-primary-fixed/80 mt-1 font-body">
+          Auto-settlement: Active (GTBank •••• 4402) · Solar surplus: <span class="text-primary-fixed font-semibold">+₦4,850/mo</span>
+</p>
+</div>
+<!-- Wallet Quick Actions -->
+<div class="grid grid-cols-3 gap-2 mt-2 pt-2 border-t-0">
+<button class="flex items-center justify-center gap-1 py-2.5 px-2 bg-surface text-primary rounded-lg text-xs font-label font-bold shadow-xs hover:bg-surface-bright active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Add Money</span>
+</button>
+<button class="flex items-center justify-center gap-1 py-2.5 px-2 bg-surface text-primary rounded-lg text-xs font-label font-bold shadow-xs hover:bg-surface-bright active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">north_east</span>
+<span>Pay Bills</span>
+</button>
+<button class="flex items-center justify-center gap-1 py-2.5 px-2 bg-surface text-primary rounded-lg text-xs font-label font-bold shadow-xs hover:bg-surface-bright active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span>History</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 3. QUICK SERVICES (12-TILE GRID) -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div>
+<h3 class="text-sm font-headline font-semibold text-on-surface">Quick Services</h3>
+<p class="text-[11px] text-secondary font-label">Terra Crest Resident Ecosystem</p>
+</div>
+<span class="text-[11px] font-label font-bold text-primary">12 Active</span>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<!-- 1 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Pay Levies</span>
+</button>
+<!-- 2 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">cottage</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">House Rent</span>
+</button>
+<!-- 3 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-tertiary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Electricity</span>
+</button>
+<!-- 4 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Airtime</span>
+</button>
+<!-- 5 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Gate Pass</span>
+</button>
+<!-- 6 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Water</span>
+</button>
+<!-- 7 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-tertiary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">recycling</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Waste</span>
+</button>
+<!-- 8 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">handyman</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Maintenance</span>
+</button>
+<!-- 9 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Facilities</span>
+</button>
+<!-- 10 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-error group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">report_problem</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-error truncate w-full">Emergency</span>
+</button>
+<!-- 11 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">Documents</span>
+</button>
+<!-- 12 -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors text-center group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:scale-105 transition-transform mb-1.5 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</div>
+<span class="text-[11px] font-label font-semibold text-on-surface truncate w-full">More</span>
+</button>
+</div>
+</section>
+<!-- 4. TERMINAL GATEWAY LOGIN & CHILD BARRIER KEYPAD -->
+<section class="bg-surface-container rounded-xl p-4 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">passkey</span>
+<div>
+<h3 class="text-sm font-headline font-semibold text-on-surface">Terminal Gateway Login</h3>
+<p class="text-[10px] text-secondary font-label">Switch household account &amp; child gate egress</p>
+</div>
+</div>
+<span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
+        FIPS 140-3
+      </span>
+</div>
+<!-- Active Profile Switcher Snippet -->
+<div class="flex items-center justify-between p-2.5 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-2.5 min-w-0">
+<img alt="Active Account" class="w-8 h-8 rounded-full object-cover ring-1 ring-primary-fixed" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-headline font-semibold text-on-surface truncate">Dr. Funke Adeyemi</span>
+<span class="text-[10px] text-secondary font-label">Head of Household · Lotus 12</span>
+</div>
+</div>
+<button class="px-2.5 py-1 text-xs font-label font-bold text-primary bg-primary-fixed rounded hover:bg-primary-fixed-dim transition-colors">
+        Switch
+      </button>
+</div>
+<!-- Child Barrier Security Key Indicator -->
+<div class="flex flex-col items-center gap-1.5 pt-1">
+<div class="flex items-center justify-between w-full px-1">
+<span class="text-[11px] font-label font-semibold text-on-surface">Child Barrier Security Key</span>
+<span class="text-[10px] font-label text-primary font-bold">4 / 4 Verified</span>
+</div>
+<div class="flex items-center justify-center gap-3 py-1" id="pin-dots">
+<span class="w-3.5 h-3.5 rounded-full bg-primary shadow-xs"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-primary shadow-xs"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-primary shadow-xs"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-primary shadow-xs"></span>
+</div>
+</div>
+<!-- Compact Tactile 3x4 Keypad -->
+<div class="grid grid-cols-3 gap-2 px-3 py-1">
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">1</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">2</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">3</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">4</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">5</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">6</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">7</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">8</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">9</button>
+<button class="h-10 rounded-lg bg-surface-container-high text-on-surface-variant font-label text-xs font-bold active:bg-surface-dim transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[18px]">backspace</span>
+</button>
+<button class="h-10 rounded-lg bg-surface text-on-surface font-headline font-semibold text-base shadow-xs active:bg-primary active:text-on-primary transition-colors" type="button">0</button>
+<button class="h-10 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label text-xs font-bold active:bg-primary active:text-on-primary transition-colors" type="button">OK</button>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-label font-bold text-xs shadow-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-1.5">
+<span>Enter Sanctuary Gateway</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</section>
+<!-- 5. OUTSTANDING PAYMENTS / DEMAND NOTICES -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-sm font-headline font-semibold text-on-surface">Outstanding Payments</h3>
+<a class="text-xs font-label font-bold text-primary hover:underline" href="#">View all (2)</a>
+</div>
+<!-- Notice 1 -->
+<div class="bg-surface-container rounded-xl p-3.5 shadow-sm flex flex-col gap-2.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed text-on-tertiary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<h4 class="text-xs font-headline font-semibold text-on-surface">Q1 Security, Biometrics &amp; Landscaping Levy</h4>
+<span class="text-[10px] text-secondary font-label">Due Mar 31, 2025 · Auto-deduct available</span>
+</div>
+</div>
+<span class="text-xs font-headline font-bold text-on-surface flex-shrink-0">₦45,000.00</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[10px] font-label text-tertiary font-bold bg-tertiary-fixed/50 px-2 py-0.5 rounded">
+          Villa Lotus 12 Standard
+        </span>
+<button class="px-3 py-1.5 bg-primary text-on-primary rounded-lg text-xs font-label font-bold shadow-xs hover:opacity-90">
+          Pay Now
+        </button>
+</div>
+</div>
+<!-- Notice 2 -->
+<div class="bg-surface-container rounded-xl p-3.5 shadow-sm flex flex-col gap-2.5">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">solar_power</span>
+</div>
+<div class="flex flex-col">
+<h4 class="text-xs font-headline font-semibold text-on-surface">Solar Microgrid Reserve &amp; Battery Replacement</h4>
+<span class="text-[10px] text-secondary font-label">Sinking Fund Contribution · Lotus 12</span>
+</div>
+</div>
+<span class="text-xs font-headline font-bold text-on-surface flex-shrink-0">₦18,500.00</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[10px] font-label text-primary font-bold bg-primary-fixed/50 px-2 py-0.5 rounded">
+          Community Infrastructure
+        </span>
+<button class="px-3 py-1.5 bg-surface text-primary rounded-lg text-xs font-label font-bold shadow-xs hover:bg-surface-bright">
+          Authorize
+        </button>
+</div>
+</div>
+</section>
+<!-- 6. HOUSING ARCHETYPE TELEMETRY -->
+<section class="bg-surface-container rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-sm font-headline font-semibold text-on-surface">Villa Type A1 Telemetry</h3>
+<p class="text-[10px] text-secondary font-label">Living architectural performance index</p>
+</div>
+<span class="text-[10px] font-label font-bold text-primary bg-primary-fixed px-2 py-0.5 rounded-full">
+        Optimal Loop
+      </span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<!-- Stat 1 -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-[10px] text-secondary font-label">Courtyard Footprint</span>
+<span class="text-xs font-headline font-bold text-on-surface mt-0.5">420 sqm</span>
+<span class="text-[9px] text-primary font-medium mt-0.5">Open atrium ratio 32%</span>
+</div>
+<!-- Stat 2 -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-[10px] text-secondary font-label">Passive Air Flow</span>
+<span class="text-xs font-headline font-bold text-on-surface mt-0.5">6.8 ACH</span>
+<span class="text-[9px] text-primary font-medium mt-0.5">Natural ventilation</span>
+</div>
+<!-- Stat 3 -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-[10px] text-secondary font-label">Rooftop Generation</span>
+<span class="text-xs font-headline font-bold text-on-surface mt-0.5">18.4 kWp</span>
+<span class="text-[9px] text-tertiary font-medium mt-0.5">Bifacial Tier-1 Glass</span>
+</div>
+<!-- Stat 4 -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-[10px] text-secondary font-label">Rainwater Cistern</span>
+<span class="text-xs font-headline font-bold text-on-surface mt-0.5">12,500 L</span>
+<span class="text-[9px] text-primary font-medium mt-0.5">94% Full · Self-filtered</span>
+</div>
+</div>
+<!-- Micro Highlight Bar -->
+<div class="p-2 bg-secondary-container rounded-lg flex items-center justify-between text-[11px]">
+<div class="flex items-center gap-1.5 text-on-secondary-container">
+<span class="material-symbols-outlined text-[15px] text-tertiary">thermostat</span>
+<span class="font-body font-medium">Central Canopy Thermal Buffer</span>
+</div>
+<span class="font-headline font-bold text-primary">-3.4°C Passive</span>
+</div>
+</section>
+<!-- 7. MULTI-GEN KINSHIP STATUS -->
+<section class="bg-surface-container rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]">family_restroom</span>
+<h3 class="text-sm font-headline font-semibold text-on-surface">Multi-Gen Kinship Safety</h3>
+</div>
+<span class="text-[10px] font-label font-bold text-secondary">Lotus 12 Family</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Grandmother Ruth -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-container flex items-center justify-center font-bold text-xs flex-shrink-0">
+            GR
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-headline font-semibold text-on-surface truncate">Grandmother Ruth (Senior Care)</span>
+<span class="text-[10px] text-secondary font-label truncate">Chamomile Trail · Flora Walk Zone</span>
+</div>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="inline-flex items-center gap-1 text-[11px] font-bold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+            BPM 71
+          </span>
+<p class="text-[9px] text-secondary">Optimal Vitals</p>
+</div>
+</div>
+<!-- Kids: Tayo & Kemi -->
+<div class="p-2.5 bg-surface-container-low rounded-lg flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center font-bold text-xs flex-shrink-0">
+            TK
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-headline font-semibold text-on-surface truncate">Tayo &amp; Kemi (Montessori Age)</span>
+<span class="text-[10px] text-secondary font-label truncate">Montessori Canopy Woods · Safe Play Orbit</span>
+</div>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label font-bold bg-primary-fixed text-on-primary-fixed-variant">
+            Geofenced
+          </span>
+<p class="text-[9px] text-secondary mt-0.5">Barrier 100% Ok</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Micro-interaction for numeric keypad
+  document.querySelectorAll('#pin-dots').forEach(container => {
+    const dots = container.querySelectorAll('span');
+    let filled = 4;
+    // Provide instant feedback toggle on button presses
+    const keypadButtons = container.closest('section')?.querySelectorAll('button');
+    keypadButtons?.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Subtle click haptic visual
+        btn.classList.add('scale-95');
+        setTimeout(() => btn.classList.remove('scale-95'), 120);
+      });
+    });
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-3"><a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 transition-colors text-primary font-bold" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">cottage</span><span class="text-[11px] font-label font-medium">Home</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="access" href="#"><span class="material-symbols-outlined text-[24px]">shield_person</span><span class="text-[11px] font-label font-medium">Access</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="text-[11px] font-label font-medium">Services</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="kinship-profile" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-[11px] font-label font-medium">Kinship</span></a></div></nav></body></html>

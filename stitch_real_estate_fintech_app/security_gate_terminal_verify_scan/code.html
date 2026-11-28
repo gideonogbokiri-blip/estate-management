@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface": "#0b1c30", "surface-container-highest": "#d3e4fe", "inverse-surface": "#213145", "tertiary-fixed": "#c8ead9", "surface-dim": "#cbdbf5", "surface-tint": "#3b6755", "surface-container-lowest": "#ffffff", "background": "#f8f9ff", "tertiary-fixed-dim": "#accebd", "on-secondary-fixed-variant": "#005236", "on-tertiary-container": "#86a797", "primary-container": "#0f3e2e", "on-error-container": "#93000a", "on-primary-fixed": "#002116", "secondary-fixed": "#6ffbbe", "surface-variant": "#d3e4fe", "inverse-on-surface": "#eaf1ff", "on-background": "#0b1c30", "on-secondary-container": "#00714d", "primary-fixed-dim": "#a2d1ba", "outline-variant": "#c0c8c2", "error-container": "#ffdad6", "on-error": "#ffffff", "tertiary": "#06261b", "surface-container-high": "#dce9ff", "primary": "#00271b", "on-tertiary-fixed-variant": "#2e4d40", "surface-container": "#e5eeff", "on-tertiary-fixed": "#012116", "secondary-fixed-dim": "#4edea3", "secondary-container": "#6cf8bb", "surface-bright": "#f8f9ff", "on-tertiary": "#ffffff", "surface": "#f8f9ff", "on-primary-container": "#7ba994", "primary-fixed": "#bdedd6", "on-primary": "#ffffff", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "on-secondary-fixed": "#002113", "on-primary-fixed-variant": "#224f3e", "on-surface-variant": "#414944", "tertiary-container": "#1e3c30", "secondary": "#006c49", "on-secondary": "#ffffff", "inverse-primary": "#a2d1ba", "outline": "#717974" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "space-xs": "0.25rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2rem", "gutter": "1rem", "gutter-lg": "2rem", "space-3xl": "4rem", "space-2xs": "0.125rem", "margin-lg": "2.5rem", "space-2xl": "3rem", "margin-md": "1.5rem", "gutter-md": "1.5rem", "margin": "1rem" }, "fontFamily": { "currency-display": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "code-mono": ["JetBrains Mono"], "body-sm": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "title-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"] }, "fontSize": { "currency-display": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.05em", "fontWeight": "700" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "code-mono": ["0.8125rem", { "lineHeight": "1.125rem", "fontWeight": "500" }], "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "title-md": ["1rem", { "lineHeight": "1.375rem", "fontWeight": "600" }], "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "title-lg": ["1.125rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }], "display-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.025em", "fontWeight": "600" }], "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }] } } } };</script><style>@layer base{html,body{width:100vw;min-height:100%;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-primary text-on-primary shadow-[0_4px_20px_rgba(0,39,27,0.16)]"><div class="h-20 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-11 h-11 rounded-lg bg-primary-container flex items-center justify-center shrink-0 text-secondary-fixed"><span class="material-symbols-outlined text-[24px]">shield</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-code-mono text-code-mono uppercase tracking-wider text-secondary-container font-bold truncate">GATE 01 • MAIN ENTRY</span><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-secondary/30 text-secondary-fixed uppercase tracking-wider">Active</span></div><div class="flex items-center gap-1.5 text-on-primary-container truncate"><span class="font-label-sm text-label-sm truncate">Ofc. Samuel Eze (SEC-4029)</span><span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed shrink-0"></span><span class="font-label-sm text-label-sm text-secondary-fixed-dim">Shift: 07:00-19:00</span></div></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Emergency Intercom or Panic Trigger" class="min-h-[44px] min-w-[44px] px-2.5 rounded-lg bg-error hover:bg-error/90 active:scale-95 text-on-error flex items-center justify-center gap-1 shadow-md transition-transform" type="button"><span class="material-symbols-outlined text-[20px] animate-pulse">e911_emergency</span><span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Panic</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-gutter pt-20 pb-28 bg-surface flex-grow"><div class="flex flex-col w-full gap-space-md">
+<!-- Sub-header Gate Controller Status -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-3 h-3 rounded-full bg-secondary animate-pulse shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-code-mono text-code-mono uppercase tracking-wider text-primary font-bold truncate">NODE 01 • MAIN VEHICULAR BOOM GATE</span>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Mesh Sync: Active (14ms)</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm truncate">Sovereign Relays Ok</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-tertiary-fixed text-on-tertiary-fixed px-2.5 py-1 rounded-full shrink-0">
+<span class="material-symbols-outlined text-[16px]">wifi_tethering</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Boom Up Ready</span>
+</div>
+</div>
+<!-- QR Optical Viewfinder Module -->
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-primary shadow-md flex flex-col justify-between p-space-md">
+<!-- Camera Viewport Layer with Ambient Gradients -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary-container/40 to-primary/90 pointer-events-none z-10"></div>
+<!-- Background Lens Simulation Graphic -->
+<div class="absolute inset-0 opacity-20 flex items-center justify-center pointer-events-none">
+<div class="w-64 h-64 rounded-full border-2 border-dashed border-secondary-fixed animate-[spin_30s_linear_infinite]"></div>
+</div>
+<!-- Scanner Top Bar HUD -->
+<div class="relative z-20 flex items-center justify-between w-full">
+<div class="flex items-center gap-1.5 bg-primary-container/90 px-2.5 py-1 rounded-lg backdrop-blur-md text-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+<span class="font-code-mono text-code-mono font-bold tracking-wider">HUD CAM-A (WIDE)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Toggle Flash Torch" class="w-10 h-10 rounded-lg bg-primary-container/80 text-secondary-fixed hover:bg-secondary/20 flex items-center justify-center transition-all active:scale-95 shadow-sm" id="torch-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="torch-icon">flash_on</span>
+</button>
+<button aria-label="Switch Camera Source" class="w-10 h-10 rounded-lg bg-primary-container/80 text-secondary-fixed hover:bg-secondary/20 flex items-center justify-center transition-all active:scale-95 shadow-sm" id="switch-cam-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">flip_camera_ios</span>
+</button>
+</div>
+</div>
+<!-- Central Targeting Reticle & Laser Sweep -->
+<div class="relative z-20 flex items-center justify-center flex-grow py-space-xs">
+<div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-xl flex items-center justify-center">
+<!-- Corner Targeting Guides -->
+<div class="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-secondary-fixed rounded-tl-lg"></div>
+<div class="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-secondary-fixed rounded-tr-lg"></div>
+<div class="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-secondary-fixed rounded-bl-lg"></div>
+<div class="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-secondary-fixed rounded-br-lg"></div>
+<!-- Animated Laser Line -->
+<div class="absolute left-2 right-2 h-0.5 bg-gradient-to-r from-transparent via-secondary-container to-transparent shadow-[0_0_12px_#6cf8bb] animate-[bounce_2.5s_infinite]"></div>
+<div class="flex flex-col items-center gap-1 opacity-70 text-surface-dim pointer-events-none">
+<span class="material-symbols-outlined text-[32px] text-secondary-fixed">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm text-center uppercase tracking-widest text-secondary-fixed">Align Pass Code</span>
+</div>
+</div>
+</div>
+<!-- Scanner Bottom Overlay Prompt -->
+<div class="relative z-20 flex items-center justify-center">
+<div class="bg-primary/90 px-3 py-1 rounded-full text-center text-surface-bright backdrop-blur-md shadow-sm">
+<span class="font-code-mono text-code-mono text-secondary-fixed-dim">FPS: 60 • AES-256 GCM DECRYPTION READY</span>
+</div>
+</div>
+</div>
+<!-- Keypad & Code Verification Card Container -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">dialpad</span>
+<span class="font-title-md text-title-md text-on-surface">Keypad Backup Access</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant tracking-wider">Intercom Direct</span>
+</div>
+<!-- 6-Digit PIN Display -->
+<div class="w-full bg-surface-container rounded-lg p-space-sm flex flex-col items-center justify-center gap-1">
+<div class="flex items-center justify-center gap-2" id="pin-display">
+<span class="w-8 h-10 rounded bg-surface-container-lowest text-primary flex items-center justify-center font-code-mono text-headline-sm font-bold shadow-sm" id="digit-0">8</span>
+<span class="w-8 h-10 rounded bg-surface-container-lowest text-primary flex items-center justify-center font-code-mono text-headline-sm font-bold shadow-sm" id="digit-1">4</span>
+<span class="w-8 h-10 rounded bg-surface-container-lowest text-primary flex items-center justify-center font-code-mono text-headline-sm font-bold shadow-sm" id="digit-2">9</span>
+<span class="text-outline text-headline-sm font-bold">-</span>
+<span class="w-8 h-10 rounded bg-surface-container-lowest text-primary flex items-center justify-center font-code-mono text-headline-sm font-bold shadow-sm" id="digit-3">2</span>
+<span class="w-8 h-10 rounded bg-surface-container-lowest text-primary flex items-center justify-center font-code-mono text-headline-sm font-bold shadow-sm" id="digit-4">1</span>
+<span class="w-8 h-10 rounded bg-surface-container-lowest text-primary flex items-center justify-center font-code-mono text-headline-sm font-bold shadow-sm" id="digit-5">9</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Type visitor 6-digit gate credential</span>
+</div>
+<!-- High-Contrast Numeric Keypad Grid -->
+<div class="grid grid-cols-3 gap-2 w-full max-w-sm mx-auto">
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="1" type="button">1</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="2" type="button">2</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="3" type="button">3</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="4" type="button">4</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="5" type="button">5</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="6" type="button">6</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="7" type="button">7</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="8" type="button">8</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="9" type="button">9</button>
+<button aria-label="Clear Input" class="min-h-[52px] rounded-lg bg-error-container hover:bg-error-container/80 active:scale-95 text-on-error-container font-label-lg text-label-lg font-bold flex items-center justify-center transition-all shadow-sm" id="btn-clear" type="button">
+<span class="material-symbols-outlined text-[20px]">backspace</span>
+</button>
+<button class="keypad-btn min-h-[52px] rounded-lg bg-surface-container-low hover:bg-surface-container-high active:bg-secondary-container active:scale-95 text-on-surface font-title-lg text-title-lg font-bold flex items-center justify-center transition-all shadow-sm" data-val="0" type="button">0</button>
+<button class="min-h-[52px] rounded-lg bg-secondary hover:bg-secondary/90 active:scale-95 text-on-secondary font-label-lg text-label-lg font-bold flex items-center justify-center transition-all shadow-sm" id="btn-submit-code" type="button">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+</div>
+</div>
+<!-- Real-Time Validation Result Card -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-md" id="validation-card">
+<!-- Card Head Info with Valid Banner -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary-container shrink-0 flex items-center justify-center text-on-primary font-bold">
+<img class="w-full h-full object-cover" data-alt="Close-up professional identity portrait photo of Kelechi Madu, a Nigerian male business consultant in formal deep forest emerald blazer, gentle expression, natural architectural lighting, realistic face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApqHV-CrC3lmSSUBp8jqos1gt_gQlKzJf5bpARRPI3n1ehB0FR5JCYkLwqZ6hDnUUtqTpJdgWNXjG3WCn6qlow3cj5Rz19M7ZvgIUpc7UNPxZbvzM1UYbf6zG8zHFkwmt9QiachmnL20OmFyaZHcn49uVzSEacnbrSpEYBoplAoMaerat2_zf3eQaEw6DafEAyTiZ32Gi5hzIKnmWyIsilOvF0Mnux2lZJf5qETDNq"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-title-lg text-title-lg text-on-surface font-bold truncate">Kelechi Madu</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+</div>
+<span class="font-code-mono text-code-mono text-on-surface-variant font-bold">PASS #PC-2026-8492</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase font-bold shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Valid</span>
+</div>
+</div>
+<!-- Trip & Clearance Detail Grid -->
+<div class="grid grid-cols-2 gap-space-sm bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Destination Unit</span>
+<span class="font-title-md text-title-md text-primary font-bold">Villa 4B (Orchid Way)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Resident Host</span>
+<span class="font-title-md text-title-md text-on-surface font-bold truncate">Engr. Tunde Bakare</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Clearance Allocation</span>
+<span class="font-body-md text-body-md text-on-surface font-bold">1 Vehicle • 2 Guests</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Expiry Window</span>
+<span class="font-body-md text-body-md text-secondary font-bold">Valid till 22:00</span>
+</div>
+</div>
+<!-- One-Tap Large Primary CTAs -->
+<div class="flex flex-col gap-space-xs w-full pt-space-xs">
+<button class="w-full min-h-[52px] rounded-lg bg-primary hover:bg-primary-container text-on-primary active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md" id="admit-btn" type="button">
+<span class="material-symbols-outlined text-[24px] text-secondary-fixed">meeting_room</span>
+<span class="font-label-lg text-label-lg font-bold tracking-wide">Admit &amp; Open Barrier Gate</span>
+</button>
+<button class="w-full min-h-[44px] rounded-lg bg-surface-container-high hover:bg-error-container text-error active:scale-[0.98] transition-all flex items-center justify-center gap-1.5" id="deny-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span class="font-label-md text-label-md font-bold">Deny Entry &amp; Log Alert</span>
+</button>
+</div>
+</div>
+<!-- Recent Gate Admissions Feed -->
+<div class="w-full flex flex-col gap-space-sm mt-space-xs">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">history</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">Recent Admissions</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Node 01 Audit</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 1 -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait photography of Dr Amina Bello, professional African woman doctor wearing delicate round spectacles, friendly confident smile, warm studio backlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOHxQppmWAN3qFr5HmB22eyx814bA5oppJpboOhCtO6ecpW_8etEiPi5Cfej2u-DySiAt1a-UzDxSMqtwKYrDFyypEsh-I2LHZ0uzcT7F8B7C-w3QCZz9PgC2omBJqltwFBcWFwUCdnNh2rwQjJtOjObRVcLGS7x2iYLglMfofgIVRYsRIPKx-75Tc6P4H8Y2Fg-HDq7GyXiR-aZSPRDEZvmqrSYOmF3CKo5eoRB5E"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-bold truncate">Dr. Amina Bello</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Penthouse 2C</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-code-mono text-code-mono">LAG-749-AB</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-code-mono text-code-mono font-bold text-secondary">Checked-in 14:15</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Barrier auto-closed</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px] text-secondary">local_shipping</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-bold truncate">DHL Express Courier</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Block 12 Facility Drop</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-code-mono text-code-mono">VAN-014</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-code-mono text-code-mono font-bold text-on-surface-variant">Exhausted 13:42</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Departed via Gate 02</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of an executive visiting consultant in an African luxury estate, sharp smart casual attire, smiling warmly under daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWR88oynygjYqEU_Vdf7yHnx8c7ENCUKJaY17uw_oUSOxN5ogKoDwYPrlcAJeNmgqtvqOA5mRvQIlNshPPqHUXQTlp1xdZR_HFqL0yW7yuq7AmtiUPBiaNW7gL7yNJ71Tt93dfoivKqX_N0onNBNG6Oe3levR2l_qvOG1bBxLjESfJE2dJWeZEIEQ3xncrmYvv7DwW5XaKkG37HiVVz7a3_e0QJlRL3K_c5ysmZRRX"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface font-bold truncate">Chima &amp; Nkechi Obi</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Courtyard Villa 8</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-code-mono text-code-mono">Pedestrian</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-code-mono text-code-mono font-bold text-secondary">Checked-in 12:40</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Turnstile Validated</span>
+</div>
+</div>
+</div>
+</div>
+<!-- NDPA Compliance & Sovereign Privacy Notice -->
+<div class="w-full rounded-xl bg-surface-container-low p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-bold">NDPA 2023 Cryptographic Zero-Knowledge Validation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Server-side cryptographic hash validation active. Zero resident phone numbers, personal registries, or financial logs are accessible or stored on this gate terminal.</p>
+</div>
+</div>
+</div>
+<script>
+  (function initGateTerminal() {
+    let pinCode = ['8', '4', '9', '2', '1', '9'];
+    let currentIndex = 6;
+
+    const updateDisplay = () => {
+      for (let i = 0; i < 6; i++) {
+        const el = document.getElementById(`digit-${i}`);
+        if (el) {
+          el.textContent = pinCode[i] || '_';
+          el.className = pinCode[i] 
+            ? 'w-8 h-10 rounded bg-surface-container-lowest text-primary flex items-center justify-center font-code-mono text-headline-sm font-bold shadow-sm'
+            : 'w-8 h-10 rounded bg-surface-container-high text-on-surface-variant flex items-center justify-center font-code-mono text-headline-sm shadow-inner';
+        }
+      }
+    };
+
+    document.querySelectorAll('.keypad-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (currentIndex < 6) {
+          pinCode[currentIndex] = btn.getAttribute('data-val');
+          currentIndex++;
+          updateDisplay();
+        }
+      });
+    });
+
+    const clearBtn = document.getElementById('btn-clear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          pinCode[currentIndex] = '';
+          updateDisplay();
+        }
+      });
+    }
+
+    const submitBtn = document.getElementById('btn-submit-code');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        const card = document.getElementById('validation-card');
+        if (card) {
+          card.classList.add('scale-[1.01]');
+          setTimeout(() => card.classList.remove('scale-[1.01]'), 180);
+        }
+      });
+    }
+
+    const torchBtn = document.getElementById('torch-btn');
+    const torchIcon = document.getElementById('torch-icon');
+    let torchState = false;
+    if (torchBtn && torchIcon) {
+      torchBtn.addEventListener('click', () => {
+        torchState = !torchState;
+        if (torchState) {
+          torchBtn.classList.replace('bg-primary-container/80', 'bg-secondary-container');
+          torchBtn.classList.replace('text-secondary-fixed', 'text-on-secondary-container');
+          torchIcon.textContent = 'flash_on';
+        } else {
+          torchBtn.classList.replace('bg-secondary-container', 'bg-primary-container/80');
+          torchBtn.classList.replace('text-on-secondary-container', 'text-secondary-fixed');
+          torchIcon.textContent = 'flash_off';
+        }
+      });
+    }
+
+    const admitBtn = document.getElementById('admit-btn');
+    if (admitBtn) {
+      admitBtn.addEventListener('click', () => {
+        admitBtn.innerHTML = '<span class="material-symbols-outlined text-[24px] animate-spin text-secondary-fixed">refresh</span><span class="font-label-lg text-label-lg font-bold tracking-wide">Actuating Boom Barrier...</span>';
+        admitBtn.classList.replace('bg-primary', 'bg-secondary');
+        setTimeout(() => {
+          admitBtn.innerHTML = '<span class="material-symbols-outlined text-[24px] text-surface-bright">check_circle</span><span class="font-label-lg text-label-lg font-bold tracking-wide">Barrier Raised • Passage Active</span>';
+          setTimeout(() => {
+            admitBtn.innerHTML = '<span class="material-symbols-outlined text-[24px] text-secondary-fixed">meeting_room</span><span class="font-label-lg text-label-lg font-bold tracking-wide">Admit &amp; Open Barrier Gate</span>';
+            admitBtn.classList.replace('bg-secondary', 'bg-primary');
+          }, 3000);
+        }, 1200);
+      });
+    }
+
+    const denyBtn = document.getElementById('deny-btn');
+    if (denyBtn) {
+      denyBtn.addEventListener('click', () => {
+        denyBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">warning</span><span class="font-label-md text-label-md font-bold">Access Refused &amp; Dispatched to Command</span>';
+        denyBtn.classList.add('bg-error-container', 'text-error');
+        setTimeout(() => {
+          denyBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">block</span><span class="font-label-md text-label-md font-bold">Deny Entry &amp; Log Alert</span>';
+          denyBtn.classList.remove('bg-error-container');
+        }, 3000);
+      });
+    }
+
+    updateDisplay();
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(11,28,48,0.06)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] w-full py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="verify-and-scan" href="#"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Verify &amp; Scan</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] w-full py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="live-visitors" href="#"><span class="material-symbols-outlined text-[22px]">group</span><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Live Visitors</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] w-full py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="admissions" href="#"><span class="material-symbols-outlined text-[22px]">how_to_reg</span><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Admissions</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] w-full py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="incidents" href="#"><span class="material-symbols-outlined text-[22px]">report</span><span class="font-label-sm text-label-sm mt-0.5 tracking-tight">Incidents</span></a></div></nav></body></html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>Terra Crest</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-fixed": "#221a05", "primary": "#4a7c59", "inverse-primary": "#8ecf9e", "secondary-fixed-dim": "#d4ccbf", "on-primary": "#ffffff", "on-secondary-fixed-variant": "#4a4538", "tertiary-fixed": "#f8e0a8", "inverse-surface": "#2e3230", "surface-container-low": "#f5f1ea", "error": "#b83230", "on-secondary-fixed": "#1e1a13", "on-secondary": "#ffffff", "surface": "#faf6f0", "on-tertiary": "#ffffff", "surface-bright": "#faf6f0", "on-primary-container": "#d8f0de", "secondary-container": "#f0e8db", "inverse-on-surface": "#f5f0e8", "on-tertiary-container": "#554020", "surface-container-high": "#eae6de", "tertiary": "#705c30", "tertiary-container": "#c4a66a", "surface-container": "#f0ece4", "on-surface-variant": "#4a4e4a", "secondary-fixed": "#f0e8db", "on-primary-fixed-variant": "#2a6038", "on-secondary-container": "#5e5548", "primary-fixed": "#c8e8d0", "surface-container-highest": "#e4e0d8", "surface-variant": "#e4e0d8", "on-surface": "#2e3230", "primary-fixed-dim": "#8ecf9e", "outline": "#74796e", "surface-tint": "#4a7c59", "surface-dim": "#dbd7cf", "on-background": "#2e3230", "on-error": "#ffffff", "on-primary-fixed": "#002110", "outline-variant": "#c4c8bc", "secondary": "#6b6358", "background": "#faf6f0", "surface-container-lowest": "#ffffff", "on-error-container": "#690005", "error-container": "#ffdad8", "on-tertiary-fixed-variant": "#554020", "primary-container": "#78a886", "tertiary-fixed-dim": "#dcc48e" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, spacing: {}, fontFamily: { headline: ["Literata"], display: ["Literata"], body: ["Nunito Sans"], label: ["Nunito Sans"] }, fontSize: {} } } };</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] pt-safe"><div class="h-16 px-4 flex items-center justify-between gap-2"><div class="flex items-center gap-1.5 min-w-0 flex-1"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><div class="flex flex-col min-w-0 pr-1"><div class="flex items-center gap-1.5"><h1 class="text-base font-semibold font-headline tracking-tight text-on-surface truncate">Notifications &amp; Activity</h1><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium tracking-wide uppercase bg-secondary-container text-on-secondary-container"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Resident</span></div><span class="text-[11px] font-medium text-tertiary tracking-normal">Estate Access Validated</span></div></div><div class="flex items-center gap-1 shrink-0"><button class="h-11 px-2.5 flex items-center justify-center gap-1 text-xs font-semibold text-primary hover:bg-surface-container rounded-full active:scale-95 transition-all" title="Mark all read" type="button"><span class="material-symbols-outlined text-[18px]">done_all</span><span class="hidden xs:inline">Mark read</span></button><div class="relative flex items-center pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/><span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-primary rounded-full ring-2 ring-surface"></span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Resident Anchor & Atmospheric Context -->
+<section class="px-4 pt-3 pb-2">
+<div class="bg-surface-container-low rounded-2xl p-4 shadow-sm relative overflow-hidden">
+<!-- Decorative Biophilic Motif Overlay -->
+<div class="absolute -right-6 -bottom-8 w-32 h-32 rounded-full bg-primary-fixed/20 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between gap-3 relative z-10">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm" data-alt="Warm editorial photographic portrait of Dr. Funke Adeyemi, an elegant Nigerian woman in her forties wearing earth-toned organic linen clothing with a serene botanical courtyard softly blurred in the background, warm natural sunlight, terracotta accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjw2dhD-jAX8e8UXEkXH-aBMyJJOB7HlWhZnf4dpi10V_xe764-EMp8H6cAdVTdNY5hRVrq3nHtImfMm7IsE4ftlbIq3iUtsMvCWxuNkNiS1eAIfXeK1SULZJ68ZsGTs741bytTYsBGCLH2PkpgMAS6TckFHWm_ZNXj50RMao9r6JUwdQhy0YgB2LvP1AdZabTINYO0_G5a-FxR1nEYTrRRaT3OC0r4v2o7uXnMAjU"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[10px]">spa</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="text-sm font-semibold font-headline text-on-surface truncate">Dr. Funke Adeyemi</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-primary-fixed text-on-primary-fixed-variant">North Quad</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium tracking-normal flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary">home_pin</span>
+              Villa Lotus 12 • Living Sanctuary
+            </p>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-[11px] font-bold text-on-surface tracking-tight" id="unread-count">3 New</span>
+</div>
+<span class="text-[10px] text-tertiary font-semibold tracking-wide">Mesh Synchronized</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Filter Ribbon -->
+<section class="py-2">
+<div class="flex items-center gap-2 overflow-x-auto px-4 no-scrollbar">
+<button class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-on-primary shadow-sm flex items-center gap-1.5 active:scale-95 transition-transform" data-filter="all" type="button">
+<span>All</span>
+<span class="px-1.5 py-0.2 rounded-full bg-primary-container/40 text-[10px]">12</span>
+</button>
+<button class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all flex items-center gap-1.5" data-filter="security" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">shield_person</span>
+<span>Security &amp; Gates</span>
+<span class="text-[10px] text-tertiary font-bold">4</span>
+</button>
+<button class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all flex items-center gap-1.5" data-filter="fintech" type="button">
+<span class="material-symbols-outlined text-[15px] text-tertiary">account_balance_wallet</span>
+<span>Fintech &amp; Receipts</span>
+<span class="text-[10px] text-tertiary font-bold">3</span>
+</button>
+<button class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all flex items-center gap-1.5" data-filter="kinship" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">diversity_2</span>
+<span>Kinship &amp; Family</span>
+<span class="text-[10px] text-tertiary font-bold">3</span>
+</button>
+<button class="filter-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface-container text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all flex items-center gap-1.5" data-filter="estate" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">solar_power</span>
+<span>Estate Notices</span>
+<span class="text-[10px] text-tertiary font-bold">2</span>
+</button>
+</div>
+</section>
+<!-- Section Group: TODAY -->
+<div class="px-4 pt-3 space-y-3">
+<!-- Group Header -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-xs font-bold tracking-wider uppercase text-tertiary">Today</h2>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span class="text-[11px] text-on-surface-variant font-medium">Tuesday, March 23</span>
+</div>
+<button class="text-[11px] font-bold text-primary hover:text-on-primary-fixed-variant flex items-center gap-1 active:scale-95 transition-all" id="mark-today-read" type="button">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+        Mark Today Read
+      </button>
+</div>
+<!-- Notification 1: GUEST SAFELY ARRIVED (Unread - Featured Arrival) -->
+<article class="notification-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm relative overflow-hidden" data-category="security" data-status="unread">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center shrink-0 text-on-primary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="text-[10px] font-bold uppercase tracking-wider text-primary">Security &amp; Gate</span>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[11px] font-semibold text-on-surface">16:47 WAT</span>
+</div>
+</div>
+<h3 class="font-headline text-sm font-bold text-on-surface leading-snug">Guest Arrived at Courtyard</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+<strong class="text-on-surface font-semibold">Engr. Babatunde Balogun</strong> (Toyota Land Cruiser <span class="font-mono bg-surface-container px-1 py-0.5 rounded text-[11px] text-on-surface font-semibold">LND-842-EY</span>) safely docked at Villa Lotus 12 Courtyard Bay 01. Optical beacon locked.
+          </p>
+<!-- Telemetry Badges Strip -->
+<div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[11px]">door_front</span>
+              Gate 01 Verified
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-tertiary-fixed text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[11px]">stars</span>
+              VIP-A Priority
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-[11px]">timer</span>
+              Transit 4m 54s
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary-fixed text-on-primary-fixed-variant">
+              0 Deviations
+            </span>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex items-center gap-2 mt-3 pt-2.5 border-none">
+<button class="flex-1 py-2 px-3 rounded-xl bg-primary text-on-primary text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">spatial_audio_off</span>
+<span>Open Courtyard Intercom</span>
+</button>
+<button class="py-2 px-3 rounded-xl bg-surface-container text-on-surface text-xs font-semibold flex items-center justify-center gap-1 hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">description</span>
+<span>Dossier</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Notification 2: GATE 01 ADMISSION CLEARED (Unread) -->
+<article class="notification-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm relative overflow-hidden" data-category="security" data-status="unread">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">sensor_door</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="text-[10px] font-bold uppercase tracking-wider text-primary">Security &amp; Gate</span>
+<span class="text-[11px] font-semibold text-on-surface-variant">16:42 WAT</span>
+</div>
+<h3 class="font-headline text-sm font-bold text-on-surface leading-snug">Visitor Pass Consumed — Gate 01</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+            Turnstile and hydraulic boom lifted for <strong class="text-on-surface font-semibold">Engr. Babatunde Balogun</strong> with 100% ANPR optical plate match. Corridor telemetry tracking toward Lotus Botanical Lane.
+          </p>
+<div class="mt-2.5 flex items-center justify-between bg-surface-container-low px-2.5 py-1.5 rounded-xl">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">qr_code_scanner</span>
+<span class="text-[11px] font-mono font-medium text-on-surface">TC-VIS-2027-8910</span>
+</div>
+<span class="text-[10px] font-semibold text-primary uppercase">Stamped &amp; En Route</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Notification 3: PAYMENT RECEIPT CONFIRMED (Unread) -->
+<article class="notification-card bg-surface-container-lowest rounded-2xl p-4 shadow-sm relative overflow-hidden" data-category="fintech" data-status="unread">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary"></div>
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center shrink-0 text-on-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="text-[10px] font-bold uppercase tracking-wider text-tertiary">Fintech &amp; Resident Ledger</span>
+<span class="text-[11px] font-semibold text-on-surface-variant">14:15 WAT</span>
+</div>
+<h3 class="font-headline text-sm font-bold text-on-surface leading-snug">Q1 Service Charge Receipt Issued</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+<strong class="text-on-surface font-semibold">₦185,000</strong> paid successfully via Terra Resident Wallet. Vault receipt <span class="font-mono text-[11px] text-on-surface font-semibold">#TC-REC-2027-0489</span> generated. Villa Lotus 12 dues are 100% up to date for Q1 2027.
+          </p>
+<!-- Micro Visual Receipt Summary -->
+<div class="mt-2.5 p-2.5 bg-surface-container rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-on-surface">Estate Care &amp; Biomass Facility</span>
+<span class="text-[10px] text-on-surface-variant">Settled through Lotus Escrow Core</span>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-primary text-[11px] font-bold flex items-center gap-1 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[13px]">download</span>
+              PDF
+            </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Notification 4: HOUSEHOLD ACCESS PROVISIONED (Read) -->
+<article class="notification-card bg-surface-container-low/80 rounded-2xl p-4 shadow-sm opacity-95" data-category="kinship" data-status="read">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">fingerprint</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Kinship Access</span>
+<span class="text-[11px] font-medium text-on-surface-variant">11:30 WAT</span>
+</div>
+<h3 class="font-headline text-sm font-semibold text-on-surface leading-snug">Bio-Key Pass Active: Ayotunde Adeyemi</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+            Ayotunde (Ayo) completed optical &amp; vascular biometric registration. Secondary student privileges active (06:00 – 21:00 WAT) with Baobab North turnstile access.
+          </p>
+<div class="flex items-center gap-2 mt-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-[11px]">pin</span>
+              Pass TC-BIO-2027-9022
+            </span>
+<span class="text-[11px] text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check</span>
+              Sync Complete
+            </span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Section Group: YESTERDAY -->
+<div class="px-4 pt-5 pb-2 space-y-3">
+<!-- Group Header -->
+<div class="flex items-center gap-2 px-1">
+<h2 class="font-headline text-xs font-bold tracking-wider uppercase text-tertiary">Yesterday</h2>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span class="text-[11px] text-on-surface-variant font-medium">Monday, March 22</span>
+</div>
+<!-- Notification 5: SOLAR MICROGRID (Read) -->
+<article class="notification-card bg-surface-container-low/80 rounded-2xl p-4 shadow-sm opacity-95" data-category="estate" data-status="read">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center shrink-0 text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[20px]">solar_power</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Estate Notice</span>
+<span class="text-[11px] font-medium text-on-surface-variant">18:20 WAT</span>
+</div>
+<h3 class="font-headline text-sm font-semibold text-on-surface leading-snug">Solar Microgrid 98.4% Efficiency Peak</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+            North Quad battery reserves reached full capacity at sunset. Villa Lotus 12 ambient cooling automated to natural geothermal conservation tier.
+          </p>
+<!-- Micro Metric Graphic -->
+<div class="mt-2.5 bg-surface-container rounded-xl p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">battery_charging_full</span>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold text-on-surface">Storage State: 100% Clean Hydro/Solar</span>
+<span class="text-[10px] text-on-surface-variant">Self-generation surplus credited +2.8 kWh</span>
+</div>
+</div>
+<span class="text-xs font-bold font-headline text-primary">Eco Max</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Notification 6: GUARDIAN WALLET CONTROLS (Read) -->
+<article class="notification-card bg-surface-container-low/80 rounded-2xl p-4 shadow-sm opacity-95" data-category="fintech" data-status="read">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">lock_clock</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Fintech Escrow</span>
+<span class="text-[11px] font-medium text-on-surface-variant">09:15 WAT</span>
+</div>
+<h3 class="font-headline text-sm font-semibold text-on-surface leading-snug">Allowance Escrow Configured</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+            Weekly allowance of <strong class="text-on-surface font-semibold">₦15,000</strong> scheduled for Ayotunde Adeyemi with school commons geofencing active.
+          </p>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-[11px]">verified</span>
+              Guardian Auto-Release On
+            </span>
+<span class="text-[11px] text-tertiary font-semibold">Next cycle: Monday</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Notification Settings & Mesh Protocol Shortcut -->
+<section class="px-4 pt-4 pb-6 space-y-3">
+<div class="bg-surface-container rounded-2xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-xs">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</div>
+<div>
+<h4 class="font-headline text-xs font-bold text-on-surface">Notification Preferences</h4>
+<p class="text-[11px] text-on-surface-variant">Customized for Villa Lotus 12</p>
+</div>
+</div>
+<button class="text-xs font-bold text-primary hover:text-on-primary-fixed-variant flex items-center gap-0.5" type="button">
+<span>Manage</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="pref-toggle p-2.5 rounded-xl bg-surface-container-lowest flex flex-col items-center gap-1 text-center transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">sensor_occupied</span>
+<span class="text-[10px] font-bold text-on-surface leading-tight">Gate Alerts</span>
+<span class="text-[9px] font-semibold text-primary">Instant</span>
+</button>
+<button class="pref-toggle p-2.5 rounded-xl bg-surface-container-lowest flex flex-col items-center gap-1 text-center transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">family_restroom</span>
+<span class="text-[10px] font-bold text-on-surface leading-tight">Family Pings</span>
+<span class="text-[9px] font-semibold text-primary">Vascular Bio</span>
+</button>
+<button class="pref-toggle p-2.5 rounded-xl bg-surface-container-lowest flex flex-col items-center gap-1 text-center transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">receipt_long</span>
+<span class="text-[10px] font-bold text-on-surface leading-tight">Ledger / PDF</span>
+<span class="text-[9px] font-semibold text-primary">Weekly Digest</span>
+</button>
+</div>
+</div>
+<!-- Security & Compliance Assurance Statement -->
+<div class="px-2 flex items-center justify-between text-[11px] text-tertiary">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">lock</span>
+<span>Terra Crest Mesh Notifications</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-medium text-[10px]">Session Encrypted • NDPA 2023 Compliant</span>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.notification-card');
+    const markTodayReadBtn = document.getElementById('mark-today-read');
+    const unreadCount = document.getElementById('unread-count');
+
+    // Filter switching logic
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', function () {
+        filterPills.forEach(p => {
+          p.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          p.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        this.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        this.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+
+        const filter = this.getAttribute('data-filter');
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Mark today as read interaction
+    if (markTodayReadBtn) {
+      markTodayReadBtn.addEventListener('click', function () {
+        cards.forEach(card => {
+          if (card.getAttribute('data-status') === 'unread') {
+            card.setAttribute('data-status', 'read');
+            card.classList.remove('bg-surface-container-lowest');
+            card.classList.add('bg-surface-container-low/80', 'opacity-95');
+            const stripe = card.querySelector('.w-1\\.5');
+            if (stripe) stripe.remove();
+          }
+        });
+        if (unreadCount) {
+          unreadCount.textContent = 'All caught up';
+          const pingIndicator = unreadCount.previousElementSibling;
+          if (pingIndicator) {
+            pingIndicator.style.display = 'none';
+          }
+        }
+        markTodayReadBtn.innerHTML = '<span class="material-symbols-outlined text-[14px]">check</span> Read';
+        markTodayReadBtn.classList.add('opacity-60', 'pointer-events-none');
+      });
+    }
+
+    // Toggle interactive animation for preference tiles
+    const prefToggles = document.querySelectorAll('.pref-toggle');
+    prefToggles.forEach(btn => {
+      btn.addEventListener('click', function () {
+        this.classList.toggle('bg-primary-fixed');
+      });
+    });
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-20 px-3 max-w-md mx-auto"><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-xl text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">cottage</span><span class="text-[11px] font-medium tracking-tight">Home</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-xl text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" data-path="access" href="#"><span class="material-symbols-outlined text-[24px]">key</span><span class="text-[11px] font-medium tracking-tight">Access</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-xl text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" data-path="services" href="#"><span class="material-symbols-outlined text-[24px]">concierge</span><span class="text-[11px] font-medium tracking-tight">Services</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-xl text-on-surface-variant hover:text-on-surface active:scale-95 transition-all relative" data-path="kinship" href="#"><span class="material-symbols-outlined text-[24px]">diversity_2</span><span class="text-[11px] font-medium tracking-tight">Kinship</span></a></div></nav></body></html>

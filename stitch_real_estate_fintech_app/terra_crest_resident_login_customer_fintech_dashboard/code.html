@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra Crest • Emerald Living Sanctuary — Resident Gateway</title>
+<!-- Tailwind CSS v3 CDN with forms & container queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Configuration -->
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#070a09',
+              dark: '#0e1411',
+              charcoal: '#141c18',
+              surface: '#18241f',
+              forest: '#0f3e2e',
+              emerald: '#144634',
+              accent: '#1e684d',
+              gold: '#d4af37',
+              goldsoft: '#e7c96a',
+              mint: '#34d399',
+              leaf: '#10b981'
+            }
+          },
+          fontFamily: {
+            sans: ['Cabinet Grotesk', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          },
+          boxShadow: {
+            'glow-emerald': '0 0 35px -5px rgba(20, 70, 52, 0.45)',
+            'glow-gold': '0 0 25px -4px rgba(212, 175, 55, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Typography and Custom Micro-styles -->
+<style data-purpose="base-typography">
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #070a09;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<style data-purpose="custom-scrollbars">
+    /* Subtle sleek scrollbar for dashboard panels */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e1411;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f332a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2a473b;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070a09] text-white selection:bg-brand-mint selection:text-brand-black flex flex-col justify-between">
+<!-- BEGIN: TopGlobalHeader -->
+<header class="border-b border-emerald-950/70 bg-[#090d0b]/95 backdrop-blur-md sticky top-0 z-50 px-4 lg:px-8 py-3.5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<!-- Brand & Biophilic Sanctuary Badge -->
+<div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-forest to-brand-mint flex items-center justify-center p-0.5 shadow-glow-emerald">
+<div class="w-full h-full bg-[#0b1410] rounded-[10px] flex items-center justify-center">
+<svg class="w-5 h-5 text-brand-mint" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-extrabold tracking-wider text-sm uppercase text-zinc-100">TERRA CREST</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider bg-emerald-900/60 text-emerald-300 border border-emerald-700/50">BIO-RESIDENCE</span>
+</div>
+<p class="text-[11px] text-zinc-400 tracking-wide">Emerald Living Sanctuary • Cluster Alpha-A</p>
+</div>
+</div>
+<!-- Mobile Telemetry pill (visible small) -->
+<span class="md:hidden flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-950/70 border border-emerald-800/40 px-2.5 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Safe Perimeter
+        </span>
+</div>
+<!-- Real-time Estate Microgrid & Environmental Telemetry Bar -->
+<div class="hidden xl:flex items-center gap-6 bg-[#0f1713] px-4 py-2 rounded-full border border-emerald-900/40 text-xs text-zinc-300">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="text-zinc-400">Gate 01:</span>
+<span class="font-medium text-emerald-300">Biometric Active</span>
+</div>
+<div class="h-3 w-px bg-zinc-800"></div>
+<div class="flex items-center gap-2">
+<svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewbox="0 0 20 20">
+<path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14H8a4 4 0 01-.8-7.92A4.012 4.012 0 0112 6c1.95 0 3.563 1.4 3.92 3.28A4 4 0 0112 14z"></path>
+</svg>
+<span class="text-zinc-400">Solar Microgrid:</span>
+<span class="font-semibold text-zinc-200">98.4% Solar Yield</span>
+</div>
+<div class="h-3 w-px bg-zinc-800"></div>
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-cyan-400"></span>
+<span class="text-zinc-400">AQI Sanctuary:</span>
+<span class="font-semibold text-cyan-300">09 PM2.5 (Alpine Pure)</span>
+</div>
+</div>
+<!-- Resident Profile & Switcher Controls -->
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<!-- Notification bell icon matching image top right -->
+<button aria-label="Notifications" class="relative p-2.5 rounded-full bg-[#121b16] hover:bg-[#18251e] border border-emerald-900/50 text-zinc-300 transition-colors">
+<svg class="w-5 h-5 text-zinc-200" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="absolute top-2 right-2 w-2 h-2 bg-emerald-400 rounded-full ring-2 ring-[#090d0b]"></span>
+</button>
+<!-- User Quick Card -->
+<div class="flex items-center gap-3 bg-[#111915] border border-emerald-900/50 rounded-full pl-2 pr-3 py-1.5 shadow-sm">
+<div class="w-8 h-8 rounded-full ring-2 ring-emerald-500/70 overflow-hidden shrink-0"><img alt="Dr. Funke Adeyemi" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-PDeinVzCs6l6eDvMKVZ9RYbLxd-5OZSDhFH11o59ORTGg3tId1PdlBuq9xHFjZoq5x7lkV3aP_SyMszbxh9kbcayZTWeAVT7HyRbGrrJepy4bWfVAo5UhXAULZ920wU_BeJbGvye_nylr3Ml7FXKeurZKYrQtvbRMhSH49tZCOt0f3H4SupBXR4Rzmbm3O0JlW-Y6LU56iigW0nN0uS2kmzvVGUZ59aecYEdtQf7"/></div>
+<div class="text-left hidden sm:block">
+<div class="text-xs font-semibold text-white leading-tight">Dr. Funke Adeyemi</div>
+<div class="text-[10px] text-emerald-400/90 font-mono">Villa Lotus 12 • Prop A-104</div>
+</div>
+<!-- Quick Status Switch indicator -->
+<button class="ml-1 text-zinc-400 hover:text-white" title="Switch User or Logout">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- END: TopGlobalHeader -->
+<!-- BEGIN: MainDashboardLayout -->
+<main class="max-w-7xl mx-auto w-full px-4 lg:px-8 py-6 flex-1">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT PRIMARY COLUMN: Direct FinTech Estate Hub from Reference Photo -->
+<section class="lg:col-span-8 flex flex-col space-y-6" data-purpose="fintech-core-section">
+<!-- Top Greeting Header matching https://lh3.googleusercontent.com/aida-public/AB6AXuCiY9Le4FGfbfBjdcOS6-yA45BfKGEnugsCtlu3QkfrnNysef85E01WoyyEo9QF5wlEwtK9IhnxvhM4wkD0N4f092jSCRvy1AE0sbkuivIQGY5M_tH_KCbIkZpPXcFUtWCuxvMtNcCbvbZhn6PeKZlUt6jZmxxx7_YmJbnzeVnsGPIw6e6MuAuzGifmE-tDSy-Qmb2q5ao4sGOkdFJmL9devlOgOSsKYlEIO44gL5e_hzHmHSomagZMjQ -->
+<div class="flex items-start justify-between"><div class="flex flex-col sm:flex-row sm:items-center gap-4 w-full justify-between bg-[#0b120e] border border-emerald-800/40 p-4 rounded-3xl"><div class="flex items-center gap-4"><div class="relative shrink-0"><div class="w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-emerald-500/60 border border-[#c4a66a]/40 shadow-lg"><img alt="Dr. Funke Adeyemi" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-PDeinVzCs6l6eDvMKVZ9RYbLxd-5OZSDhFH11o59ORTGg3tId1PdlBuq9xHFjZoq5x7lkV3aP_SyMszbxh9kbcayZTWeAVT7HyRbGrrJepy4bWfVAo5UhXAULZ920wU_BeJbGvye_nylr3Ml7FXKeurZKYrQtvbRMhSH49tZCOt0f3H4SupBXR4Rzmbm3O0JlW-Y6LU56iigW0nN0uS2kmzvVGUZ59aecYEdtQf7"/></div><span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-400 rounded-full border-2 border-[#070a09] flex items-center justify-center text-[9px] text-[#070a09] font-bold">✓</span></div><div><div class="flex items-center gap-2 mb-0.5"><span class="text-[10px] font-bold tracking-widest text-[#c4a66a] uppercase">GOOD AFTERNOON • RESIDENT HEAD</span><span class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-[#705c30]/40 text-[#f8e0a8] border border-[#c4a66a]/30">BIOMETRIC TIER-1</span></div><h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Dr. Funke Adeyemi</h1><p class="text-xs text-zinc-400 mt-0.5">Terra Crest Sanctuary • Villa Lotus 12 (Cluster Alpha-A) • Prop A-104</p></div></div><div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-2"><div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-950/70 border border-emerald-700/50 rounded-xl text-xs text-emerald-300 shadow-sm"><svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="font-medium">Verified Sanctuary Gateway</span></div><span class="text-[11px] font-mono text-[#c4a66a] bg-[#1a1710] px-2.5 py-0.5 rounded border border-[#705c30]/40">Key Token: TC-ADE-9021</span></div></div></div>
+<!-- BEGIN: HeroWalletCard (Accurately modelled from reference image) -->
+<div class="relative bg-gradient-to-br from-[#0f3e2e] via-[#144634] to-[#0c3124] rounded-3xl p-6 sm:p-8 border border-emerald-700/40 shadow-2xl shadow-emerald-950/80 overflow-hidden">
+<!-- Background Ambient Glow & Leaf Pattern Subtle Detail -->
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10">
+<!-- Label and Wallet Icon Header -->
+<div class="flex items-center justify-between">
+<span class="text-xs uppercase tracking-widest text-emerald-200/90 font-bold">MY WALLET BALANCE</span>
+<button aria-label="Wallet Settings" class="text-emerald-200 hover:text-white transition-colors p-1">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Prominent Balance Header identical to photo -->
+<div class="mt-3 mb-7">
+<div class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white flex items-baseline gap-2">
+<span>₦125,000.00</span>
+<span class="text-xs font-normal text-emerald-300/80 bg-emerald-900/60 px-2.5 py-1 rounded-full border border-emerald-700/50 hidden sm:inline-block">Primary Escrow</span>
+</div>
+<div class="text-xs text-emerald-200/70 mt-1.5 flex items-center gap-3">
+<span>Auto-settlement: Active (GTBank •••• 4402)</span>
+<span class="inline-block w-1 h-1 rounded-full bg-emerald-400"></span>
+<span>Solar credit surplus: +₦4,850/mo</span>
+</div>
+</div>
+<!-- The Three Crisp White Pill Buttons as depicted in reference -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+<!-- 1. Add Money -->
+<button class="flex items-center justify-center gap-2.5 bg-white hover:bg-zinc-100 text-zinc-900 font-semibold py-3.5 px-5 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-150 active:scale-[0.98]">
+<span class="w-5 h-5 rounded-full border border-zinc-900 flex items-center justify-center text-xs font-bold leading-none">＋</span>
+<span class="text-sm">Add Money</span>
+</button>
+<!-- 2. Pay Bills -->
+<button class="flex items-center justify-center gap-2.5 bg-white hover:bg-zinc-100 text-zinc-900 font-semibold py-3.5 px-5 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-150 active:scale-[0.98]">
+<svg class="w-4 h-4 text-zinc-900 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm">Pay Bills</span>
+</button>
+<!-- 3. History -->
+<button class="flex items-center justify-center gap-2.5 bg-white hover:bg-zinc-100 text-zinc-900 font-semibold py-3.5 px-5 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-150 active:scale-[0.98]">
+<svg class="w-4 h-4 text-zinc-900 stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm">History</span>
+</button>
+</div>
+</div>
+</div>
+<!-- END: HeroWalletCard -->
+<!-- BEGIN: QuickServicesGrid (Faithfully represents the 12 icons from reference photo) -->
+<div class="bg-[#0b100d] border border-emerald-950/80 rounded-3xl p-6 sm:p-7">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-base sm:text-lg font-bold text-white tracking-wide">Quick Services</h2>
+<span class="text-xs text-zinc-400">Terra Crest Ecosystem</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-y-7 gap-x-4">
+<!-- Service 1: Pay Levies -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Pay Levies</span>
+</button>
+<!-- Service 2: House Rent -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">House Rent</span>
+</button>
+<!-- Service 3: Electricity -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Electricity</span>
+</button>
+<!-- Service 4: Airtime -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Airtime</span>
+</button>
+<!-- Service 5: Gate Pass -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Gate Pass</span>
+</button>
+<!-- Service 6: Water -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Water</span>
+</button>
+<!-- Service 7: Waste -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Waste</span>
+</button>
+<!-- Service 8: Maintenance -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Maintenance</span>
+</button>
+<!-- Service 9: Facilities -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Facilities</span>
+</button>
+<!-- Service 10: Emergency -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-red-950/60 border border-zinc-800 group-hover:border-red-500/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-red-400" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Emergency</span>
+</button>
+<!-- Service 11: Documents -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">Documents</span>
+</button>
+<!-- Service 12: More Services -->
+<button class="group flex flex-col items-center justify-center text-center p-2 rounded-xl transition hover:bg-white/5">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900/90 group-hover:bg-emerald-900/40 border border-zinc-800 group-hover:border-emerald-600/50 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1">
+<svg class="w-5 h-5 text-zinc-100 group-hover:text-brand-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="mt-2.5 text-xs font-medium text-zinc-200 group-hover:text-white">More Services</span>
+</button>
+</div>
+<!-- Bottom Expand Pill Button matching photo arrow circle -->
+<div class="mt-5 pt-3 border-t border-zinc-900/80 flex justify-center">
+<button class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 flex items-center justify-center text-zinc-400 hover:text-white transition">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- END: QuickServicesGrid -->
+<!-- BEGIN: OutstandingPaymentsSection (As shown at the bottom of https://lh3.googleusercontent.com/aida-public/AB6AXuCiY9Le4FGfbfBjdcOS6-yA45BfKGEnugsCtlu3QkfrnNysef85E01WoyyEo9QF5wlEwtK9IhnxvhM4wkD0N4f092jSCRvy1AE0sbkuivIQGY5M_tH_KCbIkZpPXcFUtWCuxvMtNcCbvbZhn6PeKZlUt6jZmxxx7_YmJbnzeVnsGPIw6e6MuAuzGifmE-tDSy-Qmb2q5ao4sGOkdFJmL9devlOgOSsKYlEIO44gL5e_hzHmHSomagZMjQ) -->
+<div class="space-y-3" data-purpose="outstanding-payments">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-bold text-white tracking-wide">Outstanding Payments</h3>
+<a class="text-xs text-zinc-400 hover:text-emerald-400 transition-colors font-medium" href="#view-all">View all</a>
+</div>
+<!-- Outstanding Item 1 -->
+<div class="bg-[#0b100d] border border-emerald-950/70 hover:border-emerald-800/60 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-emerald-950/80 border border-emerald-800/40 flex items-center justify-center text-brand-mint shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-white">Q1 Security, Biometrics &amp; Landscaping Levy</h4>
+<p class="text-xs text-zinc-400">Due March 31, 2025 • Auto-deduct available from Escrow</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-4">
+<span class="text-base font-bold text-white">₦45,000.00</span>
+<button class="px-4 py-2 bg-white text-zinc-950 text-xs font-bold rounded-xl hover:bg-zinc-200 transition-colors">
+                Pay Now
+              </button>
+</div>
+</div>
+<!-- Outstanding Item 2 -->
+<div class="bg-[#0b100d] border border-emerald-950/70 hover:border-emerald-800/60 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-amber-950/50 border border-amber-800/40 flex items-center justify-center text-amber-400 shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-white">Solar Microgrid Reserve &amp; Battery Replacement Fund</h4>
+<p class="text-xs text-zinc-400">Sinking Fund Contribution • Villa Lotus 12 allocation</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-4">
+<span class="text-base font-bold text-white">₦18,500.00</span>
+<button class="px-4 py-2 bg-emerald-900/60 border border-emerald-700/60 text-emerald-200 text-xs font-semibold rounded-xl hover:bg-emerald-800/70 transition-colors">
+                Authorize
+              </button>
+</div>
+</div>
+</div>
+<!-- END: OutstandingPaymentsSection -->
+</section>
+<!-- RIGHT COLUMN: Dual Gateway Terminal Login & Multi-Gen Living Architecture -->
+<aside class="lg:col-span-4 flex flex-col space-y-6" data-purpose="gateway-and-architectural-panel">
+<!-- BEGIN: QuickTerminalGatewayLogin (Security PIN & Household Child Barrier) -->
+<div class="bg-[#0d1410] border border-emerald-900/60 rounded-3xl p-6 shadow-xl relative overflow-hidden" data-purpose="security-terminal">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="p-1.5 rounded-lg bg-emerald-900/50 text-emerald-300">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<h2 class="text-sm font-bold tracking-wide uppercase text-zinc-200">Terminal Gateway Login</h2>
+</div>
+<span class="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800/40">FIPS 140-3</span>
+</div>
+<p class="text-xs text-zinc-400 mb-4">Switch Household Account or Authorize Visitor Gate Egress with 4-Digit Security Passcode.</p>
+<!-- Household Member Switcher -->
+<div class="mb-4">
+<label class="block text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-2">Authenticated Resident</label>
+<div class="flex items-center justify-between p-3 rounded-2xl bg-[#090d0b] border border-zinc-800">
+<div class="flex items-center gap-3"><div class="relative shrink-0"><div class="w-11 h-11 rounded-xl overflow-hidden ring-2 ring-emerald-500/70 border border-[#c4a66a]/50"><img alt="Dr. Funke Adeyemi" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-PDeinVzCs6l6eDvMKVZ9RYbLxd-5OZSDhFH11o59ORTGg3tId1PdlBuq9xHFjZoq5x7lkV3aP_SyMszbxh9kbcayZTWeAVT7HyRbGrrJepy4bWfVAo5UhXAULZ920wU_BeJbGvye_nylr3Ml7FXKeurZKYrQtvbRMhSH49tZCOt0f3H4SupBXR4Rzmbm3O0JlW-Y6LU56iigW0nN0uS2kmzvVGUZ59aecYEdtQf7"/></div><span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 rounded-full border-2 border-[#090d0b]"></span></div><div><div class="flex items-center gap-1.5"><div class="text-xs font-bold text-white">Dr. Funke Adeyemi</div><span class="text-[9px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/40">FIPS Auth</span></div><div class="text-[10px] text-zinc-400">Head of Household • Lotus 12</div></div></div>
+<button class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">Switch</button>
+</div>
+</div>
+<!-- Interactive 4-Digit Household Child Safety Barrier PIN simulation -->
+<div class="mb-5">
+<div class="flex items-center justify-between text-xs mb-2">
+<span class="text-zinc-400 font-medium">Child Barrier Security Key</span>
+<span class="text-emerald-400 font-mono text-[11px]">4 / 4 Verified</span>
+</div>
+<!-- Pin Dots -->
+<div class="flex justify-center gap-3 my-3">
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-glow-emerald"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-glow-emerald"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-glow-emerald"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-glow-emerald"></span>
+</div>
+<!-- Sleek keypad buttons -->
+<div class="grid grid-cols-3 gap-2 text-center text-xs font-mono">
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">1</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">2</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">3</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">4</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">5</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">6</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">7</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">8</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">9</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-400 transition">Del</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-zinc-200 transition">0</button>
+<button class="p-2.5 rounded-xl bg-[#080d0a] hover:bg-emerald-950 border border-zinc-800/80 text-emerald-400 font-bold transition">OK</button>
+</div>
+</div>
+<!-- Enter Gateway CTA -->
+<button class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-zinc-950 font-extrabold rounded-2xl shadow-lg transition active:scale-[0.99] flex items-center justify-center gap-2 text-sm">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+            Enter Sanctuary Gateway
+          </button>
+</div>
+<!-- END: QuickTerminalGatewayLogin -->
+<!-- BEGIN: ArchitecturalArchetypeCard -->
+<div class="bg-[#0b100d] border border-emerald-950/80 rounded-3xl p-6" data-purpose="architectural-telemetry">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-white uppercase tracking-wider">Housing Archetype Telemetry</h3>
+<span class="text-[11px] font-mono text-emerald-400">Villa Type A1</span>
+</div>
+<!-- Specs Summary -->
+<div class="grid grid-cols-2 gap-3 mb-4">
+<div class="p-3 bg-[#080d0a] rounded-2xl border border-zinc-800/70">
+<span class="text-[10px] uppercase text-zinc-400 tracking-wider block">Footprint</span>
+<span class="text-sm font-bold text-white">420 sqm Courtyard</span>
+</div>
+<div class="p-3 bg-[#080d0a] rounded-2xl border border-zinc-800/70">
+<span class="text-[10px] uppercase text-zinc-400 tracking-wider block">Ventilation</span>
+<span class="text-sm font-bold text-emerald-300">6.8 ACH Natural Flow</span>
+</div>
+<div class="p-3 bg-[#080d0a] rounded-2xl border border-zinc-800/70">
+<span class="text-[10px] uppercase text-zinc-400 tracking-wider block">Rooftop Solar</span>
+<span class="text-sm font-bold text-amber-300">18.4 kWp Bifacial</span>
+</div>
+<div class="p-3 bg-[#080d0a] rounded-2xl border border-zinc-800/70">
+<span class="text-[10px] uppercase text-zinc-400 tracking-wider block">Rainwater Tank</span>
+<span class="text-sm font-bold text-cyan-300">12,500 L (94% Full)</span>
+</div>
+</div>
+<div class="p-3 rounded-2xl bg-emerald-950/30 border border-emerald-800/30 flex items-center justify-between text-xs">
+<span class="text-zinc-300">Central Courtyard Canopy:</span>
+<span class="font-semibold text-emerald-400">Passive Thermal Buffer -3.4°C</span>
+</div>
+</div>
+<!-- END: ArchitecturalArchetypeCard -->
+<!-- BEGIN: FamilyKinshipStatusCard -->
+<div class="bg-[#0b100d] border border-emerald-950/80 rounded-3xl p-6" data-purpose="generational-family-kinship">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-brand-mint" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<h3 class="text-sm font-bold text-white uppercase tracking-wider">Multi-Gen Kinship Status</h3>
+</div>
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+</div>
+<div class="space-y-3"><div class="flex items-center justify-between p-3 bg-[#080d0a] rounded-2xl border border-emerald-900/40 hover:border-emerald-700/50 transition-all text-xs"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#705c30] to-[#c4a66a] p-0.5 shrink-0"><div class="w-full h-full rounded-[10px] bg-[#0c140f] flex items-center justify-center font-bold text-[11px] text-[#f8e0a8]">GR</div></div><div><div class="flex items-center gap-1.5"><span class="font-semibold text-white">Grandmother Ruth</span><span class="text-[9px] px-1.5 py-0.2 bg-[#705c30]/30 text-[#f8e0a8] rounded border border-[#c4a66a]/30">Senior Care</span></div><span class="text-[10px] text-zinc-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Chamomile Botanical Trail</span></div></div><div class="text-right"><span class="text-[10px] font-mono text-emerald-300 bg-emerald-950/80 border border-emerald-700/50 px-2 py-1 rounded-lg block font-semibold">BPM 71 • Safe</span><span class="text-[9px] text-[#c4a66a] mt-0.5 block">Flora Walk Zone</span></div></div><div class="flex items-center justify-between p-3 bg-[#080d0a] rounded-2xl border border-emerald-900/40 hover:border-emerald-700/50 transition-all text-xs"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2a6038] to-[#8ecf9e] p-0.5 shrink-0"><div class="w-full h-full rounded-[10px] bg-[#0c140f] flex items-center justify-center font-bold text-[11px] text-emerald-200">TK</div></div><div><div class="flex items-center gap-1.5"><span class="font-semibold text-white">Tayo &amp; Kemi (Kids)</span><span class="text-[9px] px-1.5 py-0.2 bg-emerald-950 text-emerald-300 rounded border border-emerald-800/40">Preschool</span></div><span class="text-[10px] text-zinc-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span> Montessori Canopy Woods</span></div></div><div class="text-right"><span class="text-[10px] font-mono text-cyan-300 bg-cyan-950/80 border border-cyan-700/50 px-2 py-1 rounded-lg block font-semibold">Geofence Guarded</span><span class="text-[9px] text-emerald-400/80 mt-0.5 block">Safe Play Orbit</span></div></div></div>
+</div>
+<!-- END: FamilyKinshipStatusCard -->
+</aside>
+</div>
+</main>
+<!-- END: MainDashboardLayout -->
+<!-- BEGIN: BottomStatusBar -->
+<footer class="border-t border-emerald-950/70 bg-[#070b09] px-4 lg:px-8 py-4 mt-8">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+<div class="flex items-center gap-3">
+<span>© 2025 Terra Crest Estate Management Fintech Ltd.</span>
+<span class="hidden sm:inline">•</span>
+<span class="text-zinc-400">Escrow Licensure: CBN/PSSP-88910</span>
+</div>
+<div class="flex items-center gap-4 text-zinc-400">
+<a class="hover:text-emerald-400 transition" href="#support">Estate Helpdesk</a>
+<a class="hover:text-emerald-400 transition" href="#gate">Physical Security Intercom (Ext. 001)</a>
+<a class="hover:text-emerald-400 transition" href="#privacy">Biometric Privacy Protocol</a>
+</div>
+</div>
+</footer>
+<!-- END: BottomStatusBar -->
+</body></html>

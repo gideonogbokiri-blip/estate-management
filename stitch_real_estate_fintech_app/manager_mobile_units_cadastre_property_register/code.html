@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@100..900&family=Nunito+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary": "#ffffff", "secondary-container": "#f0e8db", "on-primary-fixed-variant": "#2a6038", "outline-variant": "#c4c8bc", "inverse-on-surface": "#f5f0e8", "outline": "#74796e", "surface-dim": "#dbd7cf", "primary-fixed": "#c8e8d0", "tertiary": "#705c30", "secondary": "#6b6358", "secondary-fixed": "#f0e8db", "primary-container": "#78a886", "on-secondary-fixed-variant": "#4a4538", "secondary-fixed-dim": "#d4ccbf", "inverse-primary": "#8ecf9e", "on-surface": "#2e3230", "surface-container-lowest": "#ffffff", "tertiary-container": "#c4a66a", "background": "#faf6f0", "on-surface-variant": "#4a4e4a", "tertiary-fixed": "#f8e0a8", "on-primary-fixed": "#002110", "tertiary-fixed-dim": "#dcc48e", "inverse-surface": "#2e3230", "error": "#b83230", "on-background": "#2e3230", "on-secondary-fixed": "#1e1a13", "surface-container": "#f0ece4", "surface-container-high": "#eae6de", "on-error-container": "#690005", "on-secondary-container": "#5e5548", "error-container": "#ffdad8", "primary-fixed-dim": "#8ecf9e", "on-tertiary-fixed": "#221a05", "surface-tint": "#4a7c59", "on-tertiary": "#ffffff", "surface-variant": "#e4e0d8", "on-primary": "#ffffff", "on-tertiary-container": "#554020", "surface-container-highest": "#e4e0d8", "surface-bright": "#faf6f0", "on-error": "#ffffff", "surface-container-low": "#f5f1ea", "on-tertiary-fixed-variant": "#554020", "surface": "#faf6f0", "on-primary-container": "#d8f0de", "primary": "#4a7c59" }, "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] }, "fontSize": {} } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.05)]"><div class="h-20 px-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0 flex-1"><div class="w-10 h-10 rounded-xl bg-primary-container/30 flex items-center justify-center text-primary flex-shrink-0"><span class="material-symbols-outlined text-[22px]">domain</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-1.5"><h2 class="text-xs font-bold text-primary tracking-wide uppercase truncate font-label">Palm Crest Residences (Lekki Ph 1)</h2><span class="material-symbols-outlined text-[14px] text-primary flex-shrink-0">expand_more</span></div><div class="flex items-center gap-1.5 mt-0.5"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-secondary-container text-on-secondary-container tracking-tight">Estate Manager · Tier-1</span><span class="text-[11px] font-headline font-semibold text-on-surface truncate">Cadastre</span></div></div></div><div class="flex items-center gap-1 flex-shrink-0"><button aria-label="Search records" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Notifications" class="w-11 h-11 relative flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-28 bg-surface px-4"><div class="flex flex-col w-full pb-10 space-y-4">
+<!-- Search & Live Cadastre Filtering Header -->
+<section class="flex flex-col gap-3">
+<!-- Search Bar with Organic Warm Styling -->
+<div class="relative flex items-center w-full">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-12 pl-11 pr-11 bg-surface-container rounded-xl text-sm font-body text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:bg-surface-container-low transition-all shadow-sm" id="cadastre-search" placeholder="Search Unit ID, Resident, Lot..." type="text"/>
+<button aria-label="Filter Cadastre Parameters" class="absolute right-2 w-8 h-8 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Category Chips (Horizontal Scroll) -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 py-0.5">
+<button class="chip-filter active flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold font-label bg-primary text-on-primary shadow-sm shrink-0 transition-transform active:scale-95" data-category="all">
+<span>All</span>
+<span class="px-1.5 py-0.2 text-[10px] rounded-full bg-white/20">248</span>
+</button>
+<button class="chip-filter flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold font-label bg-surface-container text-on-surface-variant hover:bg-surface-container-high shrink-0 transition-all active:scale-95" data-category="occupied">
+<span>Occupied</span>
+<span class="px-1.5 py-0.2 text-[10px] rounded-full bg-secondary-container text-on-secondary-container">234</span>
+</button>
+<button class="chip-filter flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold font-label bg-surface-container text-on-surface-variant hover:bg-surface-container-high shrink-0 transition-all active:scale-95" data-category="vacant">
+<span>Vacant</span>
+<span class="px-1.5 py-0.2 text-[10px] rounded-full bg-secondary-container text-on-secondary-container">14</span>
+</button>
+<button class="chip-filter flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold font-label bg-surface-container text-on-surface-variant hover:bg-surface-container-high shrink-0 transition-all active:scale-95" data-category="penthouses">
+<span>Penthouses</span>
+<span class="px-1.5 py-0.2 text-[10px] rounded-full bg-secondary-container text-on-secondary-container">6</span>
+</button>
+<button class="chip-filter flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold font-label bg-surface-container text-on-surface-variant hover:bg-surface-container-high shrink-0 transition-all active:scale-95" data-category="villas">
+<span>Detached Villas</span>
+<span class="px-1.5 py-0.2 text-[10px] rounded-full bg-secondary-container text-on-secondary-container">32</span>
+</button>
+</div>
+</section>
+<!-- Cadastre Summary Banner (Bento Style with Rooted Warmth) -->
+<section class="relative overflow-hidden bg-secondary-container text-on-secondary-container rounded-xl p-4 shadow-sm">
+<div class="relative z-10 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-surface flex items-center justify-center text-primary shadow-xs">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<span class="text-xs font-bold tracking-wide uppercase font-label text-tertiary">Official Cadastre Registry</span>
+</div>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary px-2 py-0.5 rounded-full bg-primary-fixed/60">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          RTK GPS Live
+        </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-on-secondary-fixed">1,840 m²</span>
+<span class="text-xs text-on-secondary-container font-medium">surveyed plot expanse</span>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-2 text-[11px] font-medium text-on-secondary-container/90">
+<div class="flex items-center gap-1.5 bg-surface/60 px-2.5 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[15px] text-primary shrink-0">my_location</span>
+<span class="truncate">GPS Boundary Locked</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface/60 px-2.5 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[15px] text-tertiary shrink-0">workspace_premium</span>
+<span class="truncate">Freehold C of O (Clean)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section Title & Counter -->
+<div class="flex items-center justify-between px-1 pt-1">
+<h3 class="font-headline text-base font-bold text-on-surface">Unit Parcels</h3>
+<span class="text-xs font-label font-medium text-on-surface-variant">Showing 5 of 248 lots</span>
+</div>
+<!-- Interactive Unit Card List -->
+<div class="flex flex-col gap-3.5" id="unit-parcel-list">
+<!-- Card 1: Penthouse 02 (Block C) -->
+<article class="bg-surface-container-low rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3" data-type="penthouses occupied">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">villa</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline text-base font-bold text-on-surface">Penthouse 02</h4>
+<span class="text-xs font-medium text-on-surface-variant">(Block C)</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium mt-0.5">Lot CAD-LK1-0982</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed-variant shrink-0">
+          Occupied · Sky Tier
+        </span>
+</div>
+<!-- Resident Info -->
+<div class="bg-surface rounded-lg p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold shrink-0">
+            BB
+          </div>
+<div class="min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Engr. Babatunde Balogun</p>
+<p class="text-[11px] text-on-surface-variant truncate">Managing Partner · Tenant Head</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-[11px] font-bold text-on-surface">₦6,200,000<span class="text-[10px] font-normal text-on-surface-variant">/yr</span></p>
+<span class="inline-flex items-center text-[10px] text-tertiary font-semibold">
+            5% Esc. Pending
+          </span>
+</div>
+</div>
+<!-- IoT & Telemetry Badge -->
+<div class="flex items-center justify-between px-1 text-xs">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">electric_meter</span>
+<span class="font-mono text-[11px]">#0421-9981-229</span>
+</div>
+<span class="text-xs font-semibold text-primary">74.2 kWh balance</span>
+</div>
+<!-- Quick Actions -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="w-full h-9 rounded-lg bg-surface-container font-label text-xs font-semibold text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+          View Dossier
+        </button>
+<button class="w-full h-9 rounded-lg bg-primary font-label text-xs font-semibold text-on-primary shadow-xs hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">call</span>
+          Contact Resident
+        </button>
+</div>
+</article>
+<!-- Card 2: Villa Lotus 12 (Zone B) -->
+<article class="bg-surface-container-low rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3" data-type="villas occupied">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">holiday_village</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline text-base font-bold text-on-surface">Villa Lotus 12</h4>
+<span class="text-xs font-medium text-on-surface-variant">(Zone B)</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium mt-0.5">Lot CAD-LK1-0412</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-secondary-container text-on-secondary-container shrink-0">
+          Occupied · Villa
+        </span>
+</div>
+<!-- Resident Info -->
+<div class="bg-surface rounded-lg p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center text-xs font-bold shrink-0">
+            FA
+          </div>
+<div class="min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Dr. Funke Adeyemi</p>
+<p class="text-[11px] text-on-surface-variant truncate">Resident Head · Block Committee</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 text-primary text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]">done_all</span>
+            Q4 Settled (₦185k)
+          </span>
+</div>
+</div>
+<!-- IoT Telemetry Stats Bar -->
+<div class="grid grid-cols-2 gap-2 text-xs bg-surface-container/60 p-2 rounded-lg">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">water_drop</span>
+<span class="text-[11px] font-medium">Water: <strong>88% Tank</strong></span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary animate-pulse">power</span>
+<span class="text-[11px] font-medium">Aux Grid: <strong>Power Live</strong></span>
+</div>
+</div>
+<!-- Quick Action -->
+<button class="w-full h-9 rounded-lg bg-surface-container font-label text-xs font-semibold text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+        View Cadastral Dossier
+      </button>
+</article>
+<!-- Card 3: Villa Lotus 08 (Zone B - Arrears Warning) -->
+<article class="bg-surface-container-low rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3" data-type="villas occupied">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-error-container/30 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[24px]">assignment_late</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline text-base font-bold text-on-surface">Villa Lotus 08</h4>
+<span class="text-xs font-medium text-on-surface-variant">(Zone B)</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium mt-0.5">Lot CAD-LK1-0408</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-error-container text-on-error-container shrink-0">
+          Overdue Levy · 14d
+        </span>
+</div>
+<!-- Resident Info & Outstanding -->
+<div class="bg-surface rounded-lg p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold shrink-0">
+            MD
+          </div>
+<div class="min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Alh. Mustapha Danjuma</p>
+<p class="text-[11px] text-error font-medium truncate">Arrears: ₦750,000</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="inline-flex items-center text-[10px] font-bold text-error bg-error-container/40 px-2 py-0.5 rounded">
+            Suspension Stage 1
+          </span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="grid grid-cols-2 gap-2">
+<button class="w-full h-9 rounded-lg bg-surface-container font-label text-xs font-semibold text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+          Inspect Record
+        </button>
+<button class="w-full h-9 rounded-lg bg-error text-on-error font-label text-xs font-semibold shadow-xs hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">send</span>
+          Send Demand Notice
+        </button>
+</div>
+</article>
+<!-- Card 4: Apartment 4B (Lotus Heights) -->
+<article class="bg-surface-container-low rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3" data-type="occupied">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">apartment</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline text-base font-bold text-on-surface">Apartment 4B</h4>
+<span class="text-xs font-medium text-on-surface-variant">(Lotus Heights)</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium mt-0.5">Lot CAD-LK1-0114</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed shrink-0">
+          Renewal in 90 Days
+        </span>
+</div>
+<!-- Resident Info -->
+<div class="bg-surface rounded-lg p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed flex items-center justify-center text-xs font-bold shrink-0">
+            FC
+          </div>
+<div class="min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Dr. Folashade Coker</p>
+<p class="text-[11px] text-on-surface-variant truncate">Sublease (99-Yr Term)</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="inline-flex items-center gap-1 text-[11px] font-bold text-primary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+            Good Standing
+          </span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant px-1">
+<span>Lease Expiry: 14 Nov 2025</span>
+<a class="font-semibold text-primary hover:underline flex items-center gap-0.5" href="#">
+          Review Terms
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- Card 5: Townhouse 07 (Baobab Enclave - Vacant) -->
+<article class="bg-surface-container-low rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3" data-type="vacant">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">key</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline text-base font-bold text-on-surface">Townhouse 07</h4>
+<span class="text-xs font-medium text-on-surface-variant">(Baobab Enclave)</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium mt-0.5">Lot CAD-LK1-0707</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed-variant shrink-0">
+          Vacant · Move-In Ready
+        </span>
+</div>
+<!-- Availability Details -->
+<div class="bg-surface rounded-lg p-2.5 flex items-center justify-between">
+<div>
+<p class="text-[11px] text-on-surface-variant">Target Market Rent</p>
+<p class="text-sm font-bold text-on-surface font-headline">₦8,500,000<span class="text-[10px] font-normal text-on-surface-variant">/yr</span></p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-tertiary bg-tertiary-container/30 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+            Key: Guardhouse Safe 02
+          </span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="grid grid-cols-2 gap-2 pt-0.5">
+<button class="w-full h-9 rounded-lg bg-surface-container font-label text-xs font-semibold text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+          Log Tour
+        </button>
+<button class="w-full h-9 rounded-lg bg-primary font-label text-xs font-semibold text-on-primary shadow-xs hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+          Assign Resident
+        </button>
+</div>
+</article>
+</div>
+<!-- Primary Floating Action Button / Quick Add Parcel -->
+<div class="sticky bottom-2 w-full pt-2">
+<button class="w-full h-13 py-3.5 px-4 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm tracking-wide shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 active:scale-[0.99]" id="register-unit-btn">
+<span class="material-symbols-outlined text-[22px]">add_home_work</span>
+<span>+ Register New Unit / Cadastre Parcel</span>
+</button>
+</div>
+</div>
+<!-- Interactive Tab & Search Micro-interactions -->
+<script>
+  (function initCadastreBrowser() {
+    const searchInput = document.getElementById('cadastre-search');
+    const chips = document.querySelectorAll('.chip-filter');
+    const parcelCards = document.querySelectorAll('#unit-parcel-list > article');
+
+    // Filtering logic
+    function applyFilters() {
+      const activeChip = document.querySelector('.chip-filter.active');
+      const category = activeChip ? activeChip.getAttribute('data-category') : 'all';
+      const query = (searchInput.value || '').toLowerCase().trim();
+
+      parcelCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const types = card.getAttribute('data-type') || '';
+        const matchesCategory = category === 'all' || types.includes(category);
+        const matchesQuery = query === '' || text.includes(query);
+
+        if (matchesCategory && matchesQuery) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('active', 'bg-primary', 'text-on-primary', 'shadow-sm');
+          c.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        chip.classList.add('active', 'bg-primary', 'text-on-primary', 'shadow-sm');
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.06)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all" data-path="overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="text-[10px] font-label font-medium mt-0.5">Overview</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-14 transition-all text-primary font-bold" data-path="cadastre" href="#"><span class="material-symbols-outlined text-[22px]">apartment</span><span class="text-[10px] font-label font-medium mt-0.5">Cadastre</span></a><a class="relative flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all" data-path="approvals" href="#"><div class="relative"><span class="material-symbols-outlined text-[22px]">fact_check</span><span class="absolute -top-1 -right-2 px-1 py-0.2 bg-tertiary text-on-tertiary text-[9px] font-bold rounded-full min-w-[14px] text-center">7</span></div><span class="text-[10px] font-label font-medium mt-0.5">Approvals</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all" data-path="treasury" href="#"><span class="material-symbols-outlined text-[22px]">account_balance</span><span class="text-[10px] font-label font-medium mt-0.5">Treasury</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all" data-path="more-menu" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="text-[10px] font-label font-medium mt-0.5">More</span></a></div></nav></body></html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@100..900&amp;family=Nunito+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed": "#c8e8d0", "outline-variant": "#c4c8bc", "primary-container": "#78a886", "surface-container-highest": "#e4e0d8", "on-secondary": "#ffffff", "on-primary-container": "#d8f0de", "inverse-surface": "#2e3230", "surface-bright": "#faf6f0", "on-secondary-fixed": "#1e1a13", "on-tertiary": "#ffffff", "primary-fixed-dim": "#8ecf9e", "on-background": "#2e3230", "tertiary-fixed-dim": "#dcc48e", "tertiary": "#705c30", "on-secondary-container": "#5e5548", "surface-tint": "#4a7c59", "error-container": "#ffdad8", "on-surface-variant": "#4a4e4a", "on-primary-fixed": "#002110", "surface-container": "#f0ece4", "inverse-primary": "#8ecf9e", "on-surface": "#2e3230", "surface": "#faf6f0", "tertiary-fixed": "#f8e0a8", "surface-variant": "#e4e0d8", "secondary": "#6b6358", "background": "#faf6f0", "error": "#b83230", "outline": "#74796e", "primary": "#4a7c59", "on-secondary-fixed-variant": "#4a4538", "surface-container-high": "#eae6de", "secondary-fixed-dim": "#d4ccbf", "tertiary-container": "#c4a66a", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#2a6038", "on-tertiary-container": "#554020", "on-error": "#ffffff", "surface-dim": "#dbd7cf", "on-tertiary-fixed": "#221a05", "inverse-on-surface": "#f5f0e8", "on-tertiary-fixed-variant": "#554020", "secondary-container": "#f0e8db", "on-error-container": "#690005", "secondary-fixed": "#f0e8db", "surface-container-low": "#f5f1ea", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] }, "fontSize": {} } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-16 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl">eco</span><div class="flex flex-col"><span class="text-xs font-label uppercase tracking-widest text-secondary">Terra Crest</span><h1 class="text-base font-headline font-semibold text-on-surface leading-tight">Kinship Repairs</h1></div></div><div class="flex items-center gap-1.5"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors relative"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span></button><div class="w-11 h-11 flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida/ALJJyrCMvXqe8948ZGxMhDAAiOjDTpqZxikXAlLqrQB155Dmv9l_facHmeAU6mChZ4CrfpaE9QvWF1gBOvLKy37M8AV2x-RWTRxS6_kK33oQNShaQuidF0dm0ItW8TQmSfTgwLKBjhAW_jACpxZY-eWUUKMD2pN9tKYcVansQUiXo7lQrUNni81D2Qa7N19z8TQqq9ObPlQHFEPOOzKhnTOdtp3h7AONOsD9DD5xoR5IKP-Zyg"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Top Navigation & Villa Context -->
+<div class="px-5 pt-3 pb-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<button class="inline-flex items-center gap-1.5 text-xs font-label font-bold text-primary tracking-wide uppercase px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+        Kinship Hub
+      </button>
+<span class="text-xs font-label font-semibold text-tertiary bg-secondary-container px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+        Head: Dr. Funke Adeyemi
+      </span>
+</div>
+<div>
+<h2 class="text-2xl font-headline font-bold text-on-surface tracking-tight">Add Household Member</h2>
+<p class="text-xs font-label text-secondary flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-primary">cottage</span>
+        Villa Lotus 12 · Baobab Ring
+      </p>
+</div>
+</div>
+<!-- Stepper / Wizard Progress -->
+<div class="px-5 mb-5">
+<div class="bg-surface-container-low p-4 rounded-xl shadow-[0_4px_20px_rgba(46,50,48,0.04)]">
+<div class="flex items-center justify-between text-xs font-label mb-2.5">
+<span class="font-bold text-primary flex items-center gap-1">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold">1</span>
+          Identity &amp; Role
+        </span>
+<span class="text-secondary opacity-60 flex items-center gap-1">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center text-[10px]">2</span>
+          Access Rules
+        </span>
+<span class="text-secondary opacity-60 flex items-center gap-1">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center text-[10px]">3</span>
+          NDPA Consent
+        </span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-300" style="width: 33.33%;"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6 px-5">
+<!-- SECTION 1: Member Identity -->
+<div class="bg-surface-container-low p-5 rounded-xl flex flex-col gap-4 shadow-[0_4px_20px_rgba(46,50,48,0.04)]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">person_add</span>
+<h3 class="font-headline font-semibold text-lg text-on-surface">Member Identity</h3>
+</div>
+<!-- Avatar Upload Slot -->
+<div class="flex items-center gap-4 bg-surface-container p-3.5 rounded-xl">
+<div class="relative w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-secondary shrink-0 overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover hidden" data-alt="Warm studio passport portrait framed warmly against soft clay background, gentle organic natural light, natural smile, Terra Crest resident enrollment styling" id="preview-photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD72YR_O6PFBIZ8eMAx4cW3xPEhAnWX2m7rSCBKYdtN76Jy2ZgO7lb6PSbWUKj1BlBe3w9TXfqNpTMmNF-ebp-F56WAdv6bjEcIbvhPL84EsJHl4MZZ-7i_BIZ4xxy8PeDDcgwc3jXVwb8Cpd1pr5K4awtYt3ckcv-ev270fd2XuRtO6yYfxskhDJ6qo5VG-LuRP8nGCyLj_eXAWUQCkHhXbyGDDMPrVouCEgRDaNfj"/>
+<span class="material-symbols-outlined text-2xl text-on-surface-variant" id="placeholder-icon">add_a_photo</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-headline font-bold text-on-surface">Portrait / Passport</span>
+<span class="text-[11px] font-body text-secondary leading-tight">Neutral backdrop, clear facial framing for offline gate pedestal match</span>
+<div class="flex gap-2 mt-1">
+<button class="text-xs font-label font-bold px-3 py-1 rounded-full bg-primary text-on-primary inline-flex items-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-xs">photo_camera</span> Capture
+            </button>
+<button class="text-xs font-label font-semibold px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest" type="button">
+              Gallery
+            </button>
+</div>
+</div>
+</div>
+<!-- Legal Name -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-label font-bold text-on-surface">Full Legal Name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-secondary text-lg">badge</span>
+<input class="w-full bg-surface-container rounded-lg pl-10 pr-3.5 py-2.5 text-sm font-body text-on-surface placeholder:text-secondary/60 focus:outline-none focus:ring-2 focus:ring-primary/40 transition" placeholder="e.g., Babatunde Adeyemi" type="text"/>
+</div>
+</div>
+<!-- Relationship / Role Chips -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-label font-bold text-on-surface">Relationship to Resident Head</label>
+<div class="grid grid-cols-2 gap-2" id="role-selector">
+<button class="role-chip p-2.5 rounded-lg text-left bg-primary text-on-primary shadow-sm flex flex-col gap-0.5 transition-all" data-role="kin" type="button">
+<span class="flex items-center justify-between text-xs font-label font-bold">
+              Adult Kin
+              <span class="material-symbols-outlined text-sm">check_circle</span>
+</span>
+<span class="text-[11px] opacity-90 font-body leading-tight">Spouse, adult child, co-owner</span>
+</button>
+<button class="role-chip p-2.5 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all flex flex-col gap-0.5" data-role="dependant" type="button">
+<span class="flex items-center justify-between text-xs font-label font-bold">
+              Dependant / Child
+              <span class="material-symbols-outlined text-sm opacity-30">radio_button_unchecked</span>
+</span>
+<span class="text-[11px] text-secondary font-body leading-tight">Preschool, school-age minor</span>
+</button>
+<button class="role-chip p-2.5 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all flex flex-col gap-0.5" data-role="senior" type="button">
+<span class="flex items-center justify-between text-xs font-label font-bold">
+              Senior Care
+              <span class="material-symbols-outlined text-sm opacity-30">radio_button_unchecked</span>
+</span>
+<span class="text-[11px] text-secondary font-body leading-tight">Elderly parent, assisted care</span>
+</button>
+<button class="role-chip p-2.5 rounded-lg text-left bg-surface-container text-on-surface hover:bg-surface-container-high transition-all flex flex-col gap-0.5" data-role="staff" type="button">
+<span class="flex items-center justify-between text-xs font-label font-bold">
+              Household Staff
+              <span class="material-symbols-outlined text-sm opacity-30">radio_button_unchecked</span>
+</span>
+<span class="text-[11px] text-secondary font-body leading-tight">Nanny, nurse, driver, cook</span>
+</button>
+</div>
+</div>
+<!-- Date of Birth & Contact -->
+<div class="grid grid-cols-1 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-label font-bold text-on-surface">Date of Birth</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-secondary text-lg">calendar_today</span>
+<input class="w-full bg-surface-container rounded-lg pl-10 pr-3.5 py-2.5 text-sm font-body text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 transition" type="date" value="2002-06-14"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="text-xs font-label font-bold text-on-surface">Phone Number / Contact</label>
+<span class="text-[10px] font-label text-secondary italic">Optional for minors</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-secondary text-lg">call</span>
+<input class="w-full bg-surface-container rounded-lg pl-10 pr-3.5 py-2.5 text-sm font-body text-on-surface placeholder:text-secondary/60 focus:outline-none focus:ring-2 focus:ring-primary/40 transition" placeholder="+234 803 000 1234" type="tel"/>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Access Privileges & Governance -->
+<div class="bg-surface-container-low p-5 rounded-xl flex flex-col gap-4 shadow-[0_4px_20px_rgba(46,50,48,0.04)]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">admin_panel_settings</span>
+<h3 class="font-headline font-semibold text-lg text-on-surface">Access &amp; Governance</h3>
+</div>
+<span class="text-[10px] font-label font-bold uppercase tracking-wider bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full">
+          Tier 2 Node
+        </span>
+</div>
+<!-- Compliance Policy Notice -->
+<div class="bg-secondary-container text-on-secondary-container p-3.5 rounded-xl flex items-start gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-lg shrink-0 mt-0.5">policy</span>
+<div class="flex flex-col gap-0.5">
+<span class="text-xs font-headline font-bold text-on-secondary-fixed">Estate Governance Rule</span>
+<p class="text-xs font-body leading-relaxed text-on-secondary-container">
+            Dependants and restricted staff profiles do NOT receive independent financial or wallet escrow privileges per estate compliance policy.
+          </p>
+</div>
+</div>
+<!-- Toggles List -->
+<div class="flex flex-col gap-3">
+<!-- Sanctuary Gate PIN -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container cursor-pointer select-none">
+<div class="flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">pin</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-label font-bold text-on-surface">Sanctuary Gate &amp; PIN Access</span>
+<span class="text-[11px] text-secondary font-body">Pedestal smart clearance at Baobab North</span>
+</div>
+</div>
+<input checked="" class="w-5 h-5 rounded accent-primary cursor-pointer shrink-0" type="checkbox"/>
+</label>
+<!-- Geofence Tracking -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container cursor-pointer select-none">
+<div class="flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">explore</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-label font-bold text-on-surface">Geofence Proximity Safety</span>
+<span class="text-[11px] text-secondary font-body">Montessori Woods trail guardian perimeter alerts</span>
+</div>
+</div>
+<input checked="" class="w-5 h-5 rounded accent-primary cursor-pointer shrink-0" type="checkbox"/>
+</label>
+<!-- Biometric Smart Lock -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container cursor-pointer select-none">
+<div class="flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">lock_person</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-label font-bold text-on-surface">Biometric Villa Smart Lock</span>
+<span class="text-[11px] text-secondary font-body">Villa Lotus 12 front portico egress</span>
+</div>
+</div>
+<input checked="" class="w-5 h-5 rounded accent-primary cursor-pointer shrink-0" type="checkbox"/>
+</label>
+<!-- Escrow & Levies (Disabled Rule) -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container/60 opacity-80 select-none">
+<div class="flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">account_balance_wallet</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="text-xs font-label font-bold text-on-surface line-through opacity-80">Escrow &amp; Levies Authority</span>
+<span class="text-[9px] font-label font-bold px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed uppercase">
+                  Resident Head Approval Required
+                </span>
+</div>
+<span class="text-[11px] text-secondary font-body">Estate assessment dues and contractor settlement</span>
+</div>
+</div>
+<input class="w-5 h-5 rounded accent-primary cursor-not-allowed opacity-50 shrink-0" disabled="" type="checkbox"/>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Consent & NDPA 2023 Verification -->
+<div class="bg-surface-container-low p-5 rounded-xl flex flex-col gap-4 shadow-[0_4px_20px_rgba(46,50,48,0.04)]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+<h3 class="font-headline font-semibold text-lg text-on-surface">NDPA 2023 Consent</h3>
+</div>
+<!-- Verification Selector -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-label font-bold text-on-surface">Identity Verification Channel</label>
+<div class="flex flex-col gap-2" id="verification-method">
+<label class="p-3 rounded-lg bg-primary/10 text-on-surface flex items-start gap-3 cursor-pointer">
+<input checked="" class="mt-0.5 accent-primary" name="verify_channel" type="radio"/>
+<div class="flex flex-col">
+<span class="text-xs font-headline font-bold text-primary">Consent-based Digital Declaration</span>
+<span class="text-[11px] font-body text-secondary leading-snug">Self-attested identity with Villa 12 primary guardian cryptographic endorsement</span>
+</div>
+</label>
+<label class="p-3 rounded-lg bg-surface-container text-on-surface flex items-start gap-3 cursor-pointer hover:bg-surface-container-high transition">
+<input class="mt-0.5 accent-primary" name="verify_channel" type="radio"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-headline font-bold">Government ID Verification Token</span>
+<span class="text-[9px] font-label font-semibold px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary uppercase">Tokenized</span>
+</div>
+<span class="text-[11px] font-body text-secondary leading-snug">NIN / Voter's card tokenization through secure enclave (zero raw biometric storage)</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Explicit Consent Box -->
+<div class="bg-surface-container p-3.5 rounded-lg flex items-start gap-3">
+<input checked="" class="mt-0.5 w-4 h-4 rounded accent-primary cursor-pointer shrink-0" id="consent-check" type="checkbox"/>
+<label class="text-xs font-body text-on-surface leading-relaxed cursor-pointer" for="consent-check">
+          I confirm that as <strong class="font-bold">Primary Resident Head</strong>, I consent to the enrollment of this member into the Terra Crest Kinship Safety Network. Biometric templates are locally tokenized under <span class="font-semibold text-primary">Nigeria Data Protection Act (NDPA 2023)</span>.
+        </label>
+</div>
+<!-- Verification Workflow Timeline Note -->
+<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-surface-container-high text-on-surface-variant text-xs font-body">
+<span class="material-symbols-outlined text-base text-tertiary shrink-0">hourglass_top</span>
+<span class="leading-tight">
+          Submissions require verification by Estate Management before gate access tokens become active <span class="font-bold text-on-surface">(typically under 2 hours)</span>.
+        </span>
+</div>
+</div>
+<!-- Actions Area -->
+<div class="flex flex-col gap-2.5 pt-2">
+<button class="w-full py-3.5 px-5 rounded-xl bg-primary text-on-primary font-label font-bold text-sm tracking-wide shadow-md hover:bg-primary/90 active:scale-[0.99] transition flex items-center justify-center gap-2" id="submit-btn" type="button">
+<span>Submit for Estate Endorsement</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+<button class="w-full py-3 px-5 rounded-xl bg-surface-container text-on-surface-variant font-label font-semibold text-xs tracking-wide hover:bg-surface-container-high transition text-center" type="button">
+        Save Incomplete Draft
+      </button>
+<p class="text-[11px] font-body text-center text-secondary mt-1">
+        Villa Node: TC-NG-LAG-VL12 · Managed via Terra Crest DecAuth protocol
+      </p>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const roleChips = document.querySelectorAll('#role-selector .role-chip');
+    roleChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        roleChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          c.classList.add('bg-surface-container', 'text-on-surface');
+          const icon = c.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = 'radio_button_unchecked';
+            icon.classList.add('opacity-30');
+          }
+        });
+        chip.classList.remove('bg-surface-container', 'text-on-surface');
+        chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        const activeIcon = chip.querySelector('.material-symbols-outlined');
+        if (activeIcon) {
+          activeIcon.textContent = 'check_circle';
+          activeIcon.classList.remove('opacity-30');
+        }
+      });
+    });
+
+    const submitBtn = document.getElementById('submit-btn');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        const check = document.getElementById('consent-check');
+        if (!check.checked) {
+          alert('Please accept the NDPA 2023 Consent declaration to proceed.');
+          return;
+        }
+        submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-base">progress_activity</span><span>Encrypting & Registering Token...</span>';
+        setTimeout(() => {
+          submitBtn.innerHTML = '<span class="material-symbols-outlined text-base">task_alt</span><span>Transmitted to Estate Office</span>';
+          submitBtn.classList.replace('bg-primary', 'bg-tertiary');
+        }, 1200);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-16 px-2"><a class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px] min-h-[44px] gap-1 text-on-surface-variant hover:text-primary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-2xl">home</span><span class="text-[11px] font-label tracking-tight">Home</span></a><a class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px] min-h-[44px] gap-1 text-on-surface-variant hover:text-primary transition-colors" data-path="access" href="#"><span class="material-symbols-outlined text-2xl">key</span><span class="text-[11px] font-label tracking-tight">Access</span></a><a class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px] min-h-[44px] gap-1 text-on-surface-variant hover:text-primary transition-colors" data-path="services" href="#"><span class="material-symbols-outlined text-2xl">local_florist</span><span class="text-[11px] font-label tracking-tight">Services</span></a><a class="flex-1 flex flex-col items-center justify-center h-full min-w-[44px] min-h-[44px] gap-1 text-on-surface-variant hover:text-primary transition-colors" data-path="kinship-repairs" href="#"><span class="material-symbols-outlined text-2xl">diversity_3</span><span class="text-[11px] font-label tracking-tight">Kinship</span></a></div></nav></body></html>

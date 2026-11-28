@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-tint": "#4a7c59", "secondary-fixed": "#f0e8db", "on-primary": "#ffffff", "on-error-container": "#690005", "on-surface": "#2e3230", "tertiary-container": "#c4a66a", "secondary-fixed-dim": "#d4ccbf", "inverse-on-surface": "#f5f0e8", "primary-fixed-dim": "#8ecf9e", "outline": "#74796e", "surface-container": "#f0ece4", "surface-container-high": "#eae6de", "background": "#faf6f0", "on-secondary-container": "#5e5548", "on-tertiary-fixed-variant": "#554020", "on-primary-container": "#d8f0de", "surface-dim": "#dbd7cf", "outline-variant": "#c4c8bc", "primary-fixed": "#c8e8d0", "inverse-surface": "#2e3230", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "on-tertiary-container": "#554020", "on-tertiary": "#ffffff", "surface-bright": "#faf6f0", "inverse-primary": "#8ecf9e", "error-container": "#ffdad8", "on-secondary-fixed-variant": "#4a4538", "primary": "#4a7c59", "tertiary": "#705c30", "on-tertiary-fixed": "#221a05", "secondary-container": "#f0e8db", "tertiary-fixed-dim": "#dcc48e", "tertiary-fixed": "#f8e0a8", "on-primary-fixed": "#002110", "surface-container-low": "#f5f1ea", "surface-container-highest": "#e4e0d8", "on-primary-fixed-variant": "#2a6038", "primary-container": "#78a886", "on-background": "#2e3230", "secondary": "#6b6358", "on-surface-variant": "#4a4e4a", "surface": "#faf6f0", "on-secondary": "#ffffff", "on-secondary-fixed": "#1e1a13", "error": "#b83230", "surface-variant": "#e4e0d8" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, spacing: {}, fontFamily: { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] }, fontSize: {} } } }</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100%; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface flex flex-col antialiased selection:bg-primary/20"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-20 px-4 flex flex-col justify-center gap-1.5"><div class="flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shadow-[0_2px_8px_rgba(46,50,48,0.06)]"><span class="material-symbols-outlined text-[20px]">hub</span></div><div class="flex flex-col"><span class="text-[11px] font-bold tracking-wider uppercase text-on-surface-variant font-body leading-none">LANCON PLATFORM</span><h1 class="text-base font-headline font-bold text-on-surface leading-tight">Governance</h1></div></div><div class="flex items-center gap-2"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 min-w-[18px] h-[18px] px-1 bg-error text-on-error text-[10px] font-bold rounded-full flex items-center justify-center leading-none">3</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="flex items-center gap-2 pl-0.5"><div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container text-[10px] font-semibold text-primary font-body"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span>LIVE PROD / NIGERIA</span></div><div class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-semibold font-body"><span>Super Admin • Level 4</span></div></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-4 py-3 gap-5">
+<!-- Governance Context & Policy Meta -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="text-[11px] font-bold tracking-wider uppercase text-on-surface-variant font-body">GOVERNANCE &amp; PRIVILEGED ROLES</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-semibold tracking-wide">Zero-Trust RBAC</span>
+</div>
+<!-- Quorum Safe Status Card -->
+<div class="p-4 rounded-xl bg-surface-container flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">gavel</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-bold text-on-surface">Quorum Guard: Safe</span>
+<span class="text-[12px] text-on-surface-variant truncate">3 Active Super Admins • Min. 2 Required</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shrink-0"></span>
+</div>
+<!-- Security Policy Alert (Warm Earthy Framing) -->
+<div class="p-4 rounded-xl bg-surface-container-high flex flex-col gap-2.5 shadow-sm">
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="text-xs font-bold uppercase tracking-wider font-body">Security Policy Active</span>
+</div>
+<p class="text-[12px] leading-relaxed text-on-surface-variant">
+      Strict separation of duties active. Platform Super Admin credentials require Level 4 hardware token or WebAuthn biometrics. Self-revocation and unauthorized cross-delegation blocked.
+    </p>
+<div class="flex items-center gap-3 pt-1 text-[11px] font-semibold text-primary">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">key</span> FIDO2 Hardware L4
+      </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">fingerprint</span> WebAuthn Live
+      </span>
+</div>
+</div>
+<!-- Privileged Staff Directory Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<h2 class="text-lg font-headline font-bold text-on-surface">Privileged Staff Directory</h2>
+<span class="text-[11px] text-on-surface-variant">4 Active Personnel assigned delegable system keys</span>
+</div>
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+</div>
+</div>
+<!-- Directory Cards Mosaic -->
+<div class="flex flex-col gap-3">
+<!-- Admin 1: Engr. Babatunde Sanwo -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col gap-3 shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm shrink-0" data-alt="Warm studio portrait of Engr Babatunde, a senior Nigerian systems architect in his late forties wearing modern smart traditional attire, gentle focused expression, earthy neutral background with soft natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8mK-pkqvwRR0Tmv-1YODLFShVxBxKpVCxVgBq6eXn_SOov45RTZZeVNVoqUfmL_t3BC2lCqiSKODKdFlhpJF8-4_M3P0WmanWs7s8Vjxf2xTHzMxDXBbutbIAyQY8qsOkZWvSh7lWkBchX6fBf2OQJfEsNQYaOKofOVh96ZIBApHaXyydXsDrEQOw33goVDopermg8AVMPWW9Tq1tQFX18PLT_2a1fBcvkod6hvqz"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-bold text-on-surface truncate">Engr. Babatunde Sanwo</span>
+<span class="px-1.5 py-0.2 rounded bg-primary-fixed text-on-primary-fixed-variant text-[9px] font-bold">SA-01</span>
+</div>
+<span class="text-[11px] text-on-surface-variant truncate">Chief System Architect</span>
+<span class="text-[11px] font-semibold text-primary">Platform Super Administrator</span>
+</div>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary mt-1 shrink-0" title="Active"></div>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">Global Tenant Oversight</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">Escrow Adjustment Signer</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">Plan Quota Manager</span>
+</div>
+<div class="flex items-center justify-between pt-2 text-[11px] text-on-surface-variant border-0">
+<span class="inline-flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">sensors</span> Lagos Node • 4m ago
+        </span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-semibold transition-colors flex items-center gap-1">
+<span>Audit Log</span>
+<span class="material-symbols-outlined text-[13px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Admin 2: Foluke Giwa -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col gap-3 shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm shrink-0" data-alt="Portrait of Foluke Giwa, an experienced Nigerian female financial auditor in corporate attire, confident and poised, warm lighting, natural cream background with muted green touches." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu9hU1tm_2Kkl5FiigO0whnXCZkrgN-RMJUUOVp6H56EczHThYLqe-B0gCrTEbvaePl0H9wwLrjkC7Vwr-h7XUXYWgdveNCgLd8nZyf2sEeruI8hz8x7qHT774Gt62LsyH0iP-t6HZQTC0pp3nN5sXE0F8GMfTlRh3v_SyR-hdiXhQtUjItWkXSECjWmuWXnam_n5PzY1Ts6g25F6PsaugX3dAnOiRZ6GZLDizch_J"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-bold text-on-surface truncate">Foluke Giwa (FCA, ICAN)</span>
+</div>
+<span class="text-[11px] text-on-surface-variant truncate">Lead Compliance Auditor</span>
+<span class="text-[11px] font-semibold text-tertiary">Platform Finance Administrator</span>
+</div>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary mt-1 shrink-0"></div>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">Treasury Inspection</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">ICAN Sealed Audit Signoff</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">Ledger Reconciliation</span>
+</div>
+<div class="flex items-center justify-between pt-2 text-[11px] text-on-surface-variant">
+<span class="inline-flex items-center gap-1 font-medium text-tertiary">
+<span class="material-symbols-outlined text-[14px]">workspace_premium</span> Certified ICAN 2026
+        </span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-semibold transition-colors flex items-center gap-1">
+<span>Scope</span>
+<span class="material-symbols-outlined text-[13px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Admin 3: Barrister Amina Bello -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col gap-3 shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm shrink-0" data-alt="Professional portrait of Barrister Amina Bello, an articulate Nigerian legal practitioner wearing formal silk scarf, sharp intelligent expression, soft earthen studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_BOG1q3RNHXXy6IiG8Xcib3iFiIZtP0clx0RV6MlpM8IDpLjSKTtSC1YE-vZz06ozeEzc_vsU2Sb19E1oUsiTjCnM9tYY_-S25wKu6ixu3g8iY9_tncG-7zb0iKnSctTQsPVduUOCWaX4VF8kaY5rhVaD1XAZ7xCIb49hFLcQbjIaLSqtik1hn4d4gaq1T9jRVn4ex__UVh4KX4Aej7XYyTpUTgFRH6Mq2jcMw5Ly"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-bold text-on-surface truncate">Barrister Amina Bello</span>
+</div>
+<span class="text-[11px] text-on-surface-variant truncate">Legal &amp; Physical Planning Counsel</span>
+<span class="text-[11px] font-semibold text-secondary">Vetting &amp; Applications Reviewer</span>
+</div>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary mt-1 shrink-0"></div>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">Estate Onboarding Approval</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">Title Deed Verification</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">NDPA Compliance</span>
+</div>
+<div class="flex items-center justify-between pt-2 text-[11px] text-on-surface-variant">
+<span class="inline-flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">account_balance</span> Alausa Liaison Desk
+        </span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-semibold transition-colors flex items-center gap-1">
+<span>Signatures</span>
+<span class="material-symbols-outlined text-[13px]">draw</span>
+</button>
+</div>
+</div>
+<!-- Admin 4: Ibrahim Musa -->
+<div class="p-4 rounded-xl bg-surface-container flex flex-col gap-3 shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+            IM
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-sm font-bold text-on-surface truncate">Ibrahim Musa</span>
+</div>
+<span class="text-[11px] text-on-surface-variant truncate">Infrastructure Ops</span>
+<span class="text-[11px] font-semibold text-on-surface-variant">Platform Support Administrator</span>
+</div>
+</div>
+<div class="w-2 h-2 rounded-full bg-secondary mt-1 shrink-0"></div>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">Gateway Telemetry Watchboard</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface text-[10px] font-medium">API Key Monitor</span>
+<span class="px-2 py-0.5 rounded-lg bg-error-container text-on-error-container text-[10px] font-semibold">No Escrow Access</span>
+</div>
+<div class="flex items-center justify-between pt-2 text-[11px] text-on-surface-variant">
+<span class="inline-flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">dns</span> Ops Cluster Abuja
+        </span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] font-semibold transition-colors flex items-center gap-1">
+<span>Tokens</span>
+<span class="material-symbols-outlined text-[13px]">vpn_key</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Primary Grant Role CTA -->
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-headline font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-transform" id="openGrantModalBtn">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Grant Privileged Role to Verified User</span>
+</button>
+<!-- Interactive Modal Container (Hidden by default) -->
+<div class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-on-surface/40 backdrop-blur-sm" id="grantModal">
+<div class="w-full max-w-md bg-surface rounded-t-2xl sm:rounded-2xl p-5 flex flex-col gap-4 shadow-xl max-h-[795px] overflow-y-auto">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">vpn_key_alert</span>
+</div>
+<h3 class="text-base font-headline font-bold text-on-surface">Grant Privileged Role</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="closeGrantModalBtn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-3 rounded-xl bg-tertiary-container/20 text-on-tertiary-container flex items-start gap-2.5 text-xs">
+<span class="material-symbols-outlined text-[18px] text-tertiary shrink-0 mt-0.5">info</span>
+<span>Dual-authorization required. Once created, another Super Admin must countersign with biometric hardware token before grant activation.</span>
+</div>
+<!-- Form Inputs -->
+<div class="flex flex-col gap-3.5">
+<!-- User Lookup Field -->
+<div class="flex flex-col gap-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Verified User Lookup</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full h-11 pl-9 pr-3 rounded-xl bg-surface-container text-xs text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:bg-surface-container-high" placeholder="Enter Staff ID or Registered BVN email" type="text"/>
+</div>
+</div>
+<!-- Role Selection -->
+<div class="flex flex-col gap-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Privilege Tier</label>
+<select class="w-full h-11 px-3 rounded-xl bg-surface-container text-xs text-on-surface focus:outline-none focus:bg-surface-container-high">
+<option>Platform Finance Administrator (ICAN Sealed)</option>
+<option>Platform Vetting &amp; Applications Reviewer</option>
+<option>Platform Support Administrator (Read-Only Telemetry)</option>
+<option>Platform Super Administrator (Quorum Vote Needed)</option>
+</select>
+</div>
+<!-- Estate Scope Restriction -->
+<div class="flex flex-col gap-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Estate Scope Restriction</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="p-2.5 rounded-xl bg-surface-container flex items-center gap-2 text-xs text-on-surface cursor-pointer">
+<input checked="" class="accent-primary" name="scope" type="radio"/>
+<span>Global Platform</span>
+</label>
+<label class="p-2.5 rounded-xl bg-surface-container flex items-center gap-2 text-xs text-on-surface cursor-pointer">
+<input class="accent-primary" name="scope" type="radio"/>
+<span>Specific Zones Only</span>
+</label>
+</div>
+</div>
+<!-- Hardware Token Step -->
+<div class="p-3.5 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">fingerprint</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Initiator Hardware Biometric</span>
+<span class="text-[10px] text-on-surface-variant">Tap Security Key to seal request</span>
+</div>
+</div>
+<button class="px-3 py-1 rounded-lg bg-surface-container-highest hover:bg-primary hover:text-on-primary text-[11px] font-bold text-on-surface transition-colors" id="mockBiometricBtn" type="button">
+            Tap Token
+          </button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2 pt-2">
+<button class="flex-1 h-11 rounded-xl bg-surface-container font-headline font-semibold text-xs text-on-surface hover:bg-surface-container-high transition-colors" id="cancelModalBtn">
+          Cancel
+        </button>
+<button class="flex-1 h-11 rounded-xl bg-primary text-on-primary font-headline font-bold text-xs shadow-sm hover:opacity-95 transition-opacity" id="submitGrantBtn">
+          Submit for Cosign
+        </button>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="hidden fixed bottom-20 left-4 right-4 z-50 p-3 rounded-xl bg-surface-container-highest shadow-lg flex items-center gap-3" id="toastNotification">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-bold text-on-surface">Grant Proposal Dispatched</span>
+<span class="text-[11px] text-on-surface-variant truncate">Awaiting cosign from Babatunde Sanwo (SA-01)</span>
+</div>
+</div>
+</div>
+<script>
+  (function initRoleGrantMicroInteractions() {
+    const openBtn = document.getElementById('openGrantModalBtn');
+    const closeBtn = document.getElementById('closeGrantModalBtn');
+    const cancelBtn = document.getElementById('cancelModalBtn');
+    const modal = document.getElementById('grantModal');
+    const submitBtn = document.getElementById('submitGrantBtn');
+    const biometricBtn = document.getElementById('mockBiometricBtn');
+    const toast = document.getElementById('toastNotification');
+
+    function toggleModal(show) {
+      if (!modal) return;
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener('click', () => toggleModal(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleModal(false));
+    if (cancelBtn) cancelBtn.addEventListener('click', () => toggleModal(false));
+
+    if (biometricBtn) {
+      biometricBtn.addEventListener('click', () => {
+        biometricBtn.textContent = 'Verified ✓';
+        biometricBtn.classList.remove('bg-surface-container-highest', 'text-on-surface');
+        biometricBtn.classList.add('bg-primary-fixed', 'text-on-primary-fixed-variant');
+      });
+    }
+
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        toggleModal(false);
+        if (toast) {
+          toast.classList.remove('hidden');
+          setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 3800);
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="grid grid-cols-4 items-center h-16 px-2"><a class="flex flex-col items-center justify-center min-h-[44px] gap-1 text-on-surface-variant transition-colors" data-path="global" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="text-[11px] font-medium leading-none">Global</span></a><a class="relative flex flex-col items-center justify-center min-h-[44px] gap-1 text-on-surface-variant transition-colors" data-path="applications" href="#"><div class="relative"><span class="material-symbols-outlined text-[22px]">approval_delegation</span><span class="absolute -top-1 -right-2 min-w-[14px] h-[14px] px-0.5 rounded-full bg-tertiary text-on-tertiary text-[9px] font-bold flex items-center justify-center">5</span></div><span class="text-[11px] font-medium leading-none">Applications</span></a><a class="flex flex-col items-center justify-center min-h-[44px] gap-1 text-on-surface-variant transition-colors" data-path="balances" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="text-[11px] font-medium leading-none">Balances</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] gap-1 transition-colors text-primary font-bold" data-path="governance" href="#"><span class="material-symbols-outlined text-[22px]">policy</span><span class="text-[11px] font-medium leading-none">Governance</span></a></div></nav></body></html>

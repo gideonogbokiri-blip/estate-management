@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..900;1,6..12,300..900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-primary": "#8ecf9e", "surface-container": "#f0ece4", "on-error": "#ffffff", "surface-container-high": "#eae6de", "primary": "#4a7c59", "on-secondary-fixed": "#1e1a13", "surface-dim": "#dbd7cf", "on-primary-fixed-variant": "#2a6038", "background": "#faf6f0", "on-secondary-fixed-variant": "#4a4538", "secondary": "#6b6358", "outline": "#74796e", "on-tertiary-fixed-variant": "#554020", "on-surface": "#2e3230", "on-secondary-container": "#5e5548", "surface-container-highest": "#e4e0d8", "surface-tint": "#4a7c59", "on-primary-container": "#d8f0de", "secondary-container": "#f0e8db", "outline-variant": "#c4c8bc", "error": "#b83230", "tertiary-fixed": "#f8e0a8", "surface-variant": "#e4e0d8", "on-tertiary-fixed": "#221a05", "tertiary-fixed-dim": "#dcc48e", "on-secondary": "#ffffff", "secondary-fixed": "#f0e8db", "inverse-on-surface": "#f5f0e8", "on-primary": "#ffffff", "tertiary-container": "#c4a66a", "primary-fixed": "#c8e8d0", "on-primary-fixed": "#002110", "on-tertiary-container": "#554020", "on-error-container": "#690005", "on-tertiary": "#ffffff", "surface-container-low": "#f5f1ea", "secondary-fixed-dim": "#d4ccbf", "inverse-surface": "#2e3230", "tertiary": "#705c30", "primary-container": "#78a886", "on-surface-variant": "#4a4e4a", "error-container": "#ffdad8", "surface-bright": "#faf6f0", "surface": "#faf6f0", "surface-container-lowest": "#ffffff", "on-background": "#2e3230", "primary-fixed-dim": "#8ecf9e" }, "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": [ "Literata" ], "display": [ "Literata" ], "body": [ "Nunito Sans" ], "label": [ "Nunito Sans" ] }, "fontSize": {} } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_12px_rgba(46,50,48,0.04)]"><div class="h-16 px-5 flex items-center justify-between"><div class="flex flex-col"><span class="text-[11px] font-label font-bold uppercase tracking-widest text-primary">Estate Portal</span><span class="text-lg font-headline font-semibold tracking-tight text-on-surface">TERRA CREST</span></div><div class="flex items-center gap-2"><button aria-label="Resident Profile" class="flex items-center gap-2 pl-3 pr-1 py-1 rounded-full bg-surface-container-low hover:bg-surface-container transition-colors min-h-[44px]"><span class="text-xs font-label font-medium text-on-surface-variant">Villa 14</span><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Sub-Header / Page Identity -->
+<div class="px-5 pt-4 pb-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-label font-bold tracking-wider uppercase bg-primary-fixed text-on-primary-fixed">
+        Microgrid Sync Active
+      </span>
+<span class="text-xs font-label text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Telemetry live
+      </span>
+</div>
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight leading-snug">
+      Utilities &amp; Power Grid
+    </h1>
+<p class="text-xs font-label text-on-surface-variant mt-0.5">
+      Prepaid Meter &amp; Solar Microgrid Vending · Villa Lotus 12
+    </p>
+</div>
+<!-- Primary Meter Balance Banner -->
+<div class="px-5 mt-3">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-surface-container to-surface-container-high p-5 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-xs font-label font-semibold text-on-surface-variant uppercase tracking-wider">Meter #4509-2819-3382</span>
+</div>
+<span class="text-[11px] font-label text-secondary mt-0.5">Eko Disco / Microgrid Hybrid Bridge</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest text-tertiary text-[11px] font-label font-semibold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">eco</span> 92% Clean
+        </span>
+</div>
+<!-- Main Balance Number -->
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-4xl font-headline font-bold text-on-surface tracking-tight">142.5</span>
+<span class="text-base font-headline text-secondary font-medium">kWh left</span>
+</div>
+<p class="text-xs font-label text-secondary mt-0.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">timelapse</span>
+        Estimated runway ≈ 5.2 days at current draw
+      </p>
+<!-- Live Split Progress Bar -->
+<div class="mt-4 pt-3 border-t-0 bg-surface-container-lowest/70 p-3 rounded-lg backdrop-blur-sm">
+<div class="flex justify-between items-center text-[11px] font-label font-medium mb-1.5">
+<span class="text-on-surface-variant">Today: 18.2 kWh</span>
+<span class="text-primary font-semibold">12.4 kWh Solar (68%)</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="bg-primary h-full transition-all duration-500 rounded-l-full" style="width: 68%;"></div>
+<div class="bg-tertiary-container h-full transition-all duration-500" style="width: 24%;"></div>
+<div class="bg-secondary-fixed-dim h-full transition-all duration-500 rounded-r-full" style="width: 8%;"></div>
+</div>
+<div class="flex items-center justify-between text-[10px] font-label text-secondary mt-2">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span> Rooftop Solar</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary-container inline-block"></span> Terra Microgrid</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary-fixed-dim inline-block"></span> Eko Public Grid</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Utility Segmented Selector -->
+<div class="px-5 mt-6">
+<div class="grid grid-cols-3 gap-2 bg-surface-container-high p-1 rounded-xl" id="utility-tabs">
+<button class="flex flex-col items-center justify-center py-2.5 px-2 rounded-lg bg-surface-container-lowest text-primary shadow-sm transition-all duration-200" id="tab-electricity" onclick="switchUtility('electricity')">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+<span class="text-[11px] font-label font-bold mt-1">Electricity</span>
+</button>
+<button class="flex flex-col items-center justify-center py-2.5 px-2 rounded-lg text-secondary hover:text-on-surface transition-all duration-200" id="tab-water" onclick="switchUtility('water')">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+<span class="text-[11px] font-label font-medium mt-1">Clean Water</span>
+</button>
+<button class="flex flex-col items-center justify-center py-2.5 px-2 rounded-lg text-secondary hover:text-on-surface transition-all duration-200" id="tab-gas" onclick="switchUtility('gas')">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+<span class="text-[11px] font-label font-medium mt-1">Piped Gas</span>
+</button>
+</div>
+</div>
+<!-- Quick Vend & Preset Denominations -->
+<div class="px-5 mt-5">
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-base font-headline font-semibold text-on-surface">Vending &amp; STS Token</h2>
+<p class="text-xs font-label text-secondary" id="utility-subtitle">Instant microgrid credit for Villa Lotus 12</p>
+</div>
+<span class="text-xs font-label font-bold text-primary bg-primary-fixed/60 px-2 py-0.5 rounded-md">Tier 1 Eco-Tariff</span>
+</div>
+<!-- Denominations Grid -->
+<div class="grid grid-cols-3 gap-2.5 mt-4" id="preset-grid">
+<button class="preset-btn py-3 px-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all text-center flex flex-col items-center justify-center focus:outline-none" onclick="selectPreset(5000, '35.2 kWh')">
+<span class="text-xs font-headline font-bold text-on-surface tracking-tight">₦5,000</span>
+<span class="text-[10px] font-label text-secondary mt-0.5">35.2 kWh</span>
+</button>
+<button class="preset-btn active py-3 px-2 rounded-xl bg-primary text-on-primary transition-all text-center flex flex-col items-center justify-center shadow-sm focus:outline-none" onclick="selectPreset(10000, '70.4 kWh')">
+<span class="text-xs font-headline font-bold text-on-primary tracking-tight">₦10,000</span>
+<span class="text-[10px] font-label text-on-primary/80 mt-0.5">70.4 kWh</span>
+</button>
+<button class="preset-btn py-3 px-2 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all text-center flex flex-col items-center justify-center focus:outline-none" onclick="selectPreset(25000, '176 kWh')">
+<span class="text-xs font-headline font-bold text-on-surface tracking-tight">₦25,000</span>
+<span class="text-[10px] font-label text-secondary mt-0.5">176.0 kWh</span>
+</button>
+</div>
+<!-- Custom Amount Field -->
+<div class="mt-3 relative rounded-xl bg-surface-container p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2 pl-1">
+<span class="text-xs font-headline font-semibold text-secondary">Custom ₦</span>
+<input class="w-32 bg-transparent text-sm font-label font-bold text-on-surface focus:outline-none placeholder:text-secondary/60" id="custom-amount" placeholder="Other amount..." type="number" value="10000"/>
+</div>
+<span class="text-[11px] font-label font-medium text-primary pr-1" id="custom-kwh-preview">≈ 70.4 kWh</span>
+</div>
+<!-- Funding Source & Auto-vend Toggle -->
+<div class="mt-4 pt-3 space-y-3">
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-xs font-label font-semibold text-on-surface">Terra Resident Escrow</p>
+<p class="text-[11px] font-label text-secondary">Balance: <span class="font-bold text-on-surface">₦125,000.00</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+</div>
+<!-- Auto-Vend Low Balance trigger -->
+<div class="flex items-center justify-between px-1">
+<div class="flex flex-col">
+<span class="text-xs font-label font-medium text-on-surface">Auto-Vend on Low Reserve</span>
+<span class="text-[10px] font-label text-secondary">Trigger ₦10,000 vend when balance &lt; 30 kWh</span>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 ease-in-out focus:outline-none" id="autovend-switch" onclick="toggleAutoVend()" role="switch" type="button">
+<span class="translate-x-5 inline-block h-5 w-5 transform rounded-full bg-on-primary shadow transition duration-200 ease-in-out mt-0.5 ml-0.5" id="autovend-knob"></span>
+</button>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full mt-4 py-3.5 px-4 rounded-xl bg-primary hover:bg-primary/95 text-on-primary font-label font-bold text-sm tracking-wide shadow-sm flex items-center justify-center gap-2 active:scale-[0.99] transition-all" onclick="generateTokenModal()">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+<span id="buy-cta-text">Purchase ₦10,000 Electricity Token</span>
+</button>
+<p class="text-center text-[10px] font-label text-secondary mt-2 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">bluetooth_connected</span>
+        Direct wireless Zigbee topup synced to your home dashboard
+      </p>
+</div>
+</div>
+<!-- Dynamic STS Token Generated Preview Card -->
+<div class="px-5 mt-4" id="token-card">
+<div class="rounded-xl bg-secondary-container/60 p-4 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-lg">vpn_key</span>
+<span class="text-xs font-label font-bold text-on-secondary-container uppercase tracking-wider">Latest 20-Digit STS Token</span>
+</div>
+<span class="text-[10px] font-label px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">Ready for keypad</span>
+</div>
+<div class="mt-3 p-3 bg-surface-container-lowest rounded-lg flex items-center justify-between">
+<span class="font-headline font-bold text-base tracking-wider text-on-surface" id="sts-token-code">6184 · 9920 · 4410 · 7831 · 0294</span>
+<button class="p-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors flex items-center gap-1 text-xs font-label" onclick="copyToken()">
+<span class="material-symbols-outlined text-[16px]" id="copy-icon">content_copy</span>
+<span id="copy-text">Copy</span>
+</button>
+</div>
+<div class="mt-3 flex items-center justify-between text-[11px] font-label">
+<span class="text-secondary">Generated Yesterday, 09:30 · ₦15,000</span>
+<button class="text-primary font-bold hover:underline flex items-center gap-0.5" onclick="injectDirectly()">
+<span class="material-symbols-outlined text-[14px]">cell_tower</span> Direct Auto-Push
+        </button>
+</div>
+</div>
+</div>
+<!-- Consumption Analytics Card -->
+<div class="px-5 mt-6">
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-base font-headline font-semibold text-on-surface">Weekly Grid Telemetry</h2>
+<p class="text-xs font-label text-secondary">Solar capture vs. Microgrid vs. Public draw</p>
+</div>
+<span class="text-xs font-label text-secondary">Last 7 Days</span>
+</div>
+<!-- Peak advisory badge -->
+<div class="mt-3 p-2.5 rounded-lg bg-tertiary-fixed/30 flex items-start gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px] shrink-0 mt-0.5">lightbulb</span>
+<div class="text-[11px] font-label leading-relaxed text-on-tertiary-fixed-variant">
+<span class="font-bold">Sanctuary Off-Peak Active (22:00 – 06:00):</span> Charging heavy loads during these hours earns an automatic 15% green escrow rebate.
+        </div>
+</div>
+<!-- Weekly SVG Chart -->
+<div class="mt-4">
+<div class="flex items-end justify-between h-36 pt-4 pb-2 px-1">
+<!-- Mon -->
+<div class="flex flex-col items-center gap-1.5 h-full justify-end flex-1">
+<div class="w-4 rounded-t-sm bg-surface-container-highest flex flex-col justify-end overflow-hidden" style="height: 75%;">
+<div class="w-full bg-secondary-fixed-dim" style="height: 15%;"></div>
+<div class="w-full bg-tertiary-container" style="height: 25%;"></div>
+<div class="w-full bg-primary" style="height: 60%;"></div>
+</div>
+<span class="text-[10px] font-label text-secondary">Mon</span>
+</div>
+<!-- Tue -->
+<div class="flex flex-col items-center gap-1.5 h-full justify-end flex-1">
+<div class="w-4 rounded-t-sm bg-surface-container-highest flex flex-col justify-end overflow-hidden" style="height: 90%;">
+<div class="w-full bg-secondary-fixed-dim" style="height: 10%;"></div>
+<div class="w-full bg-tertiary-container" style="height: 20%;"></div>
+<div class="w-full bg-primary" style="height: 70%;"></div>
+</div>
+<span class="text-[10px] font-label text-secondary">Tue</span>
+</div>
+<!-- Wed -->
+<div class="flex flex-col items-center gap-1.5 h-full justify-end flex-1">
+<div class="w-4 rounded-t-sm bg-surface-container-highest flex flex-col justify-end overflow-hidden" style="height: 60%;">
+<div class="w-full bg-secondary-fixed-dim" style="height: 10%;"></div>
+<div class="w-full bg-tertiary-container" style="height: 15%;"></div>
+<div class="w-full bg-primary" style="height: 75%;"></div>
+</div>
+<span class="text-[10px] font-label text-secondary">Wed</span>
+</div>
+<!-- Thu -->
+<div class="flex flex-col items-center gap-1.5 h-full justify-end flex-1">
+<div class="w-4 rounded-t-sm bg-surface-container-highest flex flex-col justify-end overflow-hidden" style="height: 82%;">
+<div class="w-full bg-secondary-fixed-dim" style="height: 12%;"></div>
+<div class="w-full bg-tertiary-container" style="height: 28%;"></div>
+<div class="w-full bg-primary" style="height: 60%;"></div>
+</div>
+<span class="text-[10px] font-label text-secondary">Thu</span>
+</div>
+<!-- Fri -->
+<div class="flex flex-col items-center gap-1.5 h-full justify-end flex-1">
+<div class="w-4 rounded-t-sm bg-surface-container-highest flex flex-col justify-end overflow-hidden" style="height: 95%;">
+<div class="w-full bg-secondary-fixed-dim" style="height: 20%;"></div>
+<div class="w-full bg-tertiary-container" style="height: 25%;"></div>
+<div class="w-full bg-primary" style="height: 55%;"></div>
+</div>
+<span class="text-[10px] font-label text-secondary">Fri</span>
+</div>
+<!-- Sat -->
+<div class="flex flex-col items-center gap-1.5 h-full justify-end flex-1">
+<div class="w-4 rounded-t-sm bg-surface-container-highest flex flex-col justify-end overflow-hidden" style="height: 70%;">
+<div class="w-full bg-secondary-fixed-dim" style="height: 5%;"></div>
+<div class="w-full bg-tertiary-container" style="height: 15%;"></div>
+<div class="w-full bg-primary" style="height: 80%;"></div>
+</div>
+<span class="text-[10px] font-label text-secondary">Sat</span>
+</div>
+<!-- Sun (Today) -->
+<div class="flex flex-col items-center gap-1.5 h-full justify-end flex-1">
+<div class="w-4 rounded-t-sm bg-surface-container-highest flex flex-col justify-end overflow-hidden" style="height: 65%;">
+<div class="w-full bg-secondary-fixed-dim" style="height: 8%;"></div>
+<div class="w-full bg-tertiary-container" style="height: 24%;"></div>
+<div class="w-full bg-primary" style="height: 68%;"></div>
+</div>
+<span class="text-[10px] font-label font-bold text-primary">Sun</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex items-center justify-around text-[10px] font-label text-secondary pt-3 mt-1 border-t-0 bg-surface-container-lowest/50 p-2 rounded-lg">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span> Solar Clean: 94.6 kWh</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-tertiary-container inline-block"></span> Microgrid: 22.1 kWh</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-secondary-fixed-dim inline-block"></span> Grid: 9.3 kWh</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Utility Vending Ledger -->
+<div class="px-5 mt-6">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-base font-headline font-semibold text-on-surface">Recent Vending Ledger</h2>
+<a class="text-xs font-label font-bold text-primary hover:underline" href="#">Download Statements</a>
+</div>
+<div class="space-y-2.5">
+<!-- Item 1: Electricity -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[19px]">bolt</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-label font-bold text-on-surface">₦15,000.00</span>
+<span class="text-[10px] font-label px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary">STS Token</span>
+</div>
+<p class="text-[11px] font-label text-secondary mt-0.5">105.6 kWh · Yesterday, 09:30</p>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-xs font-label font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="viewReceipt('REC-2026-9912', '₦15,000', 'Electricity (105.6 kWh)', 'Yesterday 09:30 AM')">
+          Receipt
+        </button>
+</div>
+<!-- Item 2: Potable Water -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[19px]">water_drop</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-label font-bold text-on-surface">₦4,500.00</span>
+<span class="text-[10px] font-label px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary">Direct Flow</span>
+</div>
+<p class="text-[11px] font-label text-secondary mt-0.5">1,500L automated flow · 16 Nov 2026</p>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-xs font-label font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="viewReceipt('REC-2026-8804', '₦4,500', 'Potable Water (1,500L)', '16 Nov 2026, 04:15 PM')">
+          Receipt
+        </button>
+</div>
+<!-- Item 3: Cooking Gas -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[19px]">local_fire_department</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-label font-bold text-on-surface">₦8,000.00</span>
+<span class="text-[10px] font-label px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary">Piped LPG</span>
+</div>
+<p class="text-[11px] font-label text-secondary mt-0.5">25kg equiv supply · 10 Nov 2026</p>
+</div>
+</div>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-xs font-label font-semibold text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="viewReceipt('REC-2026-7731', '₦8,000', 'Reticulated LPG Gas (25kg)', '10 Nov 2026, 11:20 AM')">
+          Receipt
+        </button>
+</div>
+</div>
+</div>
+<!-- Integrated Toast / Notification Overlay -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-xl shadow-lg text-xs font-label font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-[18px] text-inverse-primary" id="toast-icon">check_circle</span>
+<span id="toast-message">Token copied to clipboard</span>
+</div>
+<!-- Interactive Client Micro-Logic -->
+<script>
+    let currentUtility = 'electricity';
+    let selectedAmount = 10000;
+    let autoVendActive = true;
+
+    function switchUtility(type) {
+      currentUtility = type;
+      const tabs = ['electricity', 'water', 'gas'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === type) {
+          btn.className = 'flex flex-col items-center justify-center py-2.5 px-2 rounded-lg bg-surface-container-lowest text-primary shadow-sm transition-all duration-200';
+        } else {
+          btn.className = 'flex flex-col items-center justify-center py-2.5 px-2 rounded-lg text-secondary hover:text-on-surface transition-all duration-200';
+        }
+      });
+
+      const subtitle = document.getElementById('utility-subtitle');
+      const ctaText = document.getElementById('buy-cta-text');
+      
+      if (type === 'electricity') {
+        subtitle.innerText = 'Instant microgrid credit for Villa Lotus 12';
+        ctaText.innerText = `Purchase ₦${selectedAmount.toLocaleString()} Electricity Token`;
+      } else if (type === 'water') {
+        subtitle.innerText = 'Automated potable flow dispatch to cistern';
+        ctaText.innerText = `Recharge ₦${selectedAmount.toLocaleString()} Potable Water`;
+      } else {
+        subtitle.innerText = 'Continuous central LPG manifold replenishment';
+        ctaText.innerText = `Top-Up ₦${selectedAmount.toLocaleString()} Reticulated Gas`;
+      }
+    }
+
+    function selectPreset(amount, yieldMetric) {
+      selectedAmount = amount;
+      document.getElementById('custom-amount').value = amount;
+      document.getElementById('custom-kwh-preview').innerText = `≈ ${yieldMetric}`;
+      
+      // Update preset buttons styling
+      const buttons = document.querySelectorAll('.preset-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'active');
+        btn.classList.add('bg-surface-container', 'text-on-surface');
+        const spanSub = btn.querySelector('span:last-child');
+        if (spanSub) {
+          spanSub.classList.remove('text-on-primary/80');
+          spanSub.classList.add('text-secondary');
+        }
+      });
+
+      const eventTarget = window.event.currentTarget;
+      if (eventTarget) {
+        eventTarget.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'active');
+        eventTarget.classList.remove('bg-surface-container', 'text-on-surface');
+        const activeSub = eventTarget.querySelector('span:last-child');
+        if (activeSub) {
+          activeSub.classList.remove('text-secondary');
+          activeSub.classList.add('text-on-primary/80');
+        }
+      }
+
+      const utilityTitle = currentUtility === 'electricity' ? 'Electricity Token' : currentUtility === 'water' ? 'Potable Water' : 'Piped Gas';
+      document.getElementById('buy-cta-text').innerText = `Purchase ₦${amount.toLocaleString()} ${utilityTitle}`;
+    }
+
+    // Custom amount input listener
+    const customInput = document.getElementById('custom-amount');
+    customInput.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value) || 0;
+      selectedAmount = val;
+      const kwhCalc = (val / 142).toFixed(1);
+      document.getElementById('custom-kwh-preview').innerText = `≈ ${kwhCalc} kWh`;
+      const utilityTitle = currentUtility === 'electricity' ? 'Electricity Token' : currentUtility === 'water' ? 'Potable Water' : 'Piped Gas';
+      document.getElementById('buy-cta-text').innerText = `Purchase ₦${val.toLocaleString()} ${utilityTitle}`;
+    });
+
+    function toggleAutoVend() {
+      autoVendActive = !autoVendActive;
+      const sw = document.getElementById('autovend-switch');
+      const knob = document.getElementById('autovend-knob');
+      if (autoVendActive) {
+        sw.classList.remove('bg-surface-container-highest');
+        sw.classList.add('bg-primary');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+        showToast('Auto-vend armed: triggers under 30 kWh');
+      } else {
+        sw.classList.remove('bg-primary');
+        sw.classList.add('bg-surface-container-highest');
+        knob.classList.remove('translate-x-5');
+        knob.classList.add('translate-x-0');
+        showToast('Auto-vend deactivated');
+      }
+    }
+
+    function generateTokenModal() {
+      const rand1 = Math.floor(1000 + Math.random() * 9000);
+      const rand2 = Math.floor(1000 + Math.random() * 9000);
+      const rand3 = Math.floor(1000 + Math.random() * 9000);
+      const rand4 = Math.floor(1000 + Math.random() * 9000);
+      const rand5 = Math.floor(1000 + Math.random() * 9000);
+      const newToken = `${rand1} · ${rand2} · ${rand3} · ${rand4} · ${rand5}`;
+      
+      document.getElementById('sts-token-code').innerText = newToken;
+      showToast('New 20-digit STS token generated & funded!');
+    }
+
+    function copyToken() {
+      const token = document.getElementById('sts-token-code').innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(token);
+      }
+      const icon = document.getElementById('copy-icon');
+      const text = document.getElementById('copy-text');
+      icon.innerText = 'check';
+      text.innerText = 'Copied';
+      setTimeout(() => {
+        icon.innerText = 'content_copy';
+        text.innerText = 'Copy';
+      }, 2000);
+      showToast('Keypad code copied to clipboard');
+    }
+
+    function injectDirectly() {
+      showToast('Transmitting token via Zigbee bridge to meter...');
+      setTimeout(() => {
+        showToast('Meter #4509-2819-3382 credited successfully!');
+      }, 1200);
+    }
+
+    function viewReceipt(id, amt, type, date) {
+      showToast(`${id} verified · ${amt} for ${type}`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.innerText = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+  </script>
+</div></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(46,50,48,0.06)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center gap-1 w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">yard</span><span class="text-[11px] font-label font-medium tracking-tight">Home</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="access" href="#"><span class="material-symbols-outlined text-[22px]">key</span><span class="text-[11px] font-label font-medium tracking-tight">Access</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-1 w-16 h-12 transition-colors text-primary font-bold" data-path="services" href="#"><span class="material-symbols-outlined text-[22px]">concierge</span><span class="text-[11px] font-label font-medium tracking-tight">Services</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="kinship" href="#"><span class="material-symbols-outlined text-[22px]">nature_people</span><span class="text-[11px] font-label font-medium tracking-tight">Kinship</span></a></div></nav></body></html>

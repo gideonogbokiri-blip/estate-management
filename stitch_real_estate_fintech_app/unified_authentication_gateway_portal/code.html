@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container-low":"#eff4ff","surface-container-lowest":"#ffffff","primary":"#00271b","surface-dim":"#cbdbf5","outline":"#717974","secondary-fixed-dim":"#4edea3","on-primary-fixed":"#002116","on-error-container":"#93000a","inverse-surface":"#213145","tertiary-container":"#1e3c30","on-tertiary-container":"#86a797","surface":"#f8f9ff","on-surface-variant":"#414944","tertiary-fixed-dim":"#accebd","error":"#ba1a1a","surface-container-highest":"#d3e4fe","on-primary-container":"#7ba994","surface-variant":"#d3e4fe","on-tertiary":"#ffffff","on-secondary-fixed-variant":"#005236","secondary-fixed":"#6ffbbe","outline-variant":"#c0c8c2","on-tertiary-fixed-variant":"#2e4d40","on-primary-fixed-variant":"#224f3e","on-tertiary-fixed":"#012116","secondary":"#006c49","on-background":"#0b1c30","surface-tint":"#3b6755","tertiary-fixed":"#c8ead9","on-error":"#ffffff","inverse-primary":"#a2d1ba","primary-fixed-dim":"#a2d1ba","on-secondary":"#ffffff","on-secondary-fixed":"#002113","tertiary":"#06261b","surface-container":"#e5eeff","surface-bright":"#f8f9ff","on-secondary-container":"#00714d","error-container":"#ffdad6","secondary-container":"#6cf8bb","primary-fixed":"#bdedd6","primary-container":"#0f3e2e","on-primary":"#ffffff","surface-container-high":"#dce9ff","background":"#f8f9ff","inverse-on-surface":"#eaf1ff","on-surface":"#0b1c30"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1rem","space-lg":"1.5rem","gutter-md":"1.5rem","space-3xl":"4rem","space-xs":"0.25rem","margin-lg":"2.5rem","space-md":"1rem","margin":"1rem","margin-md":"1.5rem","space-sm":"0.5rem","space-2xl":"3rem","space-xl":"2rem","gutter-lg":"2rem","space-2xs":"0.125rem"},"fontFamily":{"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"currency-display":["Plus Jakarta Sans"],"code-mono":["JetBrains Mono"],"label-lg":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"]},"fontSize":{"body-sm":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"700"}],"currency-display":["2.25rem",{"lineHeight":"2.75rem","letterSpacing":"-0.03em","fontWeight":"700"}],"code-mono":["0.8125rem",{"lineHeight":"1.125rem","fontWeight":"500"}],"label-lg":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"600"}],"title-lg":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.005em","fontWeight":"600"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.05em","fontWeight":"700"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.025em","fontWeight":"600"}],"headline-md":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.015em","fontWeight":"600"}],"title-md":["1rem",{"lineHeight":"1.375rem","fontWeight":"600"}],"display-lg-mobile":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"800"}],"display-lg":["3rem",{"lineHeight":"3.5rem","letterSpacing":"-0.03em","fontWeight":"800"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","fontWeight":"400"}],"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.01em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex items-center justify-center p-gutter-md"><main class="w-full max-w-xl bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] p-space-xl"><div class="flex flex-col w-full">
+<!-- Top Global Estate Header Strip -->
+<div class="flex items-center justify-between py-space-sm px-space-md bg-surface-container-low rounded-lg mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed-dim animate-pulse"></span>
+<span class="font-code-mono text-code-mono text-primary font-semibold tracking-wider">LANCON CORE PROTOCOL v4.18</span>
+<span class="text-outline text-label-sm hidden sm:inline">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider hidden sm:inline">Tier-1 Node: Lagos West Apex</span>
+</div>
+<div class="flex items-center gap-space-xs text-secondary font-label-sm">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span>NDPA 2023 Regulated</span>
+</div>
+</div>
+<!-- Primary Split Architectural Portal Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+<!-- LEFT PILLAR: Sovereign Institutional Emerald Branding Card -->
+<div class="lg:col-span-5 bg-primary-container text-on-primary rounded-xl p-space-lg sm:p-space-xl flex flex-col justify-between relative overflow-hidden shadow-xl">
+<!-- Ambient Geometric Watermark & Radiance -->
+<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-primary-fixed/5 blur-2xl pointer-events-none"></div>
+<!-- Architectural Monogram Pattern Background -->
+<div class="absolute inset-0 opacity-[0.04] pointer-events-none flex flex-wrap gap-8 p-6 text-on-primary">
+<span class="material-symbols-outlined text-6xl">apartment</span>
+<span class="material-symbols-outlined text-6xl">account_balance</span>
+<span class="material-symbols-outlined text-6xl">security</span>
+<span class="material-symbols-outlined text-6xl">grid_view</span>
+<span class="material-symbols-outlined text-6xl">hub</span>
+</div>
+<div class="relative z-10 flex flex-col gap-space-md">
+<!-- Logo & Estate Anchor -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center font-headline-sm font-bold shadow-md">
+              L
+            </div>
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-primary tracking-tight block">LANCON</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase tracking-wider">Institutional Proptech</span>
+</div>
+</div>
+<span class="bg-primary/60 text-secondary-fixed text-label-sm px-space-sm py-1 rounded-full font-code-mono">
+            ESTATE OS
+          </span>
+</div>
+<!-- Hero Headline & Institutional Thesis -->
+<div class="pt-space-md">
+<span class="font-label-md text-label-md uppercase tracking-widest text-secondary-fixed-dim font-bold block mb-1">Palm Crest Signature Suite</span>
+<h1 class="font-headline-lg text-headline-lg font-extrabold text-on-primary tracking-tight leading-tight">
+            Next-Generation Estate Operations &amp; Automated Banking Rails
+          </h1>
+<p class="font-body-md text-body-md text-on-tertiary-container mt-space-sm leading-relaxed">
+            High-trust sovereign ledger infrastructure for residential syndicates, diaspora landlords, and gate security command nodes across West Africa.
+          </p>
+</div>
+<!-- Lifestyle Visual Snapshot Container -->
+<div class="relative rounded-lg overflow-hidden h-36 w-full shadow-md mt-space-xs group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Modern high-end tropical modernist luxury estate in Ikoyi Lagos with lush palms, manicured lawns, architectural stone facade, solar arrays, and residents walking in warm late-afternoon golden hour sunlight" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_HCNByTIdOvTygYlHsje5zTaeuJH-0D9SGvWqBAa18hjtPzs8ymLZt2L9GvBKfUDlqXB7kkZONkq-JK8jonTufX0lQNMbNlFP1SGTLDuv41rpCpPLNH1Op_fb1m9IDw9wtoxwxUEFspei9DALmLBxVJ1Z9QvNripUcQD72lIqsOUK46RfarJB9VLezwyQY72PKlVQH8HmsulnYlneY_iQnjpeOWXNco5iKdsYE4BV')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container via-primary-container/40 to-transparent"></div>
+<div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-on-primary">
+<div>
+<p class="font-label-md text-label-md font-bold">Palm Crest Residences</p>
+<p class="font-label-sm text-label-sm text-tertiary-fixed-dim font-code-mono">Sector B, Phase 2 • 340 Units Active</p>
+</div>
+<div class="flex items-center gap-1 bg-primary/80 px-2 py-0.5 rounded text-label-sm text-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-ping"></span>
+              Live Node
+            </div>
+</div>
+</div>
+<!-- Security & Compliance Badges -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="bg-primary/70 p-space-sm rounded-lg flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-lg mt-0.5">verified</span>
+<div>
+<p class="font-label-sm text-label-sm font-bold text-on-primary">NDPA 2023</p>
+<p class="font-label-sm text-label-sm text-on-tertiary-container">Audited Compliance</p>
+</div>
+</div>
+<div class="bg-primary/70 p-space-sm rounded-lg flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-lg mt-0.5">lock</span>
+<div>
+<p class="font-label-sm text-label-sm font-bold text-on-primary">AES-256 Ledger</p>
+<p class="font-label-sm text-label-sm text-on-tertiary-container">Bank-Grade Vault</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Demo Credentials Accordion/Drawer -->
+<div class="relative z-10 mt-space-md pt-space-sm">
+<div class="bg-primary/90 rounded-lg p-space-sm shadow-inner">
+<div class="flex items-center justify-between cursor-pointer" id="toggleDemoBtn">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-base">key</span>
+<span class="font-label-md text-label-md font-bold text-on-primary">Review Sandbox Accounts</span>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed transition-transform duration-200" id="demoChevron">expand_more</span>
+</div>
+<div class="mt-space-sm pt-space-xs space-y-1.5" id="demoCredentialsContainer">
+<div class="grid grid-cols-2 gap-1.5 text-label-sm">
+<button class="text-left p-1.5 bg-tertiary-container/80 hover:bg-tertiary-container rounded transition-colors flex flex-col" onclick="fillCredentials('pc@testlancon.com', 'lancon123', 'manager')" type="button">
+<span class="text-secondary-fixed font-bold">Manager</span>
+<span class="font-code-mono text-tertiary-fixed-dim text-xs truncate">pc@testlancon.com</span>
+</button>
+<button class="text-left p-1.5 bg-tertiary-container/80 hover:bg-tertiary-container rounded transition-colors flex flex-col" onclick="fillCredentials('pcr@testlancon.com', 'lancon123', 'resident')" type="button">
+<span class="text-secondary-fixed font-bold">Resident</span>
+<span class="font-code-mono text-tertiary-fixed-dim text-xs truncate">pcr@testlancon.com</span>
+</button>
+<button class="text-left p-1.5 bg-tertiary-container/80 hover:bg-tertiary-container rounded transition-colors flex flex-col" onclick="fillCredentials('pcs@testlancon.com', 'lancon123', 'security')" type="button">
+<span class="text-secondary-fixed font-bold">Security Gate</span>
+<span class="font-code-mono text-tertiary-fixed-dim text-xs truncate">pcs@testlancon.com</span>
+</button>
+<button class="text-left p-1.5 bg-tertiary-container/80 hover:bg-tertiary-container rounded transition-colors flex flex-col" onclick="fillCredentials('pcl@testlancon.com', 'lancon123', 'landlord')" type="button">
+<span class="text-secondary-fixed font-bold">Landlord</span>
+<span class="font-code-mono text-tertiary-fixed-dim text-xs truncate">pcl@testlancon.com</span>
+</button>
+</div>
+<div class="flex items-center justify-between px-1 text-label-sm font-code-mono text-tertiary-fixed-dim">
+<span>Universal Password: <strong class="text-on-primary">lancon123</strong></span>
+<span class="text-secondary-fixed">Click tile to autofill</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT PILLAR: Interactive Authentication & Intent Cards -->
+<div class="lg:col-span-7 flex flex-col justify-between bg-surface-container-lowest p-space-md sm:p-space-lg rounded-xl">
+<div>
+<!-- Mode Switcher Tabs (Sign In vs Create Account) -->
+<div class="flex items-center justify-between pb-space-sm mb-space-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight" id="portalActionHeading">
+              Sign In to Your Workspace
+            </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="portalActionSubtitle">
+              Authenticate via encrypted resident and operator registry
+            </p>
+</div>
+<div class="bg-surface-container-low p-1 rounded-lg flex items-center gap-1">
+<button class="px-space-md py-1.5 rounded font-label-md text-label-md transition-all font-semibold bg-primary text-on-primary shadow-sm" id="tabSignIn" onclick="switchAuthTab('signin')" type="button">
+              Sign In
+            </button>
+<button class="px-space-md py-1.5 rounded font-label-md text-label-md transition-all font-semibold text-on-surface-variant hover:text-on-surface" id="tabCreate" onclick="switchAuthTab('create')" type="button">
+              Create Account
+            </button>
+</div>
+</div>
+<!-- VIEW 1: SIGN IN FORM FLOW -->
+<div class="space-y-space-md" id="signinView">
+<!-- Role Quick Select Matrix -->
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold mb-1.5">
+              Select Workspace Identity
+            </label>
+<div class="flex flex-wrap gap-1.5" id="rolePillGroup">
+<button class="role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary shadow-sm flex items-center gap-1" onclick="selectRole(this, 'manager')" type="button">
+<span class="material-symbols-outlined text-xs">admin_panel_settings</span>
+                Estate Manager
+              </button>
+<button class="role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center gap-1" onclick="selectRole(this, 'resident')" type="button">
+<span class="material-symbols-outlined text-xs">cottage</span>
+                Resident &amp; Tenant
+              </button>
+<button class="role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center gap-1" onclick="selectRole(this, 'landlord')" type="button">
+<span class="material-symbols-outlined text-xs">account_balance_wallet</span>
+                Property Landlord
+              </button>
+<button class="role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center gap-1" onclick="selectRole(this, 'security')" type="button">
+<span class="material-symbols-outlined text-xs">local_police</span>
+                Security Gate Officer
+              </button>
+<button class="role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center gap-1" onclick="selectRole(this, 'admin')" type="button">
+<span class="material-symbols-outlined text-xs">tune</span>
+                Platform Admin
+              </button>
+</div>
+</div>
+<!-- Estate Context Dropdown -->
+<div class="space-y-1">
+<label class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">
+<span>Estate Context Node</span>
+<span class="text-secondary font-code-mono text-xs">Node Verified: #PC-001</span>
+</label>
+<div class="relative">
+<select class="w-full h-11 px-space-md py-2 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface appearance-none focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all" id="estateSelect">
+<option selected="" value="PC-001">Palm Crest Residences (Demo) • Lekki, Lagos (#PC-001)</option>
+<option value="ER-009">Eko Ridge Diplomatic Syndicate • Victoria Island (#ER-009)</option>
+<option value="HV-042">Helios Valley Heights • Abuja FCT (#HV-042)</option>
+<option value="MD-118">Maitama Diplomatic Residences • Abuja (#MD-118)</option>
+<option value="GLOBAL">Super-Admin Consolidated Node (Multi-Estate)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline pointer-events-none text-xl">unfold_more</span>
+</div>
+</div>
+<!-- Email Input -->
+<div class="space-y-1">
+<label class="block font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider" for="authEmail">
+              Work or Registered Email
+            </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-xl">mail</span>
+<input class="w-full h-11 pl-10 pr-space-md bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all" id="authEmail" placeholder="e.g. pc@testlancon.com" type="email" value="pc@testlancon.com"/>
+</div>
+</div>
+<!-- Password Input with Toggle -->
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<label class="block font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider" for="authPassword">
+                Access Password
+              </label>
+<button class="font-label-sm text-label-sm font-semibold text-secondary hover:underline" onclick="toggleRecoveryDrawer()" type="button">
+                Forgot / Recovery Code?
+              </button>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-xl">lock</span>
+<input class="w-full h-11 pl-10 pr-10 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all" id="authPassword" placeholder="••••••••••••" type="password" value="lancon123"/>
+<button class="absolute right-3 top-2.5 text-outline hover:text-on-surface transition-colors" onclick="togglePasswordVisibility()" title="Toggle visibility" type="button">
+<span class="material-symbols-outlined text-xl" id="pwdEyeIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me Checkbox -->
+<div class="flex items-center justify-between pt-0.5">
+<label class="flex items-center gap-space-xs cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-secondary focus:ring-secondary accent-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Keep authenticated across mobile &amp; guard kiosks</span>
+</label>
+<span class="font-code-mono text-label-sm text-outline hidden sm:inline">2FA: TOTP Ready</span>
+</div>
+<!-- Submit CTA -->
+<button class="w-full h-12 rounded-lg bg-primary hover:bg-primary-container active:scale-[0.99] text-on-primary font-title-md text-title-md font-bold transition-all shadow-md flex items-center justify-center gap-space-xs group" onclick="handleAuthenticate()" type="button">
+<span>Sign In to Workspace</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform text-secondary-fixed">arrow_forward</span>
+</button>
+</div>
+<!-- VIEW 2: CREATE ACCOUNT ONBOARDING INTENT CARDS (Initially hidden, switchable) -->
+<div class="hidden space-y-space-md" id="createView">
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Select your operational role to initiate cryptographic verification and estate ledger assignment:
+          </p>
+<div class="space-y-space-sm">
+<!-- Card 1: Estate Manager / Syndicate -->
+<a class="block p-space-md bg-surface-container-low hover:bg-surface-container rounded-lg transition-all group relative overflow-hidden" href="#onboarding" onclick="alert('Redirecting to Estate Onboarding &amp; Banking Setup: /onboarding/')">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-fixed">corporate_fare</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-secondary transition-colors">
+                        Register an Estate
+                      </h3>
+<span class="bg-surface-dim text-primary text-label-sm font-bold px-2 py-0.5 rounded font-code-mono text-[10px]">
+                        Super Admin Approval
+                      </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                      Apply for new estate onboarding, utility meters, and dedicated NIBSS automated banking sub-wallets.
+                    </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary group-hover:translate-x-1 transition-all mt-1">
+                  chevron_right
+                </span>
+</div>
+</a>
+<!-- Card 2: Resident / Tenant -->
+<a class="block p-space-md bg-surface-container-low hover:bg-surface-container rounded-lg transition-all group" href="#join-estate" onclick="alert('Redirecting to Resident Claim Portal: /join-estate/')">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-secondary transition-colors">
+                      Join as Resident / Tenant
+                    </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                      Link your identity to a registered unit, submit proof of lease, or accept an occupant invitation code.
+                    </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary group-hover:translate-x-1 transition-all mt-1">
+                  chevron_right
+                </span>
+</div>
+</a>
+<!-- Card 3: Landlord -->
+<a class="block p-space-md bg-surface-container-low hover:bg-surface-container rounded-lg transition-all group" href="#landlord-live" onclick="alert('Redirecting to Landlord Verification &amp; Rent Desk: /landlord-live/')">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container text-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">real_estate_agent</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-secondary transition-colors">
+                        Register as Property Landlord
+                      </h3>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-bold text-label-sm px-2 py-0.5 rounded text-[10px]">
+                        Instant Payouts
+                      </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                      Verify multi-unit deeds, configure automated rental collection, and view diaspora currency disbursements.
+                    </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary group-hover:translate-x-1 transition-all mt-1">
+                  chevron_right
+                </span>
+</div>
+</a>
+</div>
+<div class="pt-space-xs text-center">
+<button class="font-label-md text-label-md text-secondary hover:underline font-semibold" onclick="switchAuthTab('signin')" type="button">
+              ← Already registered? Return to sign in
+            </button>
+</div>
+</div>
+<!-- Single-Use Recovery Code Collapsible Drawer -->
+<div class="hidden mt-space-md p-space-md bg-surface-container-high rounded-lg space-y-space-sm animate-fadeIn" id="recoveryDrawer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-xl">emergency</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">Emergency Single-Use Recovery</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="toggleRecoveryDrawer()" type="button">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Have a 30-minute bypass code issued by your estate security desk or managing agent?
+          </p>
+<div class="flex gap-space-xs">
+<input class="flex-1 h-10 px-space-sm bg-surface-container-lowest rounded font-code-mono text-body-md text-on-surface uppercase placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary" placeholder="e.g. REC-941-882" type="text"/>
+<button class="h-10 px-space-md bg-primary text-on-primary rounded font-label-md text-label-md font-bold hover:bg-primary-container" onclick="alert('Recovery token submitted for verification.')" type="button">
+              Validate
+            </button>
+</div>
+</div>
+</div>
+<!-- Regulatory & Legal Clearance Footer -->
+<div class="pt-space-md mt-space-md border-t border-transparent text-label-sm text-outline flex flex-col gap-1">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span>Protected under Nigerian Data Protection Act (NDPA 2023).</span>
+<span class="font-code-mono text-secondary">TLS 1.3 Strict-Transport</span>
+</div>
+<p class="leading-relaxed">
+          Settlement rails routed via CBN-licensed payment switches (Paystack / NIBSS). Zero continuous GPS telemetry collected. Estate access logs stored under 90-day sovereign rotation protocol.
+        </p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function switchAuthTab(mode) {
+    const signinView = document.getElementById('signinView');
+    const createView = document.getElementById('createView');
+    const tabSignIn = document.getElementById('tabSignIn');
+    const tabCreate = document.getElementById('tabCreate');
+    const heading = document.getElementById('portalActionHeading');
+    const subtitle = document.getElementById('portalActionSubtitle');
+
+    if (mode === 'signin') {
+      signinView.classList.remove('hidden');
+      createView.classList.add('hidden');
+      tabSignIn.className = 'px-space-md py-1.5 rounded font-label-md text-label-md transition-all font-semibold bg-primary text-on-primary shadow-sm';
+      tabCreate.className = 'px-space-md py-1.5 rounded font-label-md text-label-md transition-all font-semibold text-on-surface-variant hover:text-on-surface';
+      heading.innerText = 'Sign In to Your Workspace';
+      subtitle.innerText = 'Authenticate via encrypted resident and operator registry';
+    } else {
+      signinView.classList.add('hidden');
+      createView.classList.remove('hidden');
+      tabCreate.className = 'px-space-md py-1.5 rounded font-label-md text-label-md transition-all font-semibold bg-primary text-on-primary shadow-sm';
+      tabSignIn.className = 'px-space-md py-1.5 rounded font-label-md text-label-md transition-all font-semibold text-on-surface-variant hover:text-on-surface';
+      heading.innerText = 'Join Palm Crest Network';
+      subtitle.innerText = 'Select your identity category to begin credential verification';
+    }
+  }
+
+  function selectRole(element, roleKey) {
+    const pills = document.querySelectorAll('.role-pill');
+    pills.forEach(p => {
+      p.className = 'role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center gap-1';
+    });
+    element.className = 'role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary shadow-sm flex items-center gap-1';
+  }
+
+  function fillCredentials(email, pwd, role) {
+    document.getElementById('authEmail').value = email;
+    document.getElementById('authPassword').value = pwd;
+    
+    // Auto switch to sign in view if in create view
+    switchAuthTab('signin');
+
+    // Highlight corresponding role pill
+    const pills = document.querySelectorAll('.role-pill');
+    pills.forEach(p => {
+      p.className = 'role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center gap-1';
+    });
+    if (role === 'manager') pills[0].className = 'role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary shadow-sm flex items-center gap-1';
+    if (role === 'resident') pills[1].className = 'role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary shadow-sm flex items-center gap-1';
+    if (role === 'landlord') pills[2].className = 'role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary shadow-sm flex items-center gap-1';
+    if (role === 'security') pills[3].className = 'role-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-all bg-primary-container text-on-primary shadow-sm flex items-center gap-1';
+  }
+
+  function togglePasswordVisibility() {
+    const pwdInput = document.getElementById('authPassword');
+    const eyeIcon = document.getElementById('pwdEyeIcon');
+    if (pwdInput.type === 'password') {
+      pwdInput.type = 'text';
+      eyeIcon.innerText = 'visibility_off';
+    } else {
+      pwdInput.type = 'password';
+      eyeIcon.innerText = 'visibility';
+    }
+  }
+
+  function toggleRecoveryDrawer() {
+    const drawer = document.getElementById('recoveryDrawer');
+    drawer.classList.toggle('hidden');
+  }
+
+  const toggleDemoBtn = document.getElementById('toggleDemoBtn');
+  const demoContainer = document.getElementById('demoCredentialsContainer');
+  const demoChevron = document.getElementById('demoChevron');
+
+  toggleDemoBtn.addEventListener('click', () => {
+    demoContainer.classList.toggle('hidden');
+    demoChevron.classList.toggle('rotate-180');
+  });
+
+  function handleAuthenticate() {
+    const email = document.getElementById('authEmail').value;
+    const estate = document.getElementById('estateSelect').value;
+    
+    // Simulate instant institutional routing feedback
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-secondary-fixed">progress_activity</span> Authenticating Token...`;
+    btn.disabled = true;
+
+    setTimeout(() => {
+      alert(`Authenticated successfully as ${email} under Estate Node [${estate}]. Routing to encrypted workspace...`);
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }, 900);
+  }
+</script></main></body></html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@100..900&family=Nunito+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf6f0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-fixed-variant": "#4a4538", "surface-container-highest": "#e4e0d8", "surface-bright": "#faf6f0", "surface-dim": "#dbd7cf", "on-primary-fixed-variant": "#2a6038", "outline-variant": "#c4c8bc", "background": "#faf6f0", "on-tertiary-fixed-variant": "#554020", "on-surface": "#2e3230", "surface-container-high": "#eae6de", "on-secondary-container": "#5e5548", "secondary-fixed": "#f0e8db", "outline": "#74796e", "primary-fixed": "#c8e8d0", "on-secondary": "#ffffff", "on-secondary-fixed": "#1e1a13", "on-primary-container": "#d8f0de", "tertiary-fixed": "#f8e0a8", "on-primary-fixed": "#002110", "tertiary-fixed-dim": "#dcc48e", "on-error": "#ffffff", "inverse-primary": "#8ecf9e", "surface-container-lowest": "#ffffff", "primary-container": "#78a886", "on-error-container": "#690005", "error": "#b83230", "tertiary": "#705c30", "secondary-fixed-dim": "#d4ccbf", "surface-container-low": "#f5f1ea", "surface": "#faf6f0", "primary-fixed-dim": "#8ecf9e", "on-tertiary-fixed": "#221a05", "primary": "#4a7c59", "on-primary": "#ffffff", "inverse-surface": "#2e3230", "on-tertiary-container": "#554020", "on-tertiary": "#ffffff", "surface-container": "#f0ece4", "error-container": "#ffdad8", "on-surface-variant": "#4a4e4a", "tertiary-container": "#c4a66a", "surface-variant": "#e4e0d8", "inverse-on-surface": "#f5f0e8", "on-background": "#2e3230", "secondary-container": "#f0e8db", "secondary": "#6b6358", "surface-tint": "#4a7c59" }, borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, fontFamily: { "headline": ["Literata"], "display": ["Literata"], "body": ["Nunito Sans"], "label": ["Nunito Sans"] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)]"><div class="h-20 px-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0 flex-1"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm shrink-0"><span class="material-symbols-outlined text-[22px]">nest_eco_leaf</span></div><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5"><h1 class="text-xs font-semibold uppercase tracking-wider text-primary truncate">Palm Crest Residences</h1><span class="text-[10px] text-on-surface-variant/70">•</span><span class="text-[11px] font-medium text-on-surface-variant truncate">Lekki</span></div><p class="text-sm font-headline font-bold text-on-surface truncate leading-tight">Chief Adeleke Obi</p><p class="text-[11px] font-medium text-secondary truncate">Multi-Unit Owner</p></div></div><div class="flex items-center gap-1.5 shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2 right-2 min-w-[18px] h-[18px] px-1 bg-error text-on-error rounded-full text-[10px] font-bold flex items-center justify-center ring-2 ring-surface">2</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col w-full px-4 pt-20 pb-28 bg-surface"><div class="flex flex-col w-full gap-5 pb-6">
+<!-- Breadcrumb & Top Context -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<a class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</a>
+<span class="text-xs font-semibold text-secondary uppercase tracking-wider">Unit Dossier</span>
+<span class="text-xs text-outline-variant">•</span>
+<span class="text-xs font-semibold text-primary">Active Tenancy</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-bold tracking-tight shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+      Occupied
+    </span>
+</div>
+<!-- Unit Identity Hero Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container p-5 shadow-sm">
+<div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-primary-fixed-dim/20 blur-2xl pointer-events-none"></div>
+<div class="flex flex-col gap-3 relative z-10">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2 text-xs font-bold text-tertiary">
+<span class="material-symbols-outlined text-[16px]">domain</span>
+<span>Sky Tier • Block C</span>
+</div>
+<h2 class="text-2xl font-headline font-bold text-on-surface tracking-tight mt-0.5">Penthouse 02</h2>
+</div>
+<button class="w-9 h-9 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-container-highest transition-colors" title="Download Property Deed">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-variant font-medium leading-relaxed">
+        4-Bedroom Luxury Penthouse with Private Roof Terrace (420 m²) • Unobstructed Lekki Peninsula Ocean View
+      </p>
+<!-- Key Unit Badges -->
+<div class="grid grid-cols-2 gap-2 pt-2">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col justify-center">
+<span class="text-[10px] uppercase font-bold tracking-wider text-secondary">Cadastre ID</span>
+<span class="text-xs font-bold text-on-surface font-mono mt-0.5 truncate">CAD-LK1-0982</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col justify-center">
+<span class="text-[10px] uppercase font-bold tracking-wider text-secondary">Registered Title</span>
+<span class="text-xs font-bold text-on-surface font-mono mt-0.5 truncate">Reg #LA-2021-998</span>
+</div>
+</div>
+<!-- Lease Duration Progress -->
+<div class="bg-surface-container-high/60 p-3 rounded-lg flex flex-col gap-2 mt-1">
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-on-surface-variant">2-Year Lease Progress</span>
+<span class="font-bold text-primary">Expiring 15 Dec 2026</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 72%;"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] text-secondary">
+<span>Commenced 16 Dec 2024</span>
+<span>10 Months Remaining</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Tenant Dossier Card -->
+<div class="rounded-xl bg-surface-container-low p-5 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+<h3 class="text-base font-headline font-bold text-on-surface">Verified Tenant Dossier</h3>
+</div>
+<span class="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-primary-fixed/60 px-2 py-0.5 rounded-md">
+<span class="material-symbols-outlined text-[14px]">verified</span> KYC Tier-3
+      </span>
+</div>
+<!-- Tenant Profile Row -->
+<div class="flex items-center gap-3.5 bg-surface-container rounded-lg p-3">
+<div class="relative w-14 h-14 rounded-full overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Warm studio portrait of an African male corporate executive in his late 40s wearing smart eyeglasses and a rich dark green linen blazer, neutral cream studio lighting, earthy cinematic warmth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiU4T_o4EsrYI1YYa7Ln8WIjTEjC5Kkl9cC32wnDjcugwZolMfdSKaj3DuglwvwkLmNeAB6r2OUzhBnkUWWpT7oN_VmR1SUlWU1EmeyiFrwXZVrxoiEAdXuLJ5nptxP76r2XNRlFx-YGs_csJpCPVT0gPmlROv2hiFPA098yBWeKzb430IJ1sXGCcobTNSw_Mq8jLk12lFHyK9big4YtCTmZzlzLjRHcU_WBYucrVn"/>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<h4 class="text-sm font-headline font-bold text-on-surface truncate">Engr. Babatunde Balogun</h4>
+</div>
+<p class="text-xs text-secondary truncate">Managing Partner, Balogun & Co.</p>
+<div class="flex items-center gap-3 mt-1.5 text-[11px] text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">id_card</span> NIN Verified
+          </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">account_balance</span> Stanbic DVA
+          </span>
+</div>
+</div>
+</div>
+<!-- Tenant Metrics Split Grid -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Payment Score Bento Box -->
+<div class="bg-surface-container p-3 rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold text-secondary">Payment Score</span>
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+</div>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="text-2xl font-headline font-bold text-primary">98</span>
+<span class="text-xs font-semibold text-secondary">/100</span>
+</div>
+<p class="text-[10px] text-secondary mt-1 leading-tight">Flawless 24-month escrow settlement record</p>
+</div>
+<!-- Household Registry Bento Box -->
+<div class="bg-surface-container p-3 rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold text-secondary">Registered Residents</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">groups</span>
+</div>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="text-2xl font-headline font-bold text-on-surface">3</span>
+<span class="text-xs font-semibold text-secondary">Residents</span>
+</div>
+<p class="text-[10px] text-secondary mt-1 leading-tight truncate">Spouse + 1 Driver (ANPR Fast-Tag)</p>
+</div>
+</div>
+<!-- ANPR Vehicle Tag & Occupant Detail -->
+<div class="bg-surface-container-high/40 rounded-lg p-3 text-xs flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px]">directions_car</span>
+<div class="min-w-0">
+<p class="font-bold text-on-surface truncate">Assigned Stalls #14 & #15</p>
+<p class="text-[11px] text-secondary font-mono">ANPR Fast-Tag: KJA-482-XA (Lexus LX600)</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container shrink-0">Permit Active</span>
+</div>
+<!-- Quick Communication Action Grid -->
+<div class="grid grid-cols-3 gap-2 pt-1">
+<button class="h-11 rounded-lg bg-primary text-on-primary font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="triggerTenantAction('WhatsApp')">
+<span class="material-symbols-outlined text-[17px]">chat</span>
+<span>WhatsApp</span>
+</button>
+<button class="h-11 rounded-lg bg-surface-container text-on-surface font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-surface-container-high active:scale-95 transition-transform" onclick="triggerTenantAction('Call')">
+<span class="material-symbols-outlined text-[17px]">call</span>
+<span>Direct Call</span>
+</button>
+<button class="h-11 rounded-lg bg-secondary-container text-on-secondary-container font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-secondary-fixed active:scale-95 transition-transform" onclick="triggerTenantAction('Notice')">
+<span class="material-symbols-outlined text-[17px]">send</span>
+<span>Formal Notice</span>
+</button>
+</div>
+</div>
+<!-- Smart Meter & Real-time Utility Telemetry -->
+<div class="rounded-xl bg-surface-container p-5 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">bolt</span>
+<h3 class="text-base font-headline font-bold text-on-surface">Smart Utility Telemetry</h3>
+</div>
+<span class="text-[11px] font-medium text-secondary">Live Gateway</span>
+</div>
+<!-- Power & Reservoir Status -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Electric Token Balance -->
+<div class="bg-surface-container-low p-3.5 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs text-secondary">
+<span class="font-bold">STS Power Meter</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div>
+<div class="text-xl font-headline font-bold text-on-surface">74.2 <span class="text-xs font-sans font-medium text-secondary">kWh</span></div>
+<span class="inline-block mt-0.5 text-[10px] font-bold text-primary bg-primary-fixed px-1.5 py-0.5 rounded">Healthy Reserve</span>
+</div>
+<p class="text-[10px] font-mono text-outline truncate pt-1">MTR: STS-0421-9981-229</p>
+</div>
+<!-- Facility Water & Backup Grid -->
+<div class="bg-surface-container-low p-3.5 rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs text-secondary">
+<span class="font-bold">Aux Grid / Water</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div>
+<div class="text-xl font-headline font-bold text-on-surface">96.8 <span class="text-xs font-sans font-medium text-secondary">%</span></div>
+<span class="inline-block mt-0.5 text-[10px] font-bold text-tertiary bg-tertiary-fixed px-1.5 py-0.5 rounded">Rooftop Tank Full</span>
+</div>
+<p class="text-[10px] text-secondary truncate pt-1">Estate IPP Central Sync OK</p>
+</div>
+</div>
+</div>
+<!-- Inspection History & Visual Proof Section -->
+<div class="rounded-xl bg-surface-container-low p-5 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+<h3 class="text-base font-headline font-bold text-on-surface">Inspection Dossiers</h3>
+</div>
+<button class="text-xs font-bold text-primary hover:underline flex items-center gap-0.5">
+        New Log
+        <span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<!-- Latest: Q3 Bi-annual Facility Inspection Log -->
+<div class="rounded-lg bg-surface-container p-4 flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-on-primary">Latest Audit</span>
+<span class="text-xs font-bold text-on-surface">Q3 Bi-annual Facility Audit</span>
+</div>
+<p class="text-[11px] text-secondary mt-1">Conducted 12 Oct 2026 • Verified by LANCON Facility Mgmt</p>
+</div>
+<span class="text-xs font-headline font-bold text-primary px-2 py-1 bg-primary-fixed/80 rounded-md">Pass • 99%</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+        “Unit is in exceptional condition. Master suite terrace drainage fully cleared, all VRF HVAC core filters replaced, zero structural hairline moisture defects detected.”
+      </p>
+<!-- Inspection Photo Dossier Carousel Preview -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between text-xs">
+<span class="font-bold text-secondary text-[11px] uppercase tracking-wider">Photo Audit Evidence (14 Photos)</span>
+<a class="text-[11px] font-bold text-primary hover:underline" href="#">View All 14</a>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="relative h-20 rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="Interior luxury penthouse modern open-plan living room with natural sunlight flooding travertine floor tiles and immaculate minimalist oak shelving, architectural design photo in natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoyr3uvpJz0VzMPmPd3yys5wEU-mRiv_qCydLhRvTsClyhC_yfvK5g5V0w1npWfvXnk1ZCPBPf-I7C43CWl96CqsO0x1aFEDFptPlYyA8AoUq1RdRAmgi8zJkAw1R2WsQN2lT0DHG9SPRjv0RvaU_5ki0j9nnhf8CPMDPt2YjQOuCqfXgF4gLlxfKblU3kQRZ5FAJ9HFQwBfhHdq9anIuGtTbaXdsC8GBFION-mNwp"/>
+<span class="absolute bottom-1 left-1 text-[9px] font-bold text-on-secondary bg-inverse-surface/75 px-1.5 py-0.5 rounded backdrop-blur-xs">Living Area</span>
+</div>
+<div class="relative h-20 rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="High-end penthouse private rooftop infinity jacuzzi terrace overlooking a peaceful coastal tropical lagoon, slate decking, pristine immaculate maintenance condition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlDTaxlbUHFufEsD8_R3ZTGycIZhzq7fKrMdPi3lVRGJqXpbvvS-fKA9aQfAw-2Q95X49gWBiC4d3tp4Q3gvLJLTyykS8bTHbvj93GBy6q5ZBDSdaUjGf0QLkQC8a5N-DzI7Y6zlz_EZV6Mq6l0opumdUM29ISiNCrGovyvVfs3pyJWSCDThtYD42e8HQOMtd2MK8qPmSUiY3hYovwmNj47vbhEaP7tlt-9ZA1JF7b"/>
+<span class="absolute bottom-1 left-1 text-[9px] font-bold text-on-secondary bg-inverse-surface/75 px-1.5 py-0.5 rounded backdrop-blur-xs">Rooftop</span>
+</div>
+<div class="relative h-20 rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="Modern penthouse smart electrical switchboard panel and stainless steel VRF air conditioning unit inspected with green diagnostic status lights, ultra clean utility room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC48uIYZTF8NbT2NsAYbOoTEFgV1z49YmDp_oKVIX2-LQBVqTO8rA_D1Txqrf-QgSvGusVP5Rzn5ktr47z8ohe4IWUlaUEzudZbs50z9ik2xCXNLxK4k4U9RayS0SV7hwXwUv29gadrJfAdgLJ-aDg_FsyCeRMwJnEmLCFpVhStLwbvUBZfGhGuio_GcScEQLb7i2R-owtkJzUVZdbfOErlROcuQibNYC747xD12Pb1"/>
+<div class="absolute inset-0 bg-inverse-surface/50 flex flex-col items-center justify-center text-on-secondary">
+<span class="text-xs font-bold">+11</span>
+<span class="text-[9px]">More</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Inspector Signature Verification Pill -->
+<div class="flex items-center justify-between text-[11px] bg-surface-container-high/50 px-3 py-2 rounded-lg mt-1">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[15px] text-primary">draw</span>
+<span>Lead Surveyor: <strong class="text-on-surface">Arch. Folarin Davies</strong></span>
+</div>
+<span class="font-bold text-primary text-[10px]">Digital Signature #LAN-9082</span>
+</div>
+</div>
+<!-- Move-in Baseline Inspection Log -->
+<div class="rounded-lg bg-surface-container p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-on-surface">Baseline Move-In Handover Inspection</h4>
+<p class="text-[11px] text-secondary">Completed 16 Jan 2025 • Move-in Condition 100/100</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-container-highest transition-colors" title="Download Handover Certificate">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+</div>
+</div>
+<!-- Quick Floating Notification Toast for micro-actions -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2" id="actionToast">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">check_circle</span>
+<span id="toastMessage">Action dispatched</span>
+</div>
+</div>
+<script>
+  function triggerTenantAction(type) {
+    const toast = document.getElementById('actionToast');
+    const toastMsg = document.getElementById('toastMessage');
+    if (!toast || !toastMsg) return;
+
+    if (type === 'WhatsApp') {
+      toastMsg.textContent = 'Opening encrypted WhatsApp channel with Engr. Balogun...';
+    } else if (type === 'Call') {
+      toastMsg.textContent = 'Routing secure voice call to registered contact...';
+    } else {
+      toastMsg.textContent = 'Generating electronic formal notice with stamp...';
+    }
+
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2800);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(46,50,48,0.05)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="portfolio" href="#"><span class="material-symbols-outlined text-[24px]">query_stats</span><span class="text-[11px] font-medium tracking-tight">Portfolio</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 transition-colors text-primary font-bold" data-path="units" href="#"><span class="material-symbols-outlined text-[24px]">apartment</span><span class="text-[11px] font-medium tracking-tight">Units</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="rent-escrow" href="#"><span class="material-symbols-outlined text-[24px]">account_balance_wallet</span><span class="text-[11px] font-medium tracking-tight">Rent Escrow</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[64px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="tenancy" href="#"><span class="material-symbols-outlined text-[24px]">handshake</span><span class="text-[11px] font-medium tracking-tight">Tenancy</span></a></div></nav></body></html>

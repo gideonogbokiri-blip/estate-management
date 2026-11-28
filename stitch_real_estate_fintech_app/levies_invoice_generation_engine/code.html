@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-lowest":"#ffffff","on-surface-variant":"#4a4e4a","secondary":"#6b6358","surface-container-highest":"#e4e0d8","on-tertiary":"#ffffff","on-secondary-container":"#5e5548","surface-tint":"#4a7c59","tertiary-fixed-dim":"#dcc48e","inverse-primary":"#8ecf9e","on-primary-container":"#d8f0de","on-error-container":"#690005","on-primary-fixed":"#002110","surface-container":"#f0ece4","on-primary-fixed-variant":"#2a6038","error-container":"#ffdad8","error":"#b83230","outline-variant":"#c4c8bc","inverse-on-surface":"#f5f0e8","primary-fixed-dim":"#8ecf9e","on-tertiary-fixed":"#221a05","primary-fixed":"#c8e8d0","surface":"#faf6f0","inverse-surface":"#2e3230","on-surface":"#2e3230","tertiary":"#705c30","on-tertiary-fixed-variant":"#554020","on-primary":"#ffffff","on-background":"#2e3230","secondary-container":"#f0e8db","primary-container":"#78a886","background":"#faf6f0","on-secondary-fixed":"#1e1a13","tertiary-fixed":"#f8e0a8","outline":"#74796e","primary":"#4a7c59","secondary-fixed-dim":"#d4ccbf","on-secondary-fixed-variant":"#4a4538","on-error":"#ffffff","surface-variant":"#e4e0d8","on-secondary":"#ffffff","secondary-fixed":"#f0e8db","on-tertiary-container":"#554020","surface-bright":"#faf6f0","surface-container-high":"#eae6de","tertiary-container":"#c4a66a","surface-container-low":"#f5f1ea","surface-dim":"#dbd7cf"},borderRadius:{DEFAULT:"0.5rem",lg:"1rem",xl:"1.5rem",full:"9999px"},spacing:{},fontFamily:{headline:["Literata"],display:["Literata"],body:["Nunito Sans"],label:["Nunito Sans"]},fontSize:{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(46,50,48,0.06)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="p-6 pb-4"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[20px]">account_balance</span></div><div><div class="font-headline font-bold text-sm tracking-tight text-on-surface leading-tight">LANCON TREASURY</div><div class="text-[11px] font-semibold tracking-wider text-secondary uppercase">Finance Suite v2.4</div></div></div><div class="mt-4 px-3 py-2 rounded-lg bg-surface-container flex items-center justify-between"><div class="flex items-center gap-2 overflow-hidden"><span class="w-2 h-2 rounded-full bg-primary flex-shrink-0"></span><span class="text-xs font-semibold text-on-surface truncate">Palm Crest (Lekki Ph 1)</span></div><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container uppercase tracking-wider">Active</span></div></div><div class="px-4 py-2"><div class="text-[10px] font-bold text-outline uppercase tracking-wider px-3 mb-2">Institutional Books</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="treasury-sub-ledgers" href="#"><span class="material-symbols-outlined text-[19px]">account_balance_wallet</span><span>Treasury &amp; Sub-Ledgers</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="payout-approvals-governance" href="#"><span class="material-symbols-outlined text-[19px]">verified_user</span><span>Payout Approvals &amp; Governance</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="levies-invoice-engine" href="#"><span class="material-symbols-outlined text-[19px]">receipt_long</span><span>Levies &amp; Invoice Engine</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="bank-reconciliation-audits" href="#"><span class="material-symbols-outlined text-[19px]">sync_alt</span><span>Bank Reconciliation &amp; Audits</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="budgets-expense-requests" href="#"><span class="material-symbols-outlined text-[19px]">request_quote</span><span>Budgets &amp; Expense Requests</span></a></nav></div></div><div class="p-4 m-3 rounded-xl bg-surface-container-high"><div class="flex items-start gap-2.5"><span class="material-symbols-outlined text-primary text-[20px] mt-0.5">shield</span><div><div class="text-xs font-bold text-on-surface leading-snug">Statutory Compliance</div><div class="text-[11px] text-on-surface-variant leading-tight mt-0.5">CBN Escrow Trust Framework &amp; NDPA 2023 certified cryptographic audit log.</div><div class="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-tertiary bg-secondary-container px-2 py-0.5 rounded"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>System Certified</div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-4 flex-1 max-w-xl"><div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-xs font-semibold text-on-surface flex-shrink-0 shadow-sm"><span class="material-symbols-outlined text-primary text-[18px]">apartment</span><span>Palm Crest Residences (Lekki Ph 1)</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">expand_more</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full bg-surface-container-low pl-9 pr-4 py-1.5 text-xs text-on-surface placeholder:text-outline rounded-lg focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search transactions, vouchers, accounts, audits..." type="text"/></div></div><div class="flex items-center gap-5"><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs"><div class="flex items-center gap-1.5 text-primary font-semibold"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span>Dual-Entry Sync · Balanced</span></div><span class="text-outline-variant">|</span><div class="flex items-center gap-1 text-tertiary font-semibold"><span class="material-symbols-outlined text-[15px]">lock</span><span>Audit Seal Active</span></div></div><div class="relative flex items-center"><button class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><span class="absolute 0.5 top-0.5 right-0.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span></div><div class="h-7 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-3"><div class="text-right"><div class="text-xs font-bold text-on-surface leading-tight">Dr. Olumide Bakare</div><div class="text-[11px] text-on-surface-variant leading-tight">Head of Treasury &amp; Comptroller</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface px-8"><div class="flex flex-col w-full pb-16">
+<!-- Top Context Header Bar -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 py-6 border-b-0">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-primary/10 text-primary">Statutory Engine</span>
+<span class="text-xs text-secondary font-mono tracking-tight">LAN-INV-2026-Q4-LKK</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-xs text-tertiary font-medium">Lagos State Tenancy &amp; Real Estate Regulatory Compliant</span>
+</div>
+<h1 class="font-headline text-3xl xl:text-4xl font-semibold tracking-tight text-on-surface">Levies, Invoicing &amp; Demand Notice Engine</h1>
+<p class="text-sm text-on-surface-variant max-w-3xl leading-relaxed">Automated recurring billing generation, statutory service charge schedules, and collections tracking across 248 units.</p>
+</div>
+<!-- Master Action Controls -->
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-semibold shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[17px] text-on-surface-variant group-hover:rotate-12 transition-transform">visibility</span>
+<span>Preview Next Billing Batch</span>
+</button>
+<button class="group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container text-tertiary hover:bg-secondary-container text-xs font-semibold shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[17px] text-tertiary">warning</span>
+<span>Issue Formal Demand Notice</span>
+</button>
+<button class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:opacity-95 text-on-primary text-xs font-bold shadow-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Run Scheduled Levy Generation</span>
+</button>
+</div>
+</div>
+<!-- Financial KPI Metrics (4 Bento Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-6">
+<!-- Card 1 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-5 shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-bold text-secondary uppercase tracking-wider">Total Active Billed (Q4)</span>
+<div class="font-headline text-2xl xl:text-3xl font-bold text-on-surface mt-1.5 tracking-tight">₦62,000,000.00</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-xs text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          248 units invoiced on 01 Oct 2026
+        </span>
+<span class="font-semibold text-primary">100% Invoiced</span>
+</div>
+<!-- Subtle Ambient Watermark -->
+<div class="absolute -right-3 -bottom-3 text-surface-container-highest/30 pointer-events-none select-none">
+<span class="material-symbols-outlined text-7xl">fact_check</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-5 shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-bold text-secondary uppercase tracking-wider">Collections Realized</span>
+<div class="font-headline text-2xl xl:text-3xl font-bold text-primary mt-1.5 tracking-tight">₦58,400,000.00</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="flex justify-between items-center text-xs mb-1.5">
+<span class="text-secondary font-medium">94.2% collected</span>
+<span class="text-[11px] font-bold text-primary uppercase">DVA Escrow Verified</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-700" style="width: 94.2%"></div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-5 shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-bold text-secondary uppercase tracking-wider">Current Outstanding Arrears</span>
+<div class="font-headline text-2xl xl:text-3xl font-bold text-error mt-1.5 tracking-tight">₦3,600,000.00</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]">pending_actions</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-xs">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+          5 properties pending resolution
+        </span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold text-[10px]">Action Required</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-5 shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-bold text-secondary uppercase tracking-wider">Delinquency Rate</span>
+<div class="font-headline text-2xl xl:text-3xl font-bold text-tertiary mt-1.5 tracking-tight">5.8%</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">speed</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-xs text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px]">trending_down</span>
+<span>Target: &lt; 8.0%</span>
+</div>
+<span class="text-[10px] font-semibold text-secondary px-2 py-0.5 rounded bg-surface-container">Lekki Corridor Leader</span>
+</div>
+</div>
+</div>
+<!-- Operational Generation & Batch Control Ribbon -->
+<div class="mt-6 rounded-2xl bg-surface-container p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5 shadow-sm">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Billing Schedule Filter</span>
+<div class="relative mt-1 inline-flex">
+<select class="appearance-none bg-surface-container-lowest text-xs font-semibold text-on-surface pl-3 pr-8 py-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary shadow-sm cursor-pointer">
+<option selected="">Q4 2026 Estate Service Charge (General Pool)</option>
+<option>Development Infrastructure Levy (Capital Fund)</option>
+<option>Generator Overhaul Surcharge (Utilities Reserves)</option>
+<option>Special Security Upgrade Assessment</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[17px]">expand_more</span>
+</div>
+</div>
+<div class="h-8 w-[1px] bg-surface-container-highest hidden sm:block"></div>
+<div class="flex items-center gap-3">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Cadence</span>
+<span class="text-xs font-bold text-on-surface mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">calendar_month</span> Quarterly Recurring
+          </span>
+</div>
+<span class="mt-3 px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase bg-primary-container text-on-primary-container">Engine Active</span>
+</div>
+<div class="h-8 w-[1px] bg-surface-container-highest hidden sm:block"></div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Next Automation Window</span>
+<span class="text-xs font-semibold text-on-surface mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">schedule</span>
+          Triggers 01 Jan 2027 (Q1 2027 Invoicing)
+        </span>
+</div>
+</div>
+<!-- Idempotent Simulation CTA -->
+<div class="flex items-center gap-2 self-end lg:self-center">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface text-on-surface text-xs font-semibold shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">play_circle</span>
+<span>Simulate Idempotent Batch Run</span>
+</button>
+<button class="w-9 h-9 rounded-xl bg-surface-container-lowest hover:bg-surface flex items-center justify-center text-on-surface-variant shadow-sm transition-colors" title="View Generation Automation Logs" type="button">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</button>
+</div>
+</div>
+<!-- Main Asymmetric Workspace: Register (60%) & Intelligence Hub (40%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+<!-- PANEL A: Live Property Invoice & Receivable Register (7 Cols ~ 58-60%) -->
+<div class="lg:col-span-7 bg-surface-container-low rounded-2xl p-5 shadow-sm space-y-4">
+<!-- Panel Header & Quick Filters -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-lg font-bold text-on-surface tracking-tight">Live Receivable Register</h2>
+<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-surface-container-highest text-on-surface-variant font-mono">248 Invoices</span>
+</div>
+<p class="text-xs text-secondary mt-0.5">Dual-entry sub-ledger transactions verified against CBN escrow node</p>
+</div>
+<div class="flex items-center gap-2">
+<!-- Live Status Filter Tabs -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container text-xs">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface font-semibold shadow-xs">All</button>
+<button class="px-2.5 py-1 rounded-lg text-secondary hover:text-on-surface font-medium transition-colors">Overdue</button>
+<button class="px-2.5 py-1 rounded-lg text-secondary hover:text-on-surface font-medium transition-colors">Grace</button>
+<button class="px-2.5 py-1 rounded-lg text-secondary hover:text-on-surface font-medium transition-colors">Settled</button>
+</div>
+</div>
+</div>
+<!-- Quick Search Bar -->
+<div class="flex items-center gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[17px]">search</span>
+<input class="w-full bg-surface-container-lowest pl-9 pr-4 py-2 text-xs text-on-surface placeholder:text-outline rounded-xl focus:outline-none focus:ring-1 focus:ring-primary shadow-xs" placeholder="Filter by Unit ID (e.g. Lotus 08), Resident name, or invoice token..." type="text"/>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container text-xs font-semibold text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Columns</span>
+</button>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto rounded-xl bg-surface-container-lowest shadow-xs">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="bg-surface-container/60 text-secondary font-bold text-[11px] tracking-wider uppercase">
+<th class="py-3 px-3.5">Unit &amp; Resident</th>
+<th class="py-3 px-2">Category</th>
+<th class="py-3 px-2">Due Date</th>
+<th class="py-3 px-2 text-right">Invoiced</th>
+<th class="py-3 px-2 text-right">Paid</th>
+<th class="py-3 px-2 text-right">Outstanding</th>
+<th class="py-3 px-2.5 text-center">Status</th>
+<th class="py-3 px-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-normal">
+<!-- Row 1: Fully Settled -->
+<tr class="hover:bg-surface/80 transition-colors group">
+<td class="py-3.5 px-3.5 font-medium">
+<div class="font-bold text-on-surface">Villa Lotus 12</div>
+<div class="text-[11px] text-secondary flex items-center gap-1">
+<span>Dr. Funke Adeyemi</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono text-[10px]">OWN-9104</span>
+</div>
+</td>
+<td class="py-3.5 px-2">
+<span class="text-[11px] font-medium text-on-surface-variant">Q4 Service Levy</span>
+</td>
+<td class="py-3.5 px-2 font-mono text-[11px] text-secondary">
+                15 Oct 2026
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium">
+                ₦750,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium text-primary">
+                ₦750,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-semibold text-secondary">
+                ₦0.00
+              </td>
+<td class="py-3.5 px-2.5 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary uppercase">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                  Fully Settled
+                </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors" title="View Invoice PDF">
+<span class="material-symbols-outlined text-[15px]">picture_as_pdf</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary hover:bg-primary/20 transition-colors" title="Send Receipt Copy">
+<span class="material-symbols-outlined text-[15px]">send</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Overdue 14 days (Mustapha Danjuma) -->
+<tr class="bg-error-container/20 hover:bg-error-container/30 transition-colors group">
+<td class="py-3.5 px-3.5 font-medium">
+<div class="font-bold text-on-surface flex items-center gap-1.5">
+<span>Villa Lotus 08</span>
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+</div>
+<div class="text-[11px] text-error font-semibold flex items-center gap-1">
+<span>Mustapha Danjuma</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono text-[10px]">Overdue 14d</span>
+</div>
+</td>
+<td class="py-3.5 px-2">
+<span class="text-[11px] font-medium text-on-surface-variant">Q4 Service Levy</span>
+</td>
+<td class="py-3.5 px-2 font-mono text-[11px] text-error font-semibold">
+                15 Oct 2026
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium">
+                ₦750,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium text-secondary">
+                ₦0.00
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-bold text-error">
+                ₦750,000
+              </td>
+<td class="py-3.5 px-2.5 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-error-container text-error uppercase">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                  Overdue
+                </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors" title="View Invoice PDF">
+<span class="material-symbols-outlined text-[15px]">picture_as_pdf</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary hover:bg-tertiary-container transition-colors" title="Send WhatsApp Demand Notice">
+<span class="material-symbols-outlined text-[15px]">chat</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors" title="Reconcile Offline Payment">
+<span class="material-symbols-outlined text-[15px]">receipt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Settled (Penthouse 02) -->
+<tr class="hover:bg-surface/80 transition-colors group">
+<td class="py-3.5 px-3.5 font-medium">
+<div class="font-bold text-on-surface">Penthouse 02</div>
+<div class="text-[11px] text-secondary flex items-center gap-1">
+<span>Engr. Balogun</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono text-[10px]">OWN-1042</span>
+</div>
+</td>
+<td class="py-3.5 px-2">
+<span class="text-[11px] font-medium text-on-surface-variant">Q4 Service Levy</span>
+</td>
+<td class="py-3.5 px-2 font-mono text-[11px] text-secondary">
+                15 Oct 2026
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium">
+                ₦1,150,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium text-primary">
+                ₦1,150,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-semibold text-secondary">
+                ₦0.00
+              </td>
+<td class="py-3.5 px-2.5 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary uppercase">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                  Fully Settled
+                </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors" title="View Invoice PDF">
+<span class="material-symbols-outlined text-[15px]">picture_as_pdf</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary hover:bg-primary/20 transition-colors" title="Send Receipt Copy">
+<span class="material-symbols-outlined text-[15px]">send</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Partially Paid -->
+<tr class="hover:bg-surface/80 transition-colors group">
+<td class="py-3.5 px-3.5 font-medium">
+<div class="font-bold text-on-surface">Cedar Court 04</div>
+<div class="text-[11px] text-secondary flex items-center gap-1">
+<span>Hajia Zainab Al-Hassan</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono text-[10px]">OWN-3118</span>
+</div>
+</td>
+<td class="py-3.5 px-2">
+<span class="text-[11px] font-medium text-on-surface-variant">Q4 Service Levy</span>
+</td>
+<td class="py-3.5 px-2 font-mono text-[11px] text-secondary">
+                15 Oct 2026
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium">
+                ₦650,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium text-tertiary">
+                ₦400,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-bold text-tertiary">
+                ₦250,000
+              </td>
+<td class="py-3.5 px-2.5 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container text-on-secondary-container uppercase">
+<span class="material-symbols-outlined text-[12px]">pie_chart</span>
+                  Partially Paid
+                </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors" title="View Invoice PDF">
+<span class="material-symbols-outlined text-[15px]">picture_as_pdf</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:bg-secondary-container transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined text-[15px]">chat</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors" title="Reconcile Remainder">
+<span class="material-symbols-outlined text-[15px]">receipt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Townhouse 11 (Settled) -->
+<tr class="hover:bg-surface/80 transition-colors group">
+<td class="py-3.5 px-3.5 font-medium">
+<div class="font-bold text-on-surface">Townhouse 11</div>
+<div class="text-[11px] text-secondary flex items-center gap-1">
+<span>Kester Monye</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono text-[10px]">OWN-5509</span>
+</div>
+</td>
+<td class="py-3.5 px-2">
+<span class="text-[11px] font-medium text-on-surface-variant">Q4 Service Levy</span>
+</td>
+<td class="py-3.5 px-2 font-mono text-[11px] text-secondary">
+                15 Oct 2026
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium">
+                ₦550,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium text-primary">
+                ₦550,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-semibold text-secondary">
+                ₦0.00
+              </td>
+<td class="py-3.5 px-2.5 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary uppercase">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                  Fully Settled
+                </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors" title="View Invoice PDF">
+<span class="material-symbols-outlined text-[15px]">picture_as_pdf</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary hover:bg-primary/20 transition-colors" title="Send Receipt Copy">
+<span class="material-symbols-outlined text-[15px]">send</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Pending Grace Period -->
+<tr class="hover:bg-surface/80 transition-colors group">
+<td class="py-3.5 px-3.5 font-medium">
+<div class="font-bold text-on-surface">Maisonette 07</div>
+<div class="text-[11px] text-secondary flex items-center gap-1">
+<span>Chief Adeleke Obi</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono text-[10px]">OWN-2490</span>
+</div>
+</td>
+<td class="py-3.5 px-2">
+<span class="text-[11px] font-medium text-on-surface-variant">Q4 Service Levy</span>
+</td>
+<td class="py-3.5 px-2 font-mono text-[11px] text-tertiary">
+                30 Oct 2026 (Grace)
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium">
+                ₦650,000
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-medium text-secondary">
+                ₦0.00
+              </td>
+<td class="py-3.5 px-2 text-right font-mono font-bold text-tertiary">
+                ₦650,000
+              </td>
+<td class="py-3.5 px-2.5 text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container text-tertiary uppercase">
+<span class="material-symbols-outlined text-[12px]">timelapse</span>
+                  Pending Grace
+                </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<div class="inline-flex items-center justify-end gap-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors" title="View Invoice PDF">
+<span class="material-symbols-outlined text-[15px]">picture_as_pdf</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-tertiary hover:bg-secondary-container transition-colors" title="Send Grace Reminder">
+<span class="material-symbols-outlined text-[15px]">chat</span>
+</button>
+<button class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors" title="Reconcile">
+<span class="material-symbols-outlined text-[15px]">receipt</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Ledger Cryptographic Checksum -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-secondary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[15px] text-primary">verified</span>
+<span class="font-mono text-[11px]">Audit Hash: 0x8F9a...2B0c • 248 of 248 records balanced</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="px-2 font-mono text-[11px] font-semibold text-on-surface">Page 1 of 42</span>
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- PANEL B: Intelligence Hub (Aging Bracket & Sanction Policy) (5 Cols ~ 40%) -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Aging Bracket Analysis Card -->
+<div class="rounded-2xl bg-surface-container-low p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">calendar_view_week</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-base text-on-surface leading-tight">Delinquency Aging Bracket</h3>
+<p class="text-[11px] text-secondary">Aging receivables breakdown of active ₦3.6M pool</p>
+</div>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary px-2 py-0.5 rounded bg-surface-container">Live Ledger</span>
+</div>
+<!-- Inline SVG Visualization: Horizontal Proportional Bar Chart -->
+<div class="space-y-3 pt-1">
+<!-- 0-30 Days -->
+<div class="space-y-1">
+<div class="flex justify-between items-center text-xs">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary-container"></span>
+                0 – 30 Days (Grace / First Stage)
+              </span>
+<span class="font-mono font-bold text-on-surface">₦2,100,000.00</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 58.3%"></div>
+</div>
+<div class="text-right text-[10px] text-secondary font-mono">58.3% of arrears • 3 resident units</div>
+</div>
+<!-- 31-60 Days -->
+<div class="space-y-1">
+<div class="flex justify-between items-center text-xs">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-error"></span>
+                31 – 60 Days (Demand Stage)
+              </span>
+<span class="font-mono font-bold text-error">₦1,500,000.00</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 41.7%"></div>
+</div>
+<div class="text-right text-[10px] text-secondary font-mono">41.7% of arrears • 2 resident units</div>
+</div>
+<!-- 61-90 Days -->
+<div class="space-y-1 opacity-70">
+<div class="flex justify-between items-center text-xs">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-outline-variant"></span>
+                61 – 90 Days (Legal Intervention)
+              </span>
+<span class="font-mono font-bold text-on-surface-variant">₦0.00</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-outline-variant rounded-full" style="width: 0%"></div>
+</div>
+<div class="text-right text-[10px] text-primary font-semibold">Zero Default • Healthy Cohort</div>
+</div>
+<!-- 90+ Days -->
+<div class="space-y-1 opacity-70">
+<div class="flex justify-between items-center text-xs">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-outline-variant"></span>
+                90+ Days (Statutory Escrow Forfeiture)
+              </span>
+<span class="font-mono font-bold text-on-surface-variant">₦0.00</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-outline-variant rounded-full" style="width: 0%"></div>
+</div>
+<div class="text-right text-[10px] text-primary font-semibold">Zero Default • Zero Bad Debt Written Off</div>
+</div>
+</div>
+<!-- Aging Sparkline Inline SVG -->
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div class="text-xs">
+<div class="font-bold text-on-surface">30-Day Recovery Velocity</div>
+<div class="text-[11px] text-secondary">Historical recovery rate sits at 99.1% within 45 days</div>
+</div>
+<!-- Sparkline under 1.5KB -->
+<svg class="w-28 h-8 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 100 24">
+<polyline points="0,20 18,17 36,19 54,12 72,14 90,6 100,4"></polyline>
+</svg>
+</div>
+</div>
+<!-- Statutory Sanction & Access Policy (Rules Engine) -->
+<div class="rounded-2xl bg-surface-container-low p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-base text-on-surface leading-tight">Statutory Sanction &amp; Access Policy</h3>
+<p class="text-[11px] text-secondary">Progressive automated enforcement rules engine</p>
+</div>
+</div>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-primary/10 text-primary uppercase">Active Gate Link</span>
+</div>
+<!-- Tiered Stepper Policy -->
+<div class="space-y-3 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-container-highest">
+<!-- Stage 1 -->
+<div class="relative pl-7 group">
+<div class="absolute left-1.5 top-1.5 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary text-[8px] font-bold">1</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-xs group-hover:bg-surface transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-bold text-xs text-on-surface">Day 15 Overdue • Gentle Dispatch</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-tertiary px-1.5 py-0.5 rounded bg-secondary-container">Soft Touch</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-snug">Automated WhatsApp payment link &amp; SMS reminder dispatched directly to homeowner and registered co-habitants.</p>
+<div class="mt-2 flex items-center gap-3 text-[10px] text-secondary font-mono">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-primary">check</span>Twilio / WhatsApp Live</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-primary">check</span>CBN DVA Gateway URL</span>
+</div>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="relative pl-7 group">
+<div class="absolute left-1.5 top-1.5 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-secondary text-on-secondary text-[8px] font-bold">2</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-xs group-hover:bg-surface transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-bold text-xs text-on-surface">Day 30 Overdue • 5% Surcharge</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary px-1.5 py-0.5 rounded bg-surface-container-high">Financial Penalty</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-snug">Formal Estate Executive Committee Demand Notice issued with automated statutory 5% administrative late penalty capitalized into ledger.</p>
+<div class="mt-2 flex items-center gap-3 text-[10px] text-secondary font-mono">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-primary">check</span>Registered Legal Mail</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px] text-primary">check</span>Ledger Recalculated</span>
+</div>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="relative pl-7 group">
+<div class="absolute left-1.5 top-1.5 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-error text-on-error text-[8px] font-bold">3</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-xs group-hover:bg-surface transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-bold text-xs text-error">Day 45 Overdue • Gate / ANPR Restriction</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-error px-1.5 py-0.5 rounded bg-error-container">Physical Sanction</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1 leading-snug">Estate Main Gate automated license plate reader (ANPR) and RFID barcode resident tags disabled. Entry transitioned to Manual Visitor Protocol.</p>
+<div class="mt-2 flex items-center gap-3 text-[10px] text-error font-mono">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">lock</span>Security Gatehouse Sync</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">security</span>Escort Verification</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Rule Management Action Bar -->
+<div class="pt-2 flex items-center justify-between border-t-0">
+<button class="text-xs font-semibold text-primary hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">settings_suggest</span>
+<span>Configure Sanction Thresholds</span>
+</button>
+<span class="text-[11px] font-mono text-secondary">Rules Engine: v3.11</span>
+</div>
+</div>
+<!-- Estate Visual Evidence Card -->
+<div class="relative overflow-hidden rounded-2xl bg-surface-container-low p-4 shadow-sm flex items-center gap-4">
+<div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Warm sunlight illuminating the manicured gardens, asphalt private roads, and perimeter security post of Palm Crest luxury residential estate in Lekki Phase 1, styled in warm earth tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCxpRHSqNMmoIV7yrH5aYKCthfjXbJ5VKX8-0QjkxyToqBVVvRL3MxM9_C4y_Zm-vh4ftA06xFcoGMCOjVL2SMFX2Vc-Zlmnmxy6jtRPEH5EE9FPDd31iLrj7kgWsRWn24jBxDepL71re0rQaH1dHOKXrR3RcxfVa_o9qS12ThbQkhW1B_EP1ORm9Ni1k1two5TfWiTURpsh1fkup9xgyH62Bd_q0QqwfDep3Bia2V"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 text-xs text-primary font-bold">
+<span class="material-symbols-outlined text-[16px]">local_florist</span>
+<span>Estate Facilities Upkeep</span>
+</div>
+<h4 class="font-headline font-semibold text-sm text-on-surface truncate mt-0.5">Palm Crest Lekki Ph 1 Common Grounds</h4>
+<p class="text-[11px] text-on-surface-variant line-clamp-2 mt-1">94.2% collection solvency directly funds 24/7 power dual-generators, water filtration, and Armed MOPOL security cordon.</p>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

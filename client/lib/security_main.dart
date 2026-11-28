@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'core/theme/estate_theme.dart';
+import 'core/design/terra_theme.dart';
 import 'features/onboarding/data/estate_application_repository.dart';
 import 'features/security/data/security_repository.dart';
-import 'features/security/presentation/security_gate_shell.dart';
+import 'features/security/presentation/terra_gate_terminal_page.dart';
 
 void main() {
   runApp(const ZvendEstateSecurityApp());
@@ -14,11 +14,11 @@ class ZvendEstateSecurityApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Estate Gate',
-    debugShowCheckedModeBanner: false,
-    theme: EstateTheme.light(),
-    home: SecurityGateShell(
-      repository: ApiSecurityRepository(EstateApplicationApiClient()),
-    ),
-  );
+        title: 'Terra Crest Gate',
+        debugShowCheckedModeBanner: false,
+        theme: TerraTheme.light(),
+        home: TerraGateTerminalPage(
+          repository: ApiSecurityRepository(EstateApplicationApiClient()),
+        ),
+      );
 }

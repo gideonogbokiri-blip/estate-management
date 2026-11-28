@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-container": "#c4a66a",
+          "surface-variant": "#e4e0d8",
+          "tertiary": "#705c30",
+          "surface-dim": "#dbd7cf",
+          "secondary-container": "#f0e8db",
+          "surface": "#faf6f0",
+          "on-primary": "#ffffff",
+          "secondary": "#6b6358",
+          "surface-tint": "#4a7c59",
+          "on-secondary-container": "#5e5548",
+          "primary-fixed": "#c8e8d0",
+          "outline": "#74796e",
+          "on-tertiary-container": "#554020",
+          "on-secondary-fixed-variant": "#4a4538",
+          "outline-variant": "#c4c8bc",
+          "tertiary-fixed-dim": "#dcc48e",
+          "error": "#b83230",
+          "surface-container-low": "#f5f1ea",
+          "inverse-on-surface": "#f5f0e8",
+          "inverse-primary": "#8ecf9e",
+          "on-background": "#2e3230",
+          "primary": "#4a7c59",
+          "on-tertiary-fixed": "#221a05",
+          "on-secondary": "#ffffff",
+          "on-tertiary-fixed-variant": "#554020",
+          "on-primary-container": "#d8f0de",
+          "surface-container": "#f0ece4",
+          "surface-container-highest": "#e4e0d8",
+          "error-container": "#ffdad8",
+          "surface-bright": "#faf6f0",
+          "on-primary-fixed": "#002110",
+          "surface-container-high": "#eae6de",
+          "surface-container-lowest": "#ffffff",
+          "secondary-fixed": "#f0e8db",
+          "background": "#faf6f0",
+          "on-primary-fixed-variant": "#2a6038",
+          "on-error-container": "#690005",
+          "on-surface-variant": "#4a4e4a",
+          "tertiary-fixed": "#f8e0a8",
+          "secondary-fixed-dim": "#d4ccbf",
+          "on-tertiary": "#ffffff",
+          "inverse-surface": "#2e3230",
+          "primary-container": "#78a886",
+          "on-secondary-fixed": "#1e1a13",
+          "on-error": "#ffffff",
+          "primary-fixed-dim": "#8ecf9e",
+          "on-surface": "#2e3230"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.5rem",
+          "lg": "1rem",
+          "xl": "1.5rem",
+          "full": "9999px"
+        },
+        "spacing": {},
+        "fontFamily": {
+          "headline": [
+            "Literata"
+          ],
+          "display": [
+            "Literata"
+          ],
+          "body": [
+            "Nunito Sans"
+          ],
+          "label": [
+            "Nunito Sans"
+          ]
+        },
+        "fontSize": {}
+      }
+    }
+  }</script></head><body class="bg-background font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between py-5 px-4 shadow-[0_1px_8px_rgba(46,50,48,0.05)]"><div class="flex flex-col gap-5"><div class="flex items-center gap-3 px-2"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline font-bold text-lg shadow-[0_4px_20px_rgba(46,50,48,0.08)]"><span class="material-symbols-outlined text-2xl">holiday_village</span></div><div class="flex flex-col min-w-0"><span class="font-headline font-semibold text-sm tracking-tight text-on-surface leading-tight truncate">Palm Crest Living</span><span class="text-[11px] font-medium tracking-wide text-secondary uppercase leading-none mt-0.5">LANCON Estate Ops</span></div></div><div class="bg-secondary-container/80 rounded-xl px-3 py-2.5 flex items-center justify-between transition-colors"><div class="flex items-center gap-2.5 min-w-0"><span class="material-symbols-outlined text-tertiary text-lg shrink-0">location_city</span><div class="min-w-0 flex flex-col"><span class="text-[10px] tracking-wider uppercase font-semibold text-tertiary leading-none">Active Estate</span><span class="text-xs font-semibold text-on-secondary-container truncate mt-0.5">Palm Crest · Lekki Ph 1</span></div></div><span class="material-symbols-outlined text-on-secondary-container text-base shrink-0">unfold_more</span></div><nav class="flex flex-col gap-1 overflow-y-auto max-h-[calc(100vh-270px)] pr-1" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(46,50,48,0.08)]"><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="overview" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">dashboard</span><span>Overview / Command</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="units-and-properties" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">apartment</span><span>Units &amp; Property Register</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="occupancy-and-approvals" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">how_to_reg</span><span>Occupancy &amp; Approvals</span></div><span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-tertiary-container text-on-tertiary-container">4</span></a><a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-xl transition-all bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(46,50,48,0.08)]" data-path="tenancy-and-escalations" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">assignment_late</span><span>Tenancy &amp; Escalations</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="treasury-and-finance" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">account_balance_wallet</span><span>Treasury &amp; Finance</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="security-and-gate-access" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">shield</span><span>Security &amp; Gate Access</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="maintenance-and-work-orders" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">build</span><span>Maintenance &amp; Orders</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="facilities-and-amenities" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">pool</span><span>Facilities &amp; Amenities</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="announcements-and-notices" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">campaign</span><span>Announcements &amp; Notices</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs" data-path="settings-and-staff-roles" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-lg">admin_panel_settings</span><span>Settings &amp; Staff Roles</span></div></a></nav></div><div class="pt-4 px-2 bg-surface-container rounded-xl flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 pb-3"><span class="material-symbols-outlined text-primary text-base">verified_user</span><div class="flex flex-col min-w-0"><span class="text-[11px] font-semibold text-on-surface truncate">LANCON Ops v2.4</span><span class="text-[10px] text-secondary truncate">Security Sync: Online</span></div></div><span class="h-2 w-2 rounded-full bg-primary shrink-0 mb-3"></span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 flex items-center justify-between px-8 gap-4"><div class="flex items-center gap-6"><div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container/70 text-on-secondary-container text-xs font-semibold"><span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span><span class="tracking-wide text-[11px]">LIVE TELEMETRY · 98.4% POWER YIELD</span></div><div class="hidden xl:flex items-center gap-1.5 text-xs text-secondary font-medium"><span class="material-symbols-outlined text-sm">schedule</span><span>WAT · Lagos</span></div></div><div class="flex items-center gap-4 flex-1 max-w-md"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg">search</span><input class="w-full bg-surface-container-low text-on-surface placeholder:text-secondary/70 text-xs rounded-xl pl-9 pr-4 py-2 focus:outline-none focus:bg-surface-container transition-all" placeholder="Search unit (e.g. Block C4), resident name, pass code..." type="text"/></div></div><div class="flex items-center gap-3 shrink-0"><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-error-container text-on-error-container text-xs font-bold hover:bg-error hover:text-on-error transition-colors"><span class="material-symbols-outlined text-base">fmd_bad</span><span>SOS</span></button><button class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-3 pl-2"><div class="hidden sm:flex flex-col text-right"><span class="text-xs font-semibold text-on-surface">Engr. Mustapha Aliyu</span><span class="text-[10px] text-secondary">General Manager</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-8 py-8 flex flex-col gap-8 max-w-[1600px] mx-auto w-full">
+<!-- Header Section with Breadcrumb & Operational State -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-secondary uppercase">
+<span class="hover:text-primary transition-colors cursor-pointer">Covenants &amp; Legal</span>
+<span class="text-secondary/50">/</span>
+<span class="text-tertiary">Statutory Tenancy Registry</span>
+<span class="text-secondary/50">/</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold tracking-normal uppercase">Lagos Tenancy Law 2011 Compliant</span>
+</div>
+<h1 class="font-headline text-3xl xl:text-4xl font-semibold tracking-tight text-on-surface leading-tight">
+          Tenancies, Lease Registry &amp; Escalations Console
+        </h1>
+<p class="text-sm text-secondary font-normal max-w-3xl leading-relaxed">
+          Comprehensive Tenancy Covenant Register, Auto-Escalation Engine &amp; Landlord Escrow Liaison. Manage statutory rent reviews, addendums, and automated yield dispatches across all active units.
+        </p>
+</div>
+<!-- Quick Action CTA Group -->
+<div class="flex items-center flex-wrap gap-2.5 shrink-0">
+<button class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-semibold transition-all shadow-sm">
+<span class="material-symbols-outlined text-base text-secondary">file_download</span>
+<span>Yield Report (CSV)</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-tertiary-container hover:bg-tertiary hover:text-on-tertiary text-on-tertiary-container text-xs font-semibold transition-all shadow-sm" id="batch-run-btn">
+<span class="material-symbols-outlined text-base">bolt</span>
+<span>Batch 5% Escalation Run</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-fixed text-xs font-bold transition-all shadow-sm">
+<span class="material-symbols-outlined text-base">add_circle</span>
+<span>Create Tenancy Contract</span>
+</button>
+</div>
+</div>
+<!-- Summary KPI Metrics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Total Active Leases</span>
+<span class="material-symbols-outlined text-primary text-xl">folder_shared</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-headline text-2xl font-semibold text-on-surface">182 Contracts</span>
+<div class="flex items-center gap-1.5 mt-1.5 text-[11px] text-primary font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+14 this quarter</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between transition-transform hover:-translate-y-0.5 relative overflow-hidden">
+<div class="absolute -right-2 -bottom-2 w-16 h-16 bg-error-container/40 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-error">Expiring &lt; 60 Days</span>
+<span class="material-symbols-outlined text-error text-xl">notification_important</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-headline text-2xl font-semibold text-on-surface">7 Leases</span>
+<span class="text-[11px] text-error font-semibold mt-1.5 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+            Action Required
+          </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Avg. Estate Rent</span>
+<span class="material-symbols-outlined text-tertiary text-xl">payments</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-headline text-2xl font-semibold text-on-surface">₦5,850,000</span>
+<span class="text-[11px] text-secondary font-medium mt-1.5">Per annum (Excl. SC)</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Escalation Rate</span>
+<span class="material-symbols-outlined text-primary text-xl">price_check</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-headline text-2xl font-semibold text-on-surface">94.8%</span>
+<span class="text-[11px] text-on-surface-variant font-medium mt-1.5">On 5% standard index</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Escrow Pipeline</span>
+<span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+</div>
+<div class="mt-4 flex flex-col">
+<span class="font-headline text-2xl font-semibold text-on-surface">₦142.5M</span>
+<span class="text-[11px] text-primary font-semibold mt-1.5">Annualized Escrow Cap</span>
+</div>
+</div>
+</div>
+<!-- Main Layout: 2 Columns (Primary Register & Policy/Escrow Drawer) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- Primary Tenancy Register Section (8 Cols) -->
+<div class="xl:col-span-8 flex flex-col gap-5">
+<!-- Controls & Filter Toolbar -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+<button class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold shrink-0 shadow-sm transition-all">
+              All Tenancies (182)
+            </button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-xs font-semibold shrink-0 transition-all flex items-center gap-1.5">
+<span>Ending Soon &lt; 60 Days</span>
+<span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-error-container text-on-error-container">7</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-xs font-semibold shrink-0 transition-all flex items-center gap-1.5">
+<span>Dispatched</span>
+<span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-tertiary-container text-on-tertiary-container">4</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-xs font-semibold shrink-0 transition-all">
+              Draft Addendums (3)
+            </button>
+<button class="px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-xs font-semibold shrink-0 transition-all">
+              Terminated / Expired
+            </button>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative flex-1 sm:w-48">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-secondary text-sm">tune</span>
+<select class="w-full bg-surface-container-low text-on-surface text-xs rounded-lg pl-7 pr-6 py-1.5 appearance-none focus:outline-none focus:bg-surface-container cursor-pointer font-medium">
+<option>Sort: Expiry Date (Asc)</option>
+<option>Sort: Rent Yield (High to Low)</option>
+<option>Sort: Tenant Surname (A-Z)</option>
+<option>Sort: Escalation Urgency</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-secondary text-xs pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Tenancy Cards Container -->
+<div class="flex flex-col gap-4">
+<!-- Row 1: Featured - Expiring Soon with Active Offer -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col gap-4">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary-container"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">apartment</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline text-lg font-semibold text-on-surface">Penthouse 02 · Block C</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[11px] font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                      Expiring in 42 Days
+                    </span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold">
+                      5% Offer Dispatched
+                    </span>
+</div>
+<div class="flex items-center gap-2 mt-1 text-xs text-on-surface-variant">
+<span class="font-semibold text-on-surface">Tenant: Engr. Babatunde Balogun</span>
+<span>·</span>
+<span>Landlord: Chief Adebayo Adeleke (Verified Sovereign Owner)</span>
+</div>
+</div>
+</div>
+<!-- Escalation Status Badge -->
+<div class="text-right shrink-0">
+<div class="font-headline text-lg font-bold text-on-surface">₦6,200,000 <span class="text-xs font-normal text-secondary font-body">/ yr</span></div>
+<div class="text-[11px] text-tertiary font-bold tracking-tight">Proposed: ₦6,510,000 (+5%)</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-lg bg-surface-container-low text-xs">
+<div>
+<span class="text-secondary text-[11px] block">Current Lease Covenant:</span>
+<span class="font-semibold text-on-surface">01 Jan 2026 – 31 Dec 2026</span>
+</div>
+<div>
+<span class="text-secondary text-[11px] block">Statutory Window:</span>
+<span class="font-semibold text-on-surface">Pending Counter-signature (15 Dec deadline)</span>
+</div>
+<div>
+<span class="text-secondary text-[11px] block">Liaison Officer:</span>
+<span class="font-semibold text-on-surface">Folake Coker, Legal Counsel</span>
+</div>
+</div>
+<!-- Action Toolbar for Row 1 -->
+<div class="flex items-center justify-between pt-1 flex-wrap gap-2">
+<div class="flex items-center gap-2 text-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-sm text-tertiary">history_toggle_off</span>
+<span>Notice sent via registered email &amp; resident portal 14 days ago</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span>View Addendum PDF</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">forward_to_inbox</span>
+<span>Resend Notification Alert</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:bg-primary-container hover:text-on-primary-fixed transition-colors flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span>
+<span>Manage Escrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 2: Owner-Occupier Tenancy Covenant -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col gap-4">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">cottage</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline text-lg font-semibold text-on-surface">Villa 04 · Lotus Walk</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">
+                      Owner-Occupier Covenant
+                    </span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-bold">
+                      Active · Permanent
+                    </span>
+</div>
+<div class="flex items-center gap-2 mt-1 text-xs text-on-surface-variant">
+<span class="font-semibold text-on-surface">Occupant: Dr. Funke Adeyemi</span>
+<span>·</span>
+<span>Title Deed: Registered Federal C of O (Direct Owner)</span>
+</div>
+</div>
+</div>
+<!-- Rent & SC display -->
+<div class="text-right shrink-0">
+<div class="font-headline text-lg font-bold text-on-surface">₦0 <span class="text-xs font-normal text-secondary font-body">Rent (Exempt)</span></div>
+<div class="text-[11px] text-primary font-bold">SC: ₦185,000 / qtr (Settled)</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-lg bg-surface-container-low text-xs">
+<div>
+<span class="text-secondary text-[11px] block">Tenure Basis:</span>
+<span class="font-semibold text-on-surface">Perpetual Estate By-Law Adherence</span>
+</div>
+<div>
+<span class="text-secondary text-[11px] block">Last Service Charge Audit:</span>
+<span class="font-semibold text-on-surface">Q4 2026 Cleared via Direct Debit</span>
+</div>
+<div>
+<span class="text-secondary text-[11px] block">Estate Voting Right:</span>
+<span class="font-semibold text-primary">Class A Landlord Full Suffrage</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 flex-wrap gap-2">
+<div class="flex items-center gap-2 text-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-sm text-primary">verified</span>
+<span>Statutory estate covenant signed during handover in 2023</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">contract</span>
+<span>View Covenant</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+<span>Financial Statement</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 3: Scheduled for Escalation Notice -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col gap-4">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-2xl">domain</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline text-lg font-semibold text-on-surface">Villa Lotus 08 · Zone B</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">
+                      84 Days Remaining
+                    </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface text-[11px] font-semibold">
+                      Notice Scheduled: 15 Dec
+                    </span>
+</div>
+<div class="flex items-center gap-2 mt-1 text-xs text-on-surface-variant">
+<span class="font-semibold text-on-surface">Tenant: Alhaji Mustapha Danjuma</span>
+<span>·</span>
+<span>Landlord: Palm Crest Holdings Ltd</span>
+</div>
+</div>
+</div>
+<!-- Rent Status -->
+<div class="text-right shrink-0">
+<div class="font-headline text-lg font-bold text-on-surface">₦7,500,000 <span class="text-xs font-normal text-secondary font-body">/ yr</span></div>
+<div class="text-[11px] text-secondary font-medium">Next Index: ₦7,875,000 (+5%)</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-lg bg-surface-container-low text-xs">
+<div>
+<span class="text-secondary text-[11px] block">Current Lease Term:</span>
+<span class="font-semibold text-on-surface">15 Feb 2026 – 14 Feb 2027</span>
+</div>
+<div>
+<span class="text-secondary text-[11px] block">Automated Dispatch Queue:</span>
+<span class="font-semibold text-on-surface">Scheduled for Engine Run (Batch Dec)</span>
+</div>
+<div>
+<span class="text-secondary text-[11px] block">Payment Reliability:</span>
+<span class="font-semibold text-primary">100% On-time (2 Consecutive Cycles)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 flex-wrap gap-2">
+<div class="flex items-center gap-2 text-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>System will trigger 60-day advisory addendum draft in 24 days</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">person</span>
+<span>Tenant Profile</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-tertiary text-on-tertiary text-xs font-semibold hover:bg-tertiary/90 transition-colors flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-sm">edit_document</span>
+<span>Prepare Escalation Draft</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 4: Escalation Accepted & Counter-signed -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col gap-4">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">home_work</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline text-lg font-semibold text-on-surface">Apartment 3B · Palm Crest South</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[11px] font-bold">
+                      Expiring in 28 Days
+                    </span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">done_all</span>
+                      Escalation Accepted &amp; Signed
+                    </span>
+</div>
+<div class="flex items-center gap-2 mt-1 text-xs text-on-surface-variant">
+<span class="font-semibold text-on-surface">Tenant: Mrs. Zainab Ahmed</span>
+<span>·</span>
+<span>Landlord: Rear Admiral (Rtd.) O. Martins</span>
+</div>
+</div>
+</div>
+<!-- Rent Status -->
+<div class="text-right shrink-0">
+<div class="font-headline text-lg font-bold text-on-surface">₦5,040,000 <span class="text-xs font-normal text-secondary font-body">/ yr renewal</span></div>
+<div class="text-[11px] text-primary font-semibold">Previous: ₦4,800,000 (Executed +5%)</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-lg bg-surface-container-low text-xs">
+<div>
+<span class="text-secondary text-[11px] block">New Term Commitment:</span>
+<span class="font-semibold text-on-surface">01 Jan 2027 – 31 Dec 2027</span>
+</div>
+<div>
+<span class="text-secondary text-[11px] block">Digital Execution:</span>
+<span class="font-semibold text-on-surface">DocuSign Certified ID: #PC-88942-LX</span>
+</div>
+<div>
+<span class="text-secondary text-[11px] block">Payment Gateway:</span>
+<span class="font-semibold text-primary">Paystack Virtual Dedicated Account</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 flex-wrap gap-2">
+<div class="flex items-center gap-2 text-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+<span>Both parties countersigned. Virtual account ready for remittance.</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">description</span>
+<span>View Executed Deed</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:bg-primary-container hover:text-on-primary-fixed transition-colors flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-sm">receipt</span>
+<span>Generate Paystack Invoice</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination & Bulk Summary Indicator -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between text-xs text-secondary">
+<div class="flex items-center gap-2">
+<span>Showing <span class="font-semibold text-on-surface">1 - 4</span> of 182 Tenancy Contracts</span>
+<span class="text-secondary/40">|</span>
+<span class="text-primary font-semibold">178 Normal standing</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors disabled:opacity-40">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-bold flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">3</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Panel: Legal Policy & Statutory Rules Console (4 Cols) -->
+<div class="xl:col-span-4 flex flex-col gap-6">
+<!-- Lagos Tenancy Law Policy Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-5 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-base">gavel</span>
+</div>
+<h2 class="font-headline text-base font-semibold text-on-surface">Lagos State Tenancy Law</h2>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded-full">Legal Rules</span>
+</div>
+<p class="text-xs text-secondary leading-relaxed">
+            The estate automatically enforces statutory rent increase restrictions under the Tenancy Law of Lagos State (2011) and Palm Crest Deed of Mutual Covenant.
+          </p>
+<div class="space-y-3.5">
+<div class="p-3.5 rounded-lg bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+                  Standard 5% Annual Index
+                </span>
+<span class="text-[10px] font-bold text-primary">Active</span>
+</div>
+<p class="text-[11px] text-secondary leading-normal">
+                Pre-agreed covenant rate. Any escalation above 5% requires individual landlord petition to Estate Governing Committee.
+              </p>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-sm">calendar_month</span>
+                  Statutory Notice Timelines
+                </span>
+<span class="text-[10px] font-bold text-tertiary">30-Day Min.</span>
+</div>
+<p class="text-[11px] text-secondary leading-normal">
+                Notices must be served minimum 30 days prior to lease anniversary. Auto-dispatches occur at 60 days to prevent dispute forfeiture.
+              </p>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-sm">lock_clock</span>
+                  Holding Over Penalties
+                </span>
+<span class="text-[10px] font-bold text-error">Strict</span>
+</div>
+<p class="text-[11px] text-secondary leading-normal">
+                Mesne profits accrue daily at 1.5x baseline rent upon expiration without executed covenant or written notice to quit.
+              </p>
+</div>
+</div>
+<div class="pt-2 border-t border-surface-container-high/60 flex items-center justify-between">
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#">
+<span>Review Estate Legal By-Laws</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+<span class="text-[10px] text-secondary">Updated Nov 2026</span>
+</div>
+</div>
+<!-- Paystack Virtual Escrow Settlement Liaison Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-base">account_tree</span>
+</div>
+<h2 class="font-headline text-base font-semibold text-on-surface">Escrow &amp; Split Liaison</h2>
+</div>
+<span class="flex items-center gap-1 text-[11px] font-semibold text-primary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              Live Escrow
+            </span>
+</div>
+<p class="text-xs text-secondary leading-relaxed">
+            All tenancy collections automatically route through Titan Bank / Paystack dedicated virtual DVA accounts with 24hr settlement splits.
+          </p>
+<!-- Escrow Distribution Blueprint -->
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs">
+<span class="font-semibold text-on-surface">Split Breakdown Rule #4-LANCON</span>
+<span class="text-[10px] font-bold text-secondary uppercase">Automated</span>
+</div>
+<!-- Custom Horizontal Split Bar (Inline Graphic) -->
+<div class="w-full h-3 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 85%" title="Landlord Principal: 85%"></div>
+<div class="h-full bg-tertiary-container" style="width: 10%" title="Facility Reserve: 10%"></div>
+<div class="h-full bg-secondary" style="width: 5%" title="Management Fee: 5%"></div>
+</div>
+<div class="flex items-center justify-between text-[11px] pt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+<span class="text-on-surface-variant">85% Landlord Direct</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-container shrink-0"></span>
+<span class="text-on-surface-variant">10% Sinking</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+<span class="text-on-surface-variant">5% Mgmt</span>
+</div>
+</div>
+</div>
+<!-- Quick Liaison Contacts -->
+<div class="flex flex-col gap-2.5">
+<span class="text-[11px] font-bold text-secondary uppercase tracking-wider">Designated Bank Accounts</span>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container text-xs">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Provost Trust Escrow Master</span>
+<span class="text-[10px] text-secondary">Titan Trust Bank · 0092837110</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-[10px] font-bold text-primary">Active</span>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base text-secondary">tune</span>
+<span>Configure Disbursement Schedules</span>
+</button>
+</div>
+<!-- Escalation Simulation Card -->
+<div class="bg-surface-container-high p-5 rounded-xl shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">calculate</span>
+<span class="font-headline text-sm font-semibold text-on-surface">Quick Yield Simulation</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<span class="text-xs text-secondary absolute left-3 top-1/2 -translate-y-1/2">₦</span>
+<input class="w-full bg-surface-container-lowest text-on-surface text-xs rounded-lg pl-7 pr-3 py-2 font-semibold focus:outline-none" id="sim-input" type="text" value="6,000,000"/>
+</div>
+<span class="text-xs text-secondary font-bold">+5% →</span>
+<div class="px-3 py-2 rounded-lg bg-primary-fixed text-on-primary-fixed text-xs font-bold" id="sim-output">
+              ₦6,300,000
+            </div>
+</div>
+<span class="text-[10px] text-secondary">Calculates standard statutory addendum amount per clause 12(a).</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript logic for simulation and batch actions -->
+<script>
+    (function() {
+      const simInput = document.getElementById('sim-input');
+      const simOutput = document.getElementById('sim-output');
+
+      if (simInput && simOutput) {
+        simInput.addEventListener('input', function(e) {
+          const raw = e.target.value.replace(/[^0-9]/g, '');
+          if (!raw) {
+            simOutput.textContent = '₦0';
+            return;
+          }
+          const num = parseInt(raw, 10);
+          const escalated = Math.round(num * 1.05);
+          simOutput.textContent = '₦' + escalated.toLocaleString('en-NG');
+        });
+      }
+
+      const batchBtn = document.getElementById('batch-run-btn');
+      if (batchBtn) {
+        batchBtn.addEventListener('click', function() {
+          const origText = batchBtn.innerHTML;
+          batchBtn.innerHTML = '<span class="material-symbols-outlined text-base animate-spin">refresh</span><span>Dispatching (7 units)...</span>';
+          batchBtn.disabled = true;
+          setTimeout(function() {
+            batchBtn.innerHTML = '<span class="material-symbols-outlined text-base">done</span><span>Dispatched Successfully!</span>';
+            setTimeout(function() {
+              batchBtn.innerHTML = origText;
+              batchBtn.disabled = false;
+            }, 2500);
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-error": "#ffffff", "surface-container-low": "#f5f1ea", "inverse-surface": "#2e3230", "on-surface-variant": "#4a4e4a", "on-tertiary-fixed-variant": "#554020", "tertiary-container": "#c4a66a", "on-secondary-container": "#5e5548", "inverse-on-surface": "#f5f0e8", "background": "#faf6f0", "inverse-primary": "#8ecf9e", "on-tertiary-fixed": "#221a05", "on-secondary": "#ffffff", "surface-container": "#f0ece4", "surface-container-highest": "#e4e0d8", "on-secondary-fixed": "#1e1a13", "on-tertiary": "#ffffff", "secondary": "#6b6358", "on-secondary-fixed-variant": "#4a4538", "on-tertiary-container": "#554020", "outline": "#74796e", "on-surface": "#2e3230", "surface-variant": "#e4e0d8", "on-error-container": "#690005", "on-primary-container": "#d8f0de", "tertiary-fixed-dim": "#dcc48e", "primary-fixed-dim": "#8ecf9e", "surface-container-lowest": "#ffffff", "surface-bright": "#faf6f0", "secondary-fixed-dim": "#d4ccbf", "primary-fixed": "#c8e8d0", "primary": "#4a7c59", "secondary-fixed": "#f0e8db", "tertiary": "#705c30", "surface-container-high": "#eae6de", "error-container": "#ffdad8", "secondary-container": "#f0e8db", "surface-tint": "#4a7c59", "on-background": "#2e3230", "surface-dim": "#dbd7cf", "primary-container": "#78a886", "error": "#b83230", "surface": "#faf6f0", "on-primary": "#ffffff", "outline-variant": "#c4c8bc", "tertiary-fixed": "#f8e0a8", "on-primary-fixed-variant": "#2a6038", "on-primary-fixed": "#002110" }, "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": [ "Literata" ], "display": [ "Literata" ], "body": [ "Nunito Sans" ], "label": [ "Nunito Sans" ] }, "fontSize": {} } } }</script></head><body class="bg-background font-body text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-50 flex flex-col justify-between py-6"><div class="flex flex-col"><div class="px-6 mb-8 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-[0_4px_20px_rgba(46,50,48,0.06)]"><span class="material-symbols-outlined text-2xl">domain</span></div><div class="flex flex-col"><span class="font-headline text-lg font-bold tracking-tight text-on-surface leading-tight">LANCON</span><span class="text-xs font-semibold text-primary uppercase tracking-wider">Super Admin</span></div></div><div class="px-6 mb-4"><div class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant/70">Platform Oversight</div></div><nav class="px-3 space-y-1.5 flex flex-col" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_2px_10px_rgba(46,50,48,0.04)]"><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="global-estates-oversight" href="#"><span class="material-symbols-outlined text-[20px]">travel_explore</span><span>Global Estates Oversight</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="onboarding-approvals" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span>Onboarding &amp; Approvals</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="commercial-plans-subscriptions" href="#"><span class="material-symbols-outlined text-[20px]">credit_card</span><span>Commercial Plans &amp; Subscriptions</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="platform-balances-adjustments" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Platform Balances &amp; Adjustments</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="audit-compliance-logs" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Audit &amp; Compliance Logs</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="system-security" href="#"><span class="material-symbols-outlined text-[20px]">shield</span><span>System Security</span></a></nav></div><div class="px-4 mt-6"><div class="bg-surface-container rounded-xl p-3.5 flex flex-col gap-2.5"><div class="flex items-center justify-between text-xs"><span class="text-on-surface-variant font-medium">Cluster Heartbeat</span><span class="flex items-center gap-1.5 text-primary font-semibold"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>Online</span></div><div class="text-[11px] leading-relaxed text-on-surface-variant">Neon PG Sync: nominal at 14ms latency.</div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(46,50,48,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-6"><div class="flex items-center gap-2.5 bg-surface-container-low px-3.5 py-1.5 rounded-lg text-xs"><span class="material-symbols-outlined text-primary text-[18px]">corporate_fare</span><span class="font-medium text-on-surface">All Registered Estates</span><span class="text-outline-variant">·</span><span class="text-on-surface-variant font-semibold">24 Active Estates</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">unfold_more</span></div><div class="hidden xl:flex items-center gap-2 text-xs bg-surface-container-low px-3 py-1.5 rounded-lg text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-medium text-on-surface">99.99% Core API Uptime</span><span class="text-outline-variant">·</span><span>Neon PG Cluster Sync</span></div></div><div class="flex items-center gap-4"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span><input class="w-64 bg-surface-container-low pl-9 pr-3.5 py-1.5 rounded-lg text-xs text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search telemetry, estates, audits..." type="text"/></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center gap-3 pl-2"><div class="flex flex-col text-right hidden sm:flex"><span class="text-xs font-semibold text-on-surface leading-tight">Super Administrator</span><span class="text-[11px] text-on-surface-variant">sa@testlancon.com</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-background w-full px-8 pb-16"><div class="flex flex-col w-full">
+<!-- Top Context Header & Financial Governance Indicator -->
+<div class="pt-6 pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+<div class="flex flex-col max-w-2xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xs uppercase tracking-widest font-semibold text-primary flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+          Financial Oversight &amp; Settlement Core
+        </span>
+<span class="text-xs text-outline-variant">/</span>
+<span class="text-xs font-mono text-on-surface-variant/80">LEDGER-TXN-V4</span>
+</div>
+<h1 class="font-headline text-3xl sm:text-4xl font-semibold tracking-tight text-on-surface leading-tight">
+        Platform Balances &amp; Audited Adjustment Ledger
+      </h1>
+<p class="text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed font-body">
+        Real-time double-entry clearing aggregates across federated estate trust accounts. Cryptographic immutability enforced under Nigerian NDPA 2023 financial mandates.
+      </p>
+</div>
+<!-- Statutory Compliance Notice Badge -->
+<div class="lg:max-w-md bg-surface-container rounded-xl p-4 shadow-sm flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-tertiary-container/30 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase tracking-wider text-tertiary">Statutory Immutability Guarantee</span>
+<p class="text-xs text-on-surface-variant leading-relaxed mt-0.5">
+          Staff-entered ledger adjustments post compensating double-entry journals; posted financial history is never deleted or rewritten (NDPA 2023 &amp; Nigerian Financial Regulations).
+        </p>
+</div>
+</div>
+</div>
+<!-- Metric Aggregate Bento Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<!-- Card 1: Clearing Balance -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Platform Clearing</span>
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance</span>
+</div>
+<div class="mt-4">
+<div class="font-headline text-2xl lg:text-3xl font-bold text-on-surface tracking-tight">
+          ₦48,250,000<span class="text-base text-on-surface-variant font-normal">.00</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1.5 text-xs text-primary font-medium">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>100% backed in escrow vaults</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-[11px] text-on-surface-variant">
+<span>Daily Net Settlement</span>
+<span class="font-mono font-medium text-on-surface">+₦4,380,200.00</span>
+</div>
+</div>
+<!-- Card 2: Disputed Suspense -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Disputed Suspense</span>
+<span class="w-2.5 h-2.5 rounded-full bg-primary/70"></span>
+</div>
+<div class="mt-4">
+<div class="font-headline text-2xl lg:text-3xl font-bold text-on-surface tracking-tight">
+          ₦0<span class="text-base text-on-surface-variant font-normal">.00</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1.5 text-xs text-primary font-medium">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Zero unresolved escalations</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-[11px] text-on-surface-variant">
+<span>Flagged Transactions</span>
+<span class="font-mono font-medium text-on-surface">0 Pending</span>
+</div>
+</div>
+<!-- Card 3: Scoped Estates -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Federated Estates</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">villa</span>
+</div>
+<div class="mt-4">
+<div class="font-headline text-2xl lg:text-3xl font-bold text-on-surface tracking-tight">
+          28 <span class="text-base text-on-surface-variant font-normal font-body">Estates Scoped</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">hub</span>
+<span>4 Regional clusters active</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-[11px] text-on-surface-variant">
+<span>Total Ledger Units</span>
+<span class="font-mono font-medium text-on-surface">3,492 Wallets</span>
+</div>
+</div>
+<!-- Card 4: Drift & Integrity Status -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Reconciliation Drift</span>
+<span class="material-symbols-outlined text-primary text-[20px]">done_all</span>
+</div>
+<div class="mt-4">
+<div class="font-headline text-2xl lg:text-3xl font-bold text-primary tracking-tight">
+          0.00 <span class="text-base text-on-surface font-normal font-body">Drift</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1.5 text-xs text-on-surface-variant font-medium">
+<span class="font-mono text-[11px] text-primary">SHA-256 sync valid</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-[11px] text-on-surface-variant">
+<span>Last Heartbeat Check</span>
+<span class="font-mono text-on-surface">18s ago (Neon-Cluster)</span>
+</div>
+</div>
+</div>
+<!-- Primary Workspace Split: Adjustment Console & Ledger Stream -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start mb-12">
+<!-- LEFT PANEL: Staff-entered Double-Entry Adjustment Console (5 Cols) -->
+<div class="xl:col-span-5 bg-surface-container-low rounded-xl p-6 shadow-sm flex flex-col">
+<div class="flex items-start justify-between pb-4">
+<div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-primary">Idempotent Mutation Console</span>
+<h2 class="font-headline text-xl font-semibold text-on-surface mt-1">Manual Ledger Adjustment</h2>
+</div>
+<span class="bg-surface-container-high text-on-surface text-[11px] font-mono px-2.5 py-1 rounded-md">
+          STRICT DOUBLE-ENTRY
+        </span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-6">
+        Execute counterbalancing journal adjustments directly against estate sub-accounts. Operations produce signed hash receipts appended to the system-wide audit DAG.
+      </p>
+<form class="space-y-4" id="adjustment-form" onsubmit="event.preventDefault(); handlePostAdjustment();">
+<!-- Target Estate Selector -->
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5">
+            Target Estate Scope
+          </label>
+<div class="relative">
+<select class="w-full bg-surface-container px-3.5 py-2.5 rounded-lg text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer" id="targetEstate">
+<option selected="" value="palm-crest">Palm Crest Residences (Lagos / Lekki)</option>
+<option value="meadow-gate">Meadow Gate Gardens (Abuja / Maitama)</option>
+<option value="cedar-grove">Cedar Grove Luxury Enclave (Port Harcourt)</option>
+<option value="royal-palms">Royal Palms Estate (Ibadan / Jericho)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">
+              expand_more
+            </span>
+</div>
+</div>
+<!-- Target Account / User -->
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5">
+            Target Account / Ledger Sub-Entity
+          </label>
+<div class="relative">
+<select class="w-full bg-surface-container px-3.5 py-2.5 rounded-lg text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer" id="targetAccount">
+<option selected="" value="usr-adeyemi">Dr. Funke Adeyemi · Villa Lotus 12 (RES-00921)</option>
+<option value="usr-adeleke">Chief Adeleke · Penthouse 4B (RES-00441)</option>
+<option value="usr-utility-meter">STS Bulk Sub-station Meter #440-109</option>
+<option value="usr-facility-hoa">Estate Common HOA Facility Escrow</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">
+              unfold_more
+            </span>
+</div>
+<div class="mt-1 flex items-center justify-between text-[11px] text-on-surface-variant">
+<span>Current Balance: <strong class="text-on-surface font-mono">₦142,500.00</strong></span>
+<span class="text-primary font-medium">Verified Active KYC</span>
+</div>
+</div>
+<!-- Direction Toggle & Amount Field (Grid) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5">
+              Adjustment Vector
+            </label>
+<div class="grid grid-cols-2 bg-surface-container p-1 rounded-lg">
+<button class="py-1.5 rounded-md text-xs font-bold transition-all bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1" id="btnCredit" onclick="setDirection('credit')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                Credit (+)
+              </button>
+<button class="py-1.5 rounded-md text-xs font-bold transition-all text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1" id="btnDebit" onclick="setDirection('debit')" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+                Debit (-)
+              </button>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5">
+              Amount (NGN)
+            </label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 text-sm font-bold text-on-surface-variant">₦</span>
+<input class="w-full bg-surface-container pl-8 pr-3.5 py-2.5 rounded-lg text-sm font-mono font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="adjustmentAmount" placeholder="0.00" type="text" value="25,000.00"/>
+</div>
+</div>
+</div>
+<!-- Adjustment Reason / Category -->
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1.5">
+            Operational Reason &amp; Category
+          </label>
+<div class="relative">
+<select class="w-full bg-surface-container px-3.5 py-2.5 rounded-lg text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer" id="adjustmentReason">
+<option selected="" value="meter_reversal">Disputed STS Meter Vending Reversal</option>
+<option value="compensating_credit">Compensating Credit (Service Interruption SLA)</option>
+<option value="admin_correction">Administrative Clearing Correction</option>
+<option value="chargeback_reconcile">Chargeback Settlement Reconciliation</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">
+              expand_more
+            </span>
+</div>
+</div>
+<!-- Ledger Balancing Mechanics Note -->
+<div class="p-3 bg-surface-container rounded-lg text-[11px] text-on-surface-variant leading-relaxed flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-mono font-medium text-on-surface">
+<span>Dr. Platform Escrow Clearing</span>
+<span id="previewDebit">₦25,000.00</span>
+</div>
+<div class="flex items-center justify-between font-mono font-medium text-on-surface">
+<span>Cr. Palm Crest · Dr. Funke Adeyemi</span>
+<span id="previewCredit">₦25,000.00</span>
+</div>
+<div class="pt-1 text-[10px] text-outline">Journal balancing invariant: Total Debits == Total Credits.</div>
+</div>
+<!-- Cryptographic Metadata & Session Stamp -->
+<div class="pt-2 space-y-2">
+<div class="flex items-center justify-between text-xs bg-surface-container/60 px-3 py-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">key</span>
+<span class="text-on-surface-variant font-medium">Idempotency Key:</span>
+</div>
+<span class="font-mono text-on-surface font-semibold tracking-wider text-[11px]" id="idempKey">IDEMP-2026-99418A</span>
+</div>
+<div class="flex items-center justify-between text-xs bg-surface-container/60 px-3 py-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">fingerprint</span>
+<span class="text-on-surface-variant font-medium">Session Signoff:</span>
+</div>
+<span class="font-mono text-on-surface text-[11px]">sa@testlancon.com [Super Admin]</span>
+</div>
+</div>
+<!-- Primary Action CTA -->
+<div class="pt-2">
+<button class="w-full bg-primary hover:bg-primary/95 text-on-primary py-3.5 px-4 rounded-xl font-bold text-sm shadow-[0_4px_20px_rgba(46,50,48,0.06)] transition-all flex items-center justify-center gap-2 group" type="submit">
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:rotate-12">history_edu</span>
+<span>Post Balanced Ledger Adjustment &amp; Append Audit Event</span>
+</button>
+</div>
+</form>
+</div>
+<!-- RIGHT PANEL: Live Visual Audit Stream & Ledger Table (7 Cols) -->
+<div class="xl:col-span-7 flex flex-col space-y-6">
+<!-- Visual Audit Telemetry Card -->
+<div class="bg-surface-container-low rounded-xl p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[26px]">account_tree</span>
+</div>
+<div>
+<div class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">SHA-256 Chain Verification</div>
+<div class="font-headline text-lg font-semibold text-on-surface mt-0.5">8,419 Validated Ledger Blocks</div>
+<div class="text-xs text-on-surface-variant">Zero breaks in transaction sequence chain.</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-lg bg-surface-container text-xs font-semibold text-on-surface hover:bg-surface-container-high transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+            Export Audit Pack
+          </button>
+<button class="p-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="refreshHashSync()" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+</button>
+</div>
+</div>
+<!-- Immutable Audit Ledger Table Container -->
+<div class="bg-surface-container-low rounded-xl shadow-sm overflow-hidden">
+<div class="p-5 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h3 class="font-headline text-lg font-semibold text-on-surface">Immutable Ledger Events</h3>
+<p class="text-xs text-on-surface-variant">Chronological trace of operator compensating entries.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-on-surface-variant font-medium">Filter:</span>
+<span class="bg-surface-container text-xs px-2.5 py-1 rounded-md font-medium text-on-surface">Compensating Entries</span>
+</div>
+</div>
+<!-- Ledger Entries Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-surface-container text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+<tr>
+<th class="py-3 px-4">Ref &amp; Timestamp</th>
+<th class="py-3 px-4">Estate &amp; Account</th>
+<th class="py-3 px-4">Type &amp; Reason</th>
+<th class="py-3 px-4 text-right">Amount</th>
+<th class="py-3 px-4">Operator</th>
+<th class="py-3 px-4">Audit Hash (SHA-256)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/40" id="ledger-table-body">
+<!-- Row 1: ADJ-8821 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-mono font-bold text-on-surface">ADJ-8821</div>
+<div class="text-[10px] text-on-surface-variant">Today, 14:22:04</div>
+</td>
+<td class="py-3.5 px-4 min-w-[160px]">
+<div class="font-semibold text-on-surface">Palm Crest Residences</div>
+<div class="text-[11px] text-on-surface-variant">Dr. Funke Adeyemi (Villa Lotus 12)</div>
+</td>
+<td class="py-3.5 px-4 min-w-[180px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-primary-container text-on-primary-container mb-1">
+                    Compensating Credit
+                  </span>
+<div class="text-[11px] text-on-surface-variant leading-snug">STS Meter vending timeout compensation</div>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<span class="font-mono font-bold text-primary text-sm">+₦10,000.00</span>
+<div class="text-[10px] text-on-surface-variant">Posted &amp; Balanced</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-medium text-on-surface">Super Admin (sa)</div>
+<div class="text-[10px] font-mono text-outline">Session Verified</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-mono text-[10px] text-on-surface-variant bg-surface-container px-2 py-1 rounded inline-block" title="9f8a32bc7190d4e...a341b">
+                    9f8a32bc...a341b
+                  </div>
+</td>
+</tr>
+<!-- Row 2: ADJ-8820 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-mono font-bold text-on-surface">ADJ-8820</div>
+<div class="text-[10px] text-on-surface-variant">Today, 11:05:19</div>
+</td>
+<td class="py-3.5 px-4 min-w-[160px]">
+<div class="font-semibold text-on-surface">Meadow Gate Gardens</div>
+<div class="text-[11px] text-on-surface-variant">Chief Adeleke (Penthouse 4B)</div>
+</td>
+<td class="py-3.5 px-4 min-w-[180px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-secondary-container text-on-secondary-container mb-1">
+                    Escrow Reconcile
+                  </span>
+<div class="text-[11px] text-on-surface-variant leading-snug">Escrow reconciliation adjustment</div>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<span class="font-mono font-bold text-on-surface text-sm">-₦35,000.00</span>
+<div class="text-[10px] text-on-surface-variant">Posted &amp; Balanced</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-medium text-on-surface">Super Admin (sa)</div>
+<div class="text-[10px] font-mono text-outline">Session Verified</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-mono text-[10px] text-on-surface-variant bg-surface-container px-2 py-1 rounded inline-block" title="e421cd77b312fe9...7902d">
+                    e421cd77...7902d
+                  </div>
+</td>
+</tr>
+<!-- Row 3: ADJ-8819 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-mono font-bold text-on-surface">ADJ-8819</div>
+<div class="text-[10px] text-on-surface-variant">Yesterday, 19:40:12</div>
+</td>
+<td class="py-3.5 px-4 min-w-[160px]">
+<div class="font-semibold text-on-surface">Cedar Grove Enclave</div>
+<div class="text-[11px] text-on-surface-variant">HOA Facility Escrow (MGT-001)</div>
+</td>
+<td class="py-3.5 px-4 min-w-[180px]">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-tertiary-container/30 text-on-tertiary-container mb-1">
+                    Fee Correction
+                  </span>
+<div class="text-[11px] text-on-surface-variant leading-snug">Clearing discrepancy counter-journal</div>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<span class="font-mono font-bold text-primary text-sm">+₦18,250.00</span>
+<div class="text-[10px] text-on-surface-variant">Posted &amp; Balanced</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-medium text-on-surface">System Auditor (sys)</div>
+<div class="text-[10px] font-mono text-outline">Automated Cron</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="font-mono text-[10px] text-on-surface-variant bg-surface-container px-2 py-1 rounded inline-block" title="61ad840f9227cc4...2b01c">
+                    61ad840f...2b01c
+                  </div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Ledger Footer Pagination / Scope Metadata -->
+<div class="p-4 bg-surface-container-high/30 flex items-center justify-between text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Displaying live buffer (last 3 of 8,419 cryptographically chained entries)</span>
+</div>
+<div class="font-mono text-[11px]">Sync latency: 14ms (Lekki / Neon Sync)</div>
+</div>
+</div>
+<!-- Inline Protocol Explainer Card -->
+<div class="bg-surface-container rounded-xl p-5 shadow-sm flex flex-col md:flex-row items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div class="text-xs text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface">Dual-Key Protocol Active:</strong> Adjustments exceeding ₦100,000.00 require secondary co-signature from Platform Chief Risk Officer. All modifications generate cryptographic nonces submitted to sovereign financial audit relays.
+        </div>
+</div>
+</div>
+</div>
+<!-- Notification Toast Container -->
+<div class="fixed bottom-6 right-8 bg-inverse-surface text-inverse-on-surface px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 transition-all duration-300 transform translate-y-24 opacity-0 z-50 pointer-events-none" id="toastNotification">
+<span class="material-symbols-outlined text-primary-fixed text-[22px]">check_circle</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold leading-tight" id="toastTitle">Balanced Ledger Adjustment Posted</span>
+<span class="text-[11px] text-inverse-on-surface/80" id="toastMessage">Compensating entry ADJ-8822 appended with hash.</span>
+</div>
+</div>
+<script>
+    let currentDirection = 'credit';
+
+    function setDirection(dir) {
+      currentDirection = dir;
+      const btnCredit = document.getElementById('btnCredit');
+      const btnDebit = document.getElementById('btnDebit');
+      const amtInput = document.getElementById('adjustmentAmount');
+      const previewDebit = document.getElementById('previewDebit');
+      const previewCredit = document.getElementById('previewCredit');
+      
+      const amt = amtInput.value.trim() || '0.00';
+
+      if (dir === 'credit') {
+        btnCredit.className = 'py-1.5 rounded-md text-xs font-bold transition-all bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1';
+        btnDebit.className = 'py-1.5 rounded-md text-xs font-bold transition-all text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1';
+        previewDebit.textContent = '₦' + amt;
+        previewCredit.textContent = '₦' + amt;
+      } else {
+        btnDebit.className = 'py-1.5 rounded-md text-xs font-bold transition-all bg-primary text-on-primary shadow-sm flex items-center justify-center gap-1';
+        btnCredit.className = 'py-1.5 rounded-md text-xs font-bold transition-all text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1';
+        previewDebit.textContent = '₦' + amt;
+        previewCredit.textContent = '₦' + amt;
+      }
+    }
+
+    function generateIdempKey() {
+      const hex = Math.random().toString(16).substring(2, 8).toUpperCase();
+      return 'IDEMP-2026-' + hex;
+    }
+
+    function handlePostAdjustment() {
+      const estateSelect = document.getElementById('targetEstate');
+      const estateText = estateSelect.options[estateSelect.selectedIndex].text.split(' (')[0];
+      const accountSelect = document.getElementById('targetAccount');
+      const accountText = accountSelect.options[accountSelect.selectedIndex].text;
+      const reasonSelect = document.getElementById('adjustmentReason');
+      const reasonText = reasonSelect.options[reasonSelect.selectedIndex].text;
+      const amount = document.getElementById('adjustmentAmount').value.trim() || '25,000.00';
+
+      const tbody = document.getElementById('ledger-table-body');
+      const nextAdjNum = 8822;
+
+      // New Row HTML
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-surface-container/50 transition-colors bg-primary-fixed/20';
+      
+      const isCredit = currentDirection === 'credit';
+      const sign = isCredit ? '+' : '-';
+      const amtColor = isCredit ? 'text-primary' : 'text-on-surface';
+      const badgeClass = isCredit ? 'bg-primary-container text-on-primary-container' : 'bg-secondary-container text-on-secondary-container';
+      const badgeText = isCredit ? 'Compensating Credit' : 'Compensating Debit';
+
+      tr.innerHTML = `
+        <td class="py-3.5 px-4 whitespace-nowrap">
+          <div class="font-mono font-bold text-on-surface">ADJ-${nextAdjNum}</div>
+          <div class="text-[10px] text-on-surface-variant">Just now</div>
+        </td>
+        <td class="py-3.5 px-4 min-w-[160px]">
+          <div class="font-semibold text-on-surface">${estateText}</div>
+          <div class="text-[11px] text-on-surface-variant">${accountText}</div>
+        </td>
+        <td class="py-3.5 px-4 min-w-[180px]">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold ${badgeClass} mb-1">
+            ${badgeText}
+          </span>
+          <div class="text-[11px] text-on-surface-variant leading-snug">${reasonText}</div>
+        </td>
+        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+          <span class="font-mono font-bold ${amtColor} text-sm">${sign}₦${amount}</span>
+          <div class="text-[10px] text-on-surface-variant">Posted &amp; Balanced</div>
+        </td>
+        <td class="py-3.5 px-4 whitespace-nowrap">
+          <div class="font-medium text-on-surface">Super Admin (sa)</div>
+          <div class="text-[10px] font-mono text-outline">Session Verified</div>
+        </td>
+        <td class="py-3.5 px-4 whitespace-nowrap">
+          <div class="font-mono text-[10px] text-on-surface-variant bg-surface-container px-2 py-1 rounded inline-block">
+            a7f01c89...bc10a
+          </div>
+        </td>
+      `;
+
+      tbody.insertBefore(tr, tbody.firstChild);
+
+      // Trigger Toast
+      showToast('Balanced Ledger Adjustment Posted', `Transaction ADJ-${nextAdjNum} appended with SHA-256 seal.`);
+
+      // Rotate Idempotency Key
+      document.getElementById('idempKey').textContent = generateIdempKey();
+    }
+
+    function showToast(title, msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = msg;
+      
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 4000);
+    }
+
+    function refreshHashSync() {
+      showToast('Telemetry Invariant Verified', 'All 8,419 blocks checked across federated nodes: 0 drift.');
+    }
+
+    // Dynamic amount updater
+    document.getElementById('adjustmentAmount').addEventListener('input', function(e) {
+      const val = e.target.value || '0.00';
+      document.getElementById('previewDebit').textContent = '₦' + val;
+      document.getElementById('previewCredit').textContent = '₦' + val;
+    });
+  </script>
+</div></main></div></body></html>
