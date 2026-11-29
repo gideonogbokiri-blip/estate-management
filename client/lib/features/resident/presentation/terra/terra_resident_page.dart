@@ -11,6 +11,7 @@ import 'terra_resident_tabs.dart';
 import 'terra_gateway_page.dart';
 import 'terra_visitor_pass_page.dart';
 import 'terra_utility_vending_page.dart';
+import 'terra_facility_booking_page.dart';
 import '../../../notifications/presentation/estate_notifications_page.dart';
 
 /// Resident home — matches the Terra Crest reference design.
@@ -382,7 +383,10 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                 title: 'Facility Booking',
                 subtitle: 'Sanctuary / Tennis',
                 badge: 'Reserve',
-                onTap: () => AppNavigation.push(context, servicePage('facilities')),
+                onTap: () => AppNavigation.push(
+                  context,
+                  TerraFacilityBookingPage(context: _serviceContext),
+                ),
               ),
               _essentialCard(
                 icon: Icons.build_outlined,

@@ -4,6 +4,7 @@ import '../../../core/theme/estate_theme.dart';
 import '../../../core/navigation/auth_redirect.dart';
 import '../data/estate_application_repository.dart';
 import 'estate_application_shell.dart';
+import 'terra_estate_onboarding_wizard.dart';
 
 class EstateApplicationGate extends StatefulWidget {
   const EstateApplicationGate({super.key, required this.repository});
@@ -108,10 +109,10 @@ class _EstateApplicationGateState extends State<EstateApplicationGate> {
     }
     final account = _account;
     if (account != null) {
-      return EstateApplicationShell(
+      return TerraEstateOnboardingWizard(
         key: ValueKey(account.id),
         repository: widget.repository,
-        onSignOut: _signOut,
+        onSignOut: () => _signOut(),
       );
     }
     return singleSignInRedirect();

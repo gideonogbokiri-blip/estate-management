@@ -8,6 +8,7 @@ import '../data/platform_application_repository.dart';
 import 'platform_admin_pages.dart';
 import 'platform_money_page.dart';
 import 'platform_plans_page.dart';
+import 'terra_approval_console_page.dart';
 
 class PlatformAdminShell extends StatefulWidget {
   const PlatformAdminShell({
@@ -145,6 +146,10 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
               selectedIcon: Icon(Icons.account_balance_wallet),
               label: Text('Balances'),
             ),
+            const NavigationRailDestination(
+              icon: Icon(Icons.gavel_outlined),
+              label: Text('Approval console'),
+            ),
           ],
         ),
         const VerticalDivider(width: 1, thickness: 1),
@@ -164,6 +169,20 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
                 )
               : _selectedNav == 4
               ? PlatformMoneyPage(repository: widget.repository)
+              : _selectedNav == 5
+              ? FutureBuilder<List<PlatformApplication>>(
+                  future: _applications,
+                  builder: (context, snapshot) {
+                    if (!snapshot.hasData) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    return TerraApprovalConsolePage(
+                      repository: widget.repository,
+                      applications: snapshot.requireData,
+                      onChanged: () async => _reload(),
+                    );
+                  },
+                )
               : FutureBuilder<List<PlatformApplication>>(
                   future: _applications,
                   builder: (context, snapshot) {

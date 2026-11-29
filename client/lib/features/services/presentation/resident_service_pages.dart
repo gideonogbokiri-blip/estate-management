@@ -7,6 +7,7 @@ import '../../../core/navigation/app_navigation.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../data/api.dart';
 import 'community_service_pages.dart';
+import '../../resident/presentation/terra/terra_identity_verification_page.dart';
 
 /// Everything a service page needs, passed explicitly instead of reached for
 /// through global/inherited state.
@@ -113,6 +114,18 @@ List<ResidentService> residentServices() => [
         description: 'Tell estate staff about an emergency or safety problem.',
         icon: Icons.warning_amber_outlined,
         open: (c) => EmergencyPage(serviceContext: c),
+      ),
+      ResidentService(
+        id: 'identity',
+        label: 'Identity verification',
+        description: 'Submit your KYC record and follow the estate review decision.',
+        icon: Icons.fingerprint_outlined,
+        open: (c) => TerraIdentityVerificationPage(
+          repository: c.repository,
+          estateId: c.estateId,
+          estateName: c.estateName,
+          displayName: 'Resident',
+        ),
       ),
       ResidentService(
         id: 'documents',

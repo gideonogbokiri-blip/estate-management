@@ -25,6 +25,7 @@ import 'terra_settings_page.dart';
 import 'terra_reports_page.dart';
 import 'terra_treasury_history_page.dart';
 import 'terra_treasury_page.dart';
+import 'terra_reconciliation_page.dart';
 import 'terra_operations_command_page.dart';
 import 'terra_security_personnel_page.dart';
 import '../ownership_review_api_page.dart';
@@ -157,6 +158,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
       const TerraNavItem(id: 'levies', icon: Icons.receipt_long_outlined, label: 'Levies', section: 'FINANCE'),
       const TerraNavItem(id: 'payouts', icon: Icons.payments_outlined, label: 'Payouts', section: 'FINANCE'),
       const TerraNavItem(id: 'expenses', icon: Icons.account_balance_wallet_outlined, label: 'Expenses', section: 'FINANCE'),
+      const TerraNavItem(id: 'reconciliation', icon: Icons.fact_check_outlined, label: 'Reconciliation', section: 'FINANCE'),
       const TerraNavItem(id: 'reports', icon: Icons.summarize_outlined, label: 'Reports', section: 'FINANCE'),
       const TerraNavItem(id: 'map', icon: Icons.map_outlined, label: 'Property map', section: 'ESTATE'),
       const TerraNavItem(id: 'facilities', icon: Icons.storefront_outlined, label: 'Facilities', section: 'ESTATE'),
@@ -206,6 +208,9 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
           repository: repository, estateId: estateId, estateName: estateName);
       case 'expenses':
         return TerraExpensesPage(
+          repository: repository, estateId: estateId, estateName: estateName);
+      case 'reconciliation':
+        return TerraReconciliationPage(
           repository: repository, estateId: estateId, estateName: estateName);
       case 'reports':
         return TerraReportsPage(

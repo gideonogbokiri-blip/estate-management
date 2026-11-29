@@ -34,3 +34,40 @@ An `ESTATE_CHAIRMAN` role was added as the distinct payout approver. The chairma
 ## Demo-data policy
 
 Per the user's decision: keep the simulated funding/payment flows working, but remove demo-only wording from the UI. No "DEMO MODE" badges, no `DEMO-…` voucher text, no "demo service" suffixes. Paystack activation remains the final step and is unchanged.
+
+## Stitch design-library screens (2026-11-29 batch)
+
+The expanded library at `stitch_real_estate_fintech_app/` was used as a UI guide for the following screens. Every figure and record is read from the live API; where the Stitch mockup showed a fabricated value (telemetry percentages, meter tokens, facility prices, QR tickets) the implementation either uses the real field or omits the claim rather than presenting invented data as fact.
+
+| Stitch design | Implemented screen | Route / location | Live data source |
+|---|---|---|---|
+| `gate_01_turnstile_terminal_qr_pin_scan` | `terra_gate_terminal_page.dart` | `/security/` | gates, visitors, check-in, incidents, patrol log |
+| `customer_dashboard_terra_crest_resident_profile` | `terra_resident_page.dart` | `/web/` | wallets, invoices, household, visitor passes |
+| `sign_in_auth_gateway` | `login.html` | `/login/` | auth + role-based destination routing |
+| `estate_overview_operations_command` | `terra_operations_command_page.dart` | Manager → Operations command | dashboard, treasury, reports, access requests, tenancies, rent schedule, maintenance, gate events |
+| `estate_treasury_sub_ledgers_overview` | `terra_treasury_page.dart` | Manager → Treasury | treasury summary, six history feeds, expense positions |
+| `bank_reconciliation_settlement_audits` | `terra_reconciliation_page.dart` | Manager → Reconciliation | wallet statement, settlement records, exceptions, audit log |
+| `landlord_portfolio_overview_yield` | `terra_yield_page.dart` | Landlord → Yield & portfolio | portfolio, rent summary, rent schedule, maintenance |
+| `generate_new_visitor_pass_incoming_guest` | `terra_visitor_pass_page.dart` | Resident Community Essentials → Visitor Pass | visitor properties, gates, pass issuance (credential shown once) |
+| `estate_services_utility_vending` | `terra_utility_vending_page.dart` | Resident Community Essentials → Power Vending | estate services, orders, wallet balance |
+| `facility_bookings_services` | `terra_facility_booking_page.dart` | Resident Community Essentials → Facility Booking | facilities, availability slots, booking requests |
+| `resident_kyc_identity_verification` | `terra_identity_verification_page.dart` | Resident Services → Identity verification | identity verification submissions and history |
+| `estate_onboarding_applications_approval_console` | `terra_approval_console_page.dart` | Platform → Approval console | application dossiers, documents, review decisions |
+| `estate_registration_onboarding_wizard` | `terra_estate_onboarding_wizard.dart` | `/onboarding/` | application draft, document vault, submission |
+
+### Notes on deliberate deviations
+
+- **Utility vending** has no STS/meter endpoint in the backend. The screen records an estate service request and shows the returned fulfilment reference; it never displays a fabricated token or claims a meter was credited.
+- **Facility bookings** show real capacity, duration, approval mode, policy version and available slots. No price breakdown is shown because facilities carry no price.
+- **Treasury sub-ledgers** are logical views over the single estate ledger (collections, outstanding, settlements, exceptions), not invented ring-fenced bank accounts.
+- **Reconciliation** compares the internal wallet statement with recorded settlement entries and the exception queue. No "zero drift" or certification claim is made.
+- **Login** no longer carries unverifiable certification wording; it identifies the workspace instead.
+- Utility and service orders may be fulfilled locally by the estate provider. They are presented as recorded requests with a reference, not as confirmed bank payments.
+
+### Navigation additions
+
+- Manager rail/drawer: **Operations command**, **Treasury**, **Reconciliation** (in addition to the existing sections).
+- Landlord rail/drawer: **Yield & portfolio**.
+- Resident Community Essentials: Visitor Pass, Power Vending, Facility Booking, Maintenance. Services tab now includes **Identity verification**.
+- Platform rail: **Approval console** alongside Applications, Estates, Plans, Platform team and Balances.
+
