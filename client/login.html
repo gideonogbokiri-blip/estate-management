@@ -3,142 +3,219 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0d3b30" />
-  <title>Estate Management | Welcome</title>
+  <meta name="theme-color" content="#4a7c59" />
+  <title>Terra Crest | Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,500;0,600;0,700;1,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      color-scheme: light;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #17231e;
-      --forest: #0d3b30;
-      --forest-2: #115644;
-      --muted: #6d7b74;
-      --line: #e2eae5;
+      --green: #4a7c59;
+      --green-deep: #35593f;
+      --cream: #faf6f0;
+      --warm: #efe6d9;
+      --amber: #705c30;
+      --ink: #2e322f;
+      --muted: #7b8079;
+      --line: #e5dccf;
+      --white: #fffdf9;
     }
     * { box-sizing: border-box; }
-    html, body { min-height: 100%; }
+    html, body { min-height: 100%; margin: 0; }
     body {
-      margin: 0;
+      font-family: 'Nunito Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 10% 0%, #ffffff 0, transparent 45%), var(--cream);
       min-height: 100vh;
-      background: radial-gradient(circle at 12% 12%, #155a47 0, transparent 38%),
-                  radial-gradient(circle at 92% 88%, #0a2f27 0, transparent 42%),
-                  var(--forest);
       display: grid;
       place-items: center;
-      padding: 32px 20px;
+      padding: 28px 18px 40px;
     }
-    .shell {
-      width: min(980px, 100%);
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      border-radius: 24px;
-      overflow: hidden;
-      background: white;
-      box-shadow: 0 30px 80px #03130f66;
+    .shell { width: min(460px, 100%); }
+    .brand { text-align: center; margin-bottom: 22px; }
+    .mark {
+      width: 66px; height: 66px; margin: 0 auto 16px;
+      border-radius: 50%; display: grid; place-items: center;
+      background: #dce9dd; color: var(--green);
+      box-shadow: 0 4px 20px rgba(46,50,48,.06);
     }
-    .visual {
-      position: relative;
-      min-height: 560px;
-      background-image: linear-gradient(180deg, #0d3b3099 0%, #0d3b3022 45%, #0d3b30dd 100%), url('family-background.jpg');
-      background-size: cover;
-      background-position: center 40%;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 34px;
+    .mark svg { width: 32px; height: 32px; }
+    .kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 2.4px;
+      color: var(--amber); text-transform: uppercase;
     }
-    .visual::after {
-      content: "";
-      position: absolute;
-      inset: auto -40% -45% auto;
-      width: 70%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: #17805b66;
-      pointer-events: none;
+    h1 {
+      font-family: 'Literata', Georgia, serif;
+      font-size: clamp(28px, 7vw, 38px); line-height: 1.15;
+      margin: 8px 0 2px; letter-spacing: -.8px;
     }
-    .brand { position: absolute; top: 28px; left: 30px; display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.2px; }
-    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #ffffff26; border: 1px solid #ffffff40; font-size: 18px; }
-    .visual h1 { position: relative; z-index: 1; margin: 0 0 10px; max-width: 380px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -1px; }
-    .visual p { position: relative; z-index: 1; margin: 0; max-width: 360px; color: #e8f2ed; font-size: 13px; line-height: 1.65; }
-    .panel { padding: 38px 38px 30px; display: flex; flex-direction: column; }
-    .panel-head h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.6px; }
-    .panel-head p { margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.6; }
-    .tabs { display: flex; gap: 4px; padding: 4px; background: #f2f6f3; border-radius: 12px; margin-bottom: 22px; }
-    .tab { flex: 1; padding: 10px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .tab[aria-selected="true"] { background: white; color: var(--forest); box-shadow: 0 2px 8px #0e503d1a; }
-    .choices { display: grid; gap: 8px; margin-bottom: 18px; }
-    .choice { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fbfdfb; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-    .choice:hover { border-color: #a9c7b5; }
-    .choice.selected { border-color: #258565; background: #edf6f0; box-shadow: 0 0 0 1px #258565 inset; }
-    .choice-icon { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 10px; background: #e4efe8; color: var(--forest); font-size: 16px; }
-    .choice-icon svg { width: 18px; height: 18px; display: block; }
-    .brand-mark svg { width: 19px; height: 19px; display: block; }
-    .choice strong { display: block; font-size: 13px; }
-    .choice small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    h1 em { color: var(--green); font-style: italic; }
+    .scene {
+      margin: 18px 0 22px; border-radius: 18px; overflow: hidden;
+      position: relative; min-height: 130px;
+      background: linear-gradient(180deg, rgba(74,124,89,.05), rgba(74,124,89,.35)),
+        url('family-background.jpg') center 42% / cover;
+    }
+    .badges { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 8px; }
+    .badge {
+      flex: 1; text-align: center; font-size: 11px; font-weight: 700;
+      padding: 9px 6px; border-radius: 12px;
+      background: rgba(255,253,249,.92); color: var(--green);
+      backdrop-filter: blur(6px);
+    }
+    .card {
+      background: var(--white); border-radius: 22px; padding: 26px 24px 22px;
+      box-shadow: 0 4px 20px rgba(46,50,48,.06);
+    }
+    .tabs {
+      display: flex; padding: 4px; background: var(--warm);
+      border-radius: 12px; margin-bottom: 22px;
+    }
+    .tab {
+      flex: 1; border: 0; border-radius: 9px; padding: 11px;
+      background: transparent; color: var(--muted);
+      font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .tab[aria-selected="true"] {
+      background: var(--white); color: var(--green);
+      box-shadow: 0 2px 8px rgba(46,50,48,.06);
+    }
     form { display: none; }
     form.active { display: block; }
-    label { display: block; margin: 0 0 6px; font-size: 12px; font-weight: 700; }
-    .field { width: 100%; padding: 12px 13px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 11px; font: inherit; font-size: 14px; background: #fbfdfb; }
-    .field:focus { outline: 2px solid #9ec9ae; border-color: #258565; background: white; }
-    .primary { width: 100%; padding: 13px; border: 0; border-radius: 11px; background: var(--forest); color: white; font: inherit; font-weight: 700; cursor: pointer; }
-    .primary:hover { background: var(--forest-2); }
-    .primary:disabled { opacity: 0.6; cursor: wait; }
-    .hint { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-    .error { margin-top: 12px; color: #a32c2c; font-size: 12px; min-height: 18px; }
-    .foot { margin-top: auto; padding-top: 22px; border-top: 1px solid #eef2ef; font-size: 11px; color: var(--muted); line-height: 1.6; }
-    a { color: var(--forest); font-weight: 600; }
-    @media (max-width: 760px) {
-      .shell { grid-template-columns: 1fr; }
-      .visual { min-height: 200px; padding: 22px; }
-      .visual h1 { font-size: 22px; }
-      .visual p { display: none; }
-      .panel { padding: 26px 22px; }
+    .mode-switches { display: flex; gap: 8px; margin-bottom: 18px; }
+    .mode {
+      flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 11px;
+      background: var(--cream); color: var(--muted); font: inherit;
+      font-size: 13px; font-weight: 700; cursor: pointer;
     }
+    .mode.active { border-color: var(--green); color: var(--green); background: #edf5ee; }
+    label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 800; margin: 0 0 7px;
+    }
+    label a, label .link { color: var(--green); font-weight: 700; font-size: 11px; text-decoration: none; }
+    .field {
+      width: 100%; padding: 14px 14px; margin-bottom: 18px;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: var(--cream); font: inherit; font-size: 14px; color: var(--ink);
+    }
+    .field:focus { outline: 3px solid rgba(74,124,89,.18); border-color: var(--green); }
+    .password-row { position: relative; }
+    .password-row .eye {
+      position: absolute; right: 12px; top: 12px; border: 0; background: transparent;
+      color: var(--muted); cursor: pointer; font-size: 16px;
+    }
+    .between { display: flex; align-items: center; justify-content: space-between; margin: -4px 0 18px; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .check input { accent-color: var(--green); width: 16px; height: 16px; }
+    .primary {
+      width: 100%; padding: 15px; border: 0; border-radius: 12px;
+      background: var(--green); color: #fff; font: inherit;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 20px rgba(46,50,48,.06);
+    }
+    .primary:hover { background: var(--green-deep); }
+    .primary:disabled { opacity: .6; cursor: wait; }
+    .divider {
+      text-align: center; font-size: 11px; color: var(--muted);
+      margin: 20px 0 14px; position: relative;
+    }
+    .divider::before, .divider::after {
+      content: ''; position: absolute; top: 50%; width: 28%; height: 1px; background: var(--line);
+    }
+    .divider::before { left: 0; } .divider::after { right: 0; }
+    .soft {
+      width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--warm); color: var(--amber); font: inherit;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .choices { display: grid; gap: 8px; margin: 4px 0 18px; }
+    .choice {
+      display: flex; align-items: flex-start; gap: 12px; width: 100%;
+      padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--cream); text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+    }
+    .choice.selected { border-color: var(--green); background: #edf5ee; }
+    .choice .ico {
+      width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px;
+      background: #dce9dd; color: var(--green); display: grid; place-items: center;
+    }
+    .choice strong { display: block; font-size: 13px; }
+    .choice small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; line-height: 1.45; }
+    .error { color: #a33; font-size: 12px; min-height: 18px; margin-top: 12px; text-align: center; }
+    .foot { text-align: center; margin-top: 22px; font-size: 11px; color: var(--muted); line-height: 1.65; }
+    .foot strong { color: var(--green); }
+    .join-strip {
+      margin-top: 16px; padding: 14px; border-radius: 14px;
+      background: var(--warm); text-align: center; font-size: 12px; color: var(--muted);
+    }
+    .join-strip button {
+      display: block; width: 100%; margin-top: 10px; padding: 12px;
+      border: 0; border-radius: 12px; background: var(--white);
+      color: var(--green); font: inherit; font-weight: 800; cursor: pointer;
+    }
+    @media (max-width: 480px) { .card { padding: 22px 18px 18px; } }
   </style>
 </head>
 <body>
   <main class="shell">
-    <section class="visual">
-      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg></span> Estate Management</div>
-      <h1>A better way to live in your estate.</h1>
-      <p>Manage your home, services, visitors and community in one connected place — built for estates, residents, landlords and the teams who run them.</p>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head">
-        <h2 id="heading">Welcome back</h2>
-        <p id="subheading">Sign in to open your estate workspace.</p>
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12Z"/><path d="M12 21C12 14 9 9 4 7c1 7 4 11 8 14Z"/><path d="M12 21v-6"/>
+        </svg>
       </div>
+      <div class="kicker">Lancon Palm Crest</div>
+      <h1>Smarter Estates.<br><em>Better Living.</em></h1>
+    </div>
 
+    <div class="scene" aria-hidden="true">
+      <div class="badges">
+        <div class="badge">Eco-Smart Haven</div>
+        <div class="badge">Verified Residences</div>
+      </div>
+    </div>
+
+    <section class="card">
       <div class="tabs" role="tablist">
         <button class="tab" id="tab-signin" role="tab" aria-selected="true" type="button">Sign in</button>
         <button class="tab" id="tab-create" role="tab" aria-selected="false" type="button">Create account</button>
       </div>
 
       <form id="signin-form" class="active">
-        <label for="email">Email address</label>
+        <div class="mode-switches" role="group" aria-label="Sign in method">
+          <button class="mode active" type="button">Email</button>
+          <button class="mode" type="button" disabled title="Phone sign-in is not enabled yet">Phone</button>
+        </div>
+        <label for="email">Registered email <span>Resident or Staff</span></label>
         <input class="field" id="email" name="email" type="email" autocomplete="username" required placeholder="you@example.test" />
-        <label for="password">Password</label>
-        <input class="field" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password" />
-        <button class="primary" id="signin-button" type="submit">Sign in</button>
-        <p class="hint"><a href="/recover/">Forgot your password?</a> · Managers, landlords, residents, security staff and platform admins all use this page.</p>
+        <label for="password">Gate passkey / password <a href="/recover/">Forgot code?</a></label>
+        <div class="password-row">
+          <input class="field" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your passkey" />
+          <button class="eye" id="toggle-password" type="button" aria-label="Show password">◉</button>
+        </div>
+        <div class="between">
+          <label class="check"><input type="checkbox" id="keep-active" checked /> Keep estate active</label>
+          <a class="link" href="/recover/">Recover account</a>
+        </div>
+        <button class="primary" id="signin-button" type="submit">Sign In to Your Estate →</button>
+        <div class="divider">or seamless access</div>
+        <button class="soft" type="button" disabled title="Biometric sign-in requires device enrollment">Sign In with Face ID / Fingerprint</button>
       </form>
 
       <form id="create-form">
-        <label id="intent-label">I want to…</label>
-        <div class="choices" id="intent" role="radiogroup" aria-labelledby="intent-label">
+        <div class="choices" id="intent" role="radiogroup" aria-label="Account intent">
           <button class="choice selected" type="button" role="radio" aria-checked="true" data-intent="estate">
-            <span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/><path d="M10.5 21v-4h3v4"/></svg></span>
-            <span><strong>Create an estate</strong><small>Register an estate and invite its first administrator.</small></span>
+            <span class="ico">▣</span>
+            <span><strong>Create an estate</strong><small>Register your estate and invite its first administrator.</small></span>
           </button>
           <button class="choice" type="button" role="radio" aria-checked="false" data-intent="tenant">
-            <span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 14.2c2.9-.3 5 1.7 5 4.3"/></svg></span>
+            <span class="ico">♟</span>
             <span><strong>Create as tenant</strong><small>Find your estate, request access and manage your home.</small></span>
           </button>
           <button class="choice" type="button" role="radio" aria-checked="false" data-intent="landlord">
-            <span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
+            <span class="ico">⌂</span>
             <span><strong>Create as landlord</strong><small>Track property ownership, tenancy and rent.</small></span>
           </button>
         </div>
@@ -146,17 +223,25 @@
         <input class="field" id="new-name" type="text" autocomplete="name" required minlength="2" maxlength="200" placeholder="Your name" />
         <label for="new-email">Email address</label>
         <input class="field" id="new-email" type="email" autocomplete="username" required placeholder="you@example.test" />
-        <label for="new-password">Password</label>
-        <input class="field" id="new-password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="At least 12 characters" />
+        <label for="new-password">Password <span>At least 12 characters</span></label>
+        <input class="field" id="new-password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" />
         <label for="new-password-confirm">Confirm password</label>
-        <input class="field" id="new-password-confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Repeat your password" />
+        <input class="field" id="new-password-confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128" />
         <button class="primary" id="create-button" type="submit">Create account</button>
-        <p class="hint" id="create-hint">You will complete the estate application next.</p>
+        <p class="hint" id="create-hint"></p>
       </form>
 
       <div class="error" id="error" role="alert"></div>
-      <div class="foot"><a href="/">Back to project hub</a></div>
+      <div class="join-strip">
+        New to Terra Crest or LANCON?
+        <button type="button" id="join-button">Create Account / Join Estate</button>
+      </div>
     </section>
+
+    <div class="foot">
+      <strong>NDPA 2023 CERTIFIED · CBN ESCROW GUARDED</strong><br />
+      LANCON Integrated Facility Services &amp; Smart Gateway. End-to-end telemetry encryption.
+    </div>
   </main>
 
   <script>
@@ -172,19 +257,16 @@
     const intents = {
       estate: {
         heading: 'Create an estate',
-        subheading: 'Register your estate and become its first administrator.',
         hint: 'You will complete the estate application next: name, address, homes and initial administrator.',
         path: '/onboarding/',
       },
       tenant: {
         heading: 'Create as tenant',
-        subheading: 'Find your estate and manage your home and services.',
         hint: 'After creating your account you will find your estate and request access. An estate administrator approves the request.',
         path: '/join-estate/',
       },
       landlord: {
         heading: 'Create as landlord',
-        subheading: 'Track your properties, tenancies and rent.',
         hint: 'An estate administrator must verify your ownership before your properties appear in the landlord portfolio.',
         path: '/landlord-live/',
       },
@@ -197,19 +279,12 @@
       createForm.classList.toggle('active', !isSignIn);
       document.getElementById('tab-signin').setAttribute('aria-selected', String(isSignIn));
       document.getElementById('tab-create').setAttribute('aria-selected', String(!isSignIn));
-      if (isSignIn) {
-        document.getElementById('heading').textContent = 'Welcome back';
-        document.getElementById('subheading').textContent = 'Sign in to open your estate workspace.';
-      } else {
-        applyIntent();
-      }
+      if (!isSignIn) applyIntent();
       errorBox.textContent = '';
     }
 
     function applyIntent() {
       const plan = intents[selectedIntent];
-      document.getElementById('heading').textContent = plan.heading;
-      document.getElementById('subheading').textContent = plan.subheading;
       document.getElementById('create-hint').textContent = plan.hint;
       document.getElementById('create-button').textContent =
         selectedIntent === 'estate' ? 'Create account & start estate application' : 'Create account';
@@ -228,6 +303,13 @@
     }
     document.getElementById('tab-signin').addEventListener('click', () => showTab('signin'));
     document.getElementById('tab-create').addEventListener('click', () => showTab('create'));
+    document.getElementById('join-button').addEventListener('click', () => showTab('create'));
+    document.getElementById('toggle-password').addEventListener('click', (event) => {
+      const input = document.getElementById('password');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      event.currentTarget.textContent = show ? '◌' : '◉';
+    });
     if (new URLSearchParams(window.location.search).get('tab') === 'create') showTab('create');
 
     async function get(path, token) {
@@ -257,10 +339,8 @@
       if (!response.ok) throw new Error(session.message || 'Sign in failed.');
       const token = session.accessToken;
       if (!token) throw new Error('The service did not return a session.');
-
       localStorage.setItem('estate_shared_accessToken', token);
       localStorage.setItem('estate_shared_refreshToken', session.refreshToken || '');
-
       const estates = await get('/estate/estates/mine', token);
       const estateRoles = (estates.body.items || [])
         .flatMap((item) => item.roles || [])
