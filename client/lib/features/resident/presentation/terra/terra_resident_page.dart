@@ -9,6 +9,8 @@ import '../../../../data/api.dart';
 import '../../../services/presentation/resident_service_pages.dart';
 import 'terra_resident_tabs.dart';
 import 'terra_gateway_page.dart';
+import 'terra_visitor_pass_page.dart';
+import 'terra_utility_vending_page.dart';
 import '../../../notifications/presentation/estate_notifications_page.dart';
 
 /// Resident home — matches the Terra Crest reference design.
@@ -88,6 +90,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
   }
 
   String get _estateName => _memberships.firstOrNull?.name ?? 'Terra Crest';
+  String get _estateId => _memberships.firstOrNull?.id ?? '';
   String get _displayName => _account?.displayName ?? 'Resident';
   String get _propertyCode => _properties.firstOrNull?.code ?? 'A-104';
   String get _propertyName =>
@@ -331,7 +334,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
           TerraSectionTitle(
             title: 'Community Essentials',
             trailing: TextButton(
-              onPressed: () => setState(() => _tab = 2),
+              onPressed: () => setState(() => _tab = 1),
               child: const Text('Customise',
                   style: TextStyle(color: TerraColors.forest, fontSize: 11)),
             ),
@@ -349,15 +352,30 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                 icon: Icons.qr_code_2_outlined,
                 title: 'Visitor Pass',
                 subtitle: 'Gate QR & PIN',
-                badge: '1 Incoming',
-                onTap: () => AppNavigation.push(context, servicePage('gate-pass')),
+                badge: '${_passes.length}',
+                onTap: () => AppNavigation.push(
+                  context,
+                  TerraVisitorPassPage(
+                    repository: widget.repository,
+                    estateId: _estateId,
+                    estateName: _estateName,
+                    hostName: _displayName,
+                  ),
+                ),
               ),
               _essentialCard(
                 icon: Icons.bolt_outlined,
                 title: 'Power Vending',
                 subtitle: 'Meter STS-0491',
-                badge: '74.2 kWh',
-                onTap: () => AppNavigation.push(context, servicePage('electricity')),
+                badge: 'Vending',
+                onTap: () => AppNavigation.push(
+                  context,
+                  TerraUtilityVendingPage(
+                    repository: widget.repository,
+                    estateId: _estateId,
+                    estateName: _estateName,
+                  ),
+                ),
               ),
               _essentialCard(
                 icon: Icons.calendar_month_outlined,

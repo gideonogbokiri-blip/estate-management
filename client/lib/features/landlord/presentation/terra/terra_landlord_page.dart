@@ -10,6 +10,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../notifications/presentation/estate_notifications_page.dart';
 import '../../../onboarding/data/estate_application_repository.dart';
 import '../landlord_service_pages.dart';
+import 'terra_yield_page.dart';
 
 /// Property owner home in the Terra Crest visual language.
 class TerraLandlordPage extends StatefulWidget {
@@ -154,6 +155,7 @@ class _TerraLandlordPageState extends State<TerraLandlordPage> {
 
   List<TerraNavItem> _navigationItems() => [
         const TerraNavItem(id: 'home', icon: Icons.home_outlined, label: 'Overview', section: 'WORKSPACE'),
+        const TerraNavItem(id: 'yield', icon: Icons.trending_up_outlined, label: 'Yield & portfolio', section: 'WORKSPACE'),
         ...landlordServices().map(
           (service) => TerraNavItem(
             id: service.id,
@@ -344,7 +346,14 @@ class _TerraLandlordPageState extends State<TerraLandlordPage> {
                       child: Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 1320),
-                          child: _section == 'home'
+                          child: _section == 'yield'
+                              ? TerraYieldPage(
+                                  repository: widget.repository,
+                                  estateId: _estateId,
+                                  estateName: _estateName,
+                                  onNavigate: _selectSection,
+                                )
+                              : _section == 'home'
                               ? twoColumns
                                   ? Row(
                                       crossAxisAlignment:

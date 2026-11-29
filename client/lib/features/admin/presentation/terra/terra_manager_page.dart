@@ -24,6 +24,8 @@ import 'terra_staff_page.dart';
 import 'terra_settings_page.dart';
 import 'terra_reports_page.dart';
 import 'terra_treasury_history_page.dart';
+import 'terra_treasury_page.dart';
+import 'terra_operations_command_page.dart';
 import 'terra_security_personnel_page.dart';
 import '../ownership_review_api_page.dart';
 
@@ -145,11 +147,13 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
     final pending = (_report['invoices'] as Map? ?? const {})['issued'] ?? '0';
     return [
       const TerraNavItem(id: 'home', icon: Icons.home_outlined, label: 'Overview', section: 'WORKSPACE'),
+      const TerraNavItem(id: 'command', icon: Icons.dashboard_outlined, label: 'Operations command', section: 'WORKSPACE'),
       TerraNavItem(id: 'residents', icon: Icons.people_outline, label: 'Residents', section: 'WORKSPACE'),
       TerraNavItem(id: 'approvals', icon: Icons.how_to_reg_outlined, label: 'Approvals', section: 'WORKSPACE', badge: '$pending'),
       const TerraNavItem(id: 'ownership', icon: Icons.domain_outlined, label: 'Ownership', section: 'PEOPLE'),
       const TerraNavItem(id: 'tenancies', icon: Icons.home_outlined, label: 'Tenancies', section: 'PEOPLE'),
       const TerraNavItem(id: 'household', icon: Icons.family_restroom_outlined, label: 'Household', section: 'PEOPLE'),
+      const TerraNavItem(id: 'treasury', icon: Icons.account_balance_outlined, label: 'Treasury', section: 'FINANCE'),
       const TerraNavItem(id: 'levies', icon: Icons.receipt_long_outlined, label: 'Levies', section: 'FINANCE'),
       const TerraNavItem(id: 'payouts', icon: Icons.payments_outlined, label: 'Payouts', section: 'FINANCE'),
       const TerraNavItem(id: 'expenses', icon: Icons.account_balance_wallet_outlined, label: 'Expenses', section: 'FINANCE'),
@@ -169,6 +173,19 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
     final estateId = _estateId;
     final estateName = _estateName;
     switch (_section) {
+      case 'command':
+        return TerraOperationsCommandPage(
+          repository: repository,
+          estateId: estateId,
+          estateName: estateName,
+          onNavigate: _selectSection,
+        );
+      case 'treasury':
+        return TerraTreasuryPage(
+          repository: repository,
+          estateId: estateId,
+          estateName: estateName,
+        );
       case 'residents':
         return TerraResidentsPage(
           repository: repository, estateId: estateId, estateName: estateName);
