@@ -110,12 +110,17 @@ class _TerraEstateOnboardingWizardState
     setState(() => _loading = true);
     try {
       final account = await widget.repository.restoreSession();
-      if (account == null && mounted) {
-        goToSingleSignIn();
+      if (account == null) {
+        if (mounted) goToSingleSignIn();
         return;
       }
       _draft = await widget.repository.loadMyDraft();
       _documents = await widget.repository.loadMyApplicationDocuments();
+      // Prefill contact details from the signed-in account.
+      _contactName.text = _contactName.text.isEmpty
+          ? account.displayName
+          : _contactName.text;
+      _email.text = _email.text.isEmpty ? account.email : _email.text;
       final draft = _draft;
       if (draft != null) {
         _name.text = draft.proposedName;
@@ -188,7 +193,25 @@ class _TerraEstateOnboardingWizardState
     });
   }
 
+  String? _validateAll() {
+    if (_name.text.trim().isEmpty) return 'Enter the estate name.';
+    if (_address.text.trim().isEmpty) return 'Enter the estate address.';
+    if (_state.text.trim().isEmpty) return 'Enter the state.';
+    if (_lga.text.trim().isEmpty) return 'Enter the local government area.';
+    if (_contactName.text.trim().isEmpty) return 'Enter the applicant name.';
+    if (!_email.text.contains('@')) return 'Enter a valid applicant email.';
+    if (_phone.text.trim().isEmpty) return 'Enter the applicant phone number.';
+    if (_management.text.trim().isEmpty) return 'Enter the operating legal entity.';
+    if (_homeCount.text.trim().isEmpty) return 'Enter the number of planned homes.';
+    return null;
+  }
+
   Future<void> _submit() async {
+    final problem = _validateAll();
+    if (problem != null) {
+      setState(() => _error = problem);
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -484,6 +507,9 @@ class _TerraEstateOnboardingWizardState
                     controller: _state,
                     enabled: _editable,
                     decoration: const InputDecoration(labelText: 'State'),
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? 'Enter the state.'
+                        : null,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -492,6 +518,9 @@ class _TerraEstateOnboardingWizardState
                     controller: _lga,
                     enabled: _editable,
                     decoration: const InputDecoration(labelText: 'Local government area'),
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? 'Enter the local government area.'
+                        : null,
                   ),
                 ),
               ],
@@ -551,6 +580,9 @@ class _TerraEstateOnboardingWizardState
                     controller: _phone,
                     enabled: _editable,
                     decoration: const InputDecoration(labelText: 'Phone'),
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? 'Enter a phone number.'
+                        : null,
                   ),
                 ),
               ],
@@ -560,6 +592,9 @@ class _TerraEstateOnboardingWizardState
               controller: _management,
               enabled: _editable,
               decoration: const InputDecoration(labelText: 'Operating legal entity'),
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? 'Enter the operating legal entity.'
+                  : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -576,6 +611,9 @@ class _TerraEstateOnboardingWizardState
                     enabled: _editable,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(labelText: 'Planned homes'),
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? 'Enter planned homes.'
+                        : null,
                   ),
                 ),
                 const SizedBox(width: 12),
