@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/design/terra_service_drawer.dart';
 import '../../../../core/design/terra_shell.dart';
 import '../../../../core/design/terra_theme.dart';
 import '../../../../core/navigation/app_navigation.dart';
@@ -10,8 +11,6 @@ import '../../../services/presentation/resident_service_pages.dart';
 import 'terra_resident_tabs.dart';
 import 'terra_gateway_page.dart';
 import 'terra_visitor_pass_page.dart';
-import 'terra_utility_vending_page.dart';
-import 'terra_facility_booking_page.dart';
 import '../../../notifications/presentation/estate_notifications_page.dart';
 
 /// Resident home — matches the Terra Crest reference design.
@@ -24,6 +23,7 @@ class TerraResidentPage extends StatefulWidget {
 }
 
 class _TerraResidentPageState extends State<TerraResidentPage> {
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
   EstateAccount? _account;
   List<ManagedEstateChoice> _memberships = const [];
   List<JoinRequestPropertyChoice> _properties = const [];
@@ -111,6 +111,46 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
         estates: _memberships,
       );
 
+  Widget _menu() => TerraServiceDrawer(
+        estateName: _estateName,
+        userName: _displayName,
+        services: [
+          TerraMenuService(
+            label: 'Home',
+            icon: Icons.home_outlined,
+            section: 'WORKSPACE',
+            onTap: () => _selectTab(0),
+          ),
+          ...residentServices().map(
+            (service) => TerraMenuService(
+              label: service.label,
+              icon: service.icon,
+              section: 'SERVICES',
+              onTap: () => _selectTab(1),
+            ),
+          ),
+          TerraMenuService(
+            label: 'Kinship',
+            icon: Icons.family_restroom_outlined,
+            section: 'ACCOUNT',
+            onTap: () => _selectTab(2),
+          ),
+          TerraMenuService(
+            label: 'Profile & about',
+            icon: Icons.person_outline,
+            section: 'ACCOUNT',
+            onTap: () => _selectTab(3),
+          ),
+        ],
+        onProfile: () => _selectTab(3),
+        onSignOut: _signOut,
+      );
+
+  void _selectTab(int tab) {
+    if (!mounted) return;
+    setState(() => _tab = tab);
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_restoring) {
@@ -120,44 +160,39 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
     }
     if (_account == null) return singleSignInRedirect();
 
-    return Theme(
-      data: Theme.of(context),
-      child: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(70),
-          child: TerraTopBar(
-            estateName: 'Terra Crest',
-            estateDescriptor: 'Emerald Living Sanctuary • Cluster Alpha-A',
-            userName: _displayName,
-            userSubtitle: '$_propertyName • $_propertyCode',
-            statuses: const [
-              TerraStatus(
-                  label: 'Gate 01',
-                  value: 'Biometric Active',
-                  icon: Icons.fingerprint_outlined),
-              TerraStatus(
-                  label: 'Solar Microgrid',
-                  value: '98.4% Yield',
-                  icon: Icons.solar_power_outlined),
-              TerraStatus(
-                  label: 'AQI Sanctuary',
-                  value: '09 PM2.5 Pure',
-                  icon: Icons.air_outlined),
-            ],
-            onNotification: () => Navigator.of(context).push<void>(
-              MaterialPageRoute<void>(
-                builder: (_) => EstateNotificationsPage(repository: widget.repository),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth >= 1000;
+        return Theme(
+          data: Theme.of(context),
+          child: Scaffold(
+            key: _scaffoldKey,
+            backgroundColor: Theme.of(context).colorScheme.surface,
+            drawer: wide ? _menu() : null,
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(70),
+              child: TerraTopBar(
+                estateName: _estateName,
+                estateDescriptor: '$_propertyName • $_propertyCode',
+                userName: _displayName,
+                userSubtitle: 'Resident Tier 1',
+                statuses: const [],
+                menuOnLeft: wide,
+                showRightMenu: false,
+                onMenu: wide
+                    ? () => _scaffoldKey.currentState?.openDrawer()
+                    : null,
+                onProfile: () => _selectTab(3),
+                onNotification: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => EstateNotificationsPage(
+                        repository: widget.repository),
+                  ),
+                ),
               ),
             ),
-            onMenu: () => _showProfileSheet(),
-          ),
-        ),
-        body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final wide = constraints.maxWidth >= 1000;
-              return SingleChildScrollView(
+            body: SafeArea(
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 36),
                 child: Center(
                   child: ConstrainedBox(
@@ -165,12 +200,12 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                     child: _tabContent(wide),
                   ),
                 ),
-              );
-            },
+              ),
+            ),
+            bottomNavigationBar: wide ? null : _bottomNav(),
           ),
-        ),
-        bottomNavigationBar: _bottomNav(),
-      ),
+        );
+      },
     );
   }
 
@@ -190,29 +225,27 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
       );
     }
     if (_tab == 3) {
-      return TerraProfileTab(
-        account: _account!,
-        estateName: _estateName,
-        propertyLabel: '$_propertyName • $_propertyCode',
-        onSignOut: _signOut,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TerraProfileTab(
+            account: _account!,
+            estateName: _estateName,
+            propertyLabel: '$_propertyName • $_propertyCode',
+            onSignOut: _signOut,
+          ),
+          const SizedBox(height: 18),
+          _gatewayCard(),
+          const SizedBox(height: 14),
+          _telemetryCard(),
+          const SizedBox(height: 14),
+          _kinshipCard(),
+        ],
       );
     }
     return wide
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(flex: 3, child: _leftColumn(wide: true)),
-              const SizedBox(width: 20),
-              Expanded(flex: 2, child: _rightColumn()),
-            ],
-          )
-        : Column(
-            children: [
-              _leftColumn(wide: false),
-              const SizedBox(height: 18),
-              _rightColumn(),
-            ],
-          );
+        ? _leftColumn(wide: true)
+        : _leftColumn(wide: false);
   }
 
   Future<void> _signOut() async {
@@ -256,6 +289,8 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
           _quickServices(wide: wide),
           const SizedBox(height: 22),
           _outstandingPayments(),
+          const SizedBox(height: 22),
+          _recentHistory(),
         ],
       );
 
@@ -332,14 +367,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
   Widget _quickServices({required bool wide}) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TerraSectionTitle(
-            title: 'Community Essentials',
-            trailing: TextButton(
-              onPressed: () => setState(() => _tab = 1),
-              child: const Text('Customise',
-                  style: TextStyle(color: TerraColors.forest, fontSize: 11)),
-            ),
-          ),
+          TerraSectionTitle(title: 'Quick Services'),
           const SizedBox(height: 12),
           GridView.count(
             crossAxisCount: wide ? 4 : 2,
@@ -365,35 +393,25 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                 ),
               ),
               _essentialCard(
-                icon: Icons.bolt_outlined,
-                title: 'Power Vending',
-                subtitle: 'Meter STS-0491',
-                badge: 'Vending',
-                onTap: () => AppNavigation.push(
-                  context,
-                  TerraUtilityVendingPage(
-                    repository: widget.repository,
-                    estateId: _estateId,
-                    estateName: _estateName,
-                  ),
-                ),
+                icon: Icons.home_outlined,
+                title: 'Rent',
+                subtitle: 'Installments & receipts',
+                badge: 'Rent',
+                onTap: () => AppNavigation.push(context, servicePage('rent')),
               ),
               _essentialCard(
-                icon: Icons.calendar_month_outlined,
-                title: 'Facility Booking',
-                subtitle: 'Sanctuary / Tennis',
-                badge: 'Reserve',
-                onTap: () => AppNavigation.push(
-                  context,
-                  TerraFacilityBookingPage(context: _serviceContext),
-                ),
+                icon: Icons.receipt_long_outlined,
+                title: 'Pay Levies',
+                subtitle: 'Estate charges & dues',
+                badge: 'Pay',
+                onTap: () => AppNavigation.push(context, servicePage('levies')),
               ),
               _essentialCard(
-                icon: Icons.build_outlined,
-                title: 'Maintenance',
-                subtitle: 'Facility Desk',
-                badge: '0 Pending',
-                onTap: () => AppNavigation.push(context, servicePage('maintenance')),
+                icon: Icons.apps_outlined,
+                title: 'More Services',
+                subtitle: 'All estate services',
+                badge: 'All',
+                onTap: () => _selectTab(1),
               ),
             ],
           ),
@@ -535,21 +553,58 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
     );
   }
 
-  Widget _historyCard() => TerraCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const TerraSectionTitle(title: 'Your money history'),
-            const SizedBox(height: 6),
-            const Text(
-              'Every naira in and out of your account.',
-              style: TextStyle(color: TerraColors.muted, fontSize: 12),
+  Widget _recentHistory() {
+    final transactions = _wallets.firstOrNull?.transactions ?? const [];
+    final items = transactions.take(5).toList();
+    return TerraCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TerraSectionTitle(
+            title: 'History',
+            trailing: TextButton(
+              onPressed: _openHistory,
+              child: const Text('View all', style: TextStyle(fontSize: 11)),
             ),
-            const SizedBox(height: 12),
-            const TerraEmpty(message: 'Open Pay Bills to see receipts and history.'),
-          ],
-        ),
-      );
+          ),
+          const SizedBox(height: 8),
+          if (items.isEmpty)
+            const TerraEmpty(message: 'No wallet activity yet.')
+          else
+            ...items.map((tx) {
+              final credit = tx.type.toLowerCase() == 'credit';
+              return ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  credit ? Icons.south_east_outlined : Icons.north_east_outlined,
+                  color: credit
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).colorScheme.onSurface.withValues(alpha: .5),
+                  size: 18,
+                ),
+                title: Text(
+                  tx.description.isEmpty ? tx.reference : tx.description,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                ),
+                subtitle: Text(
+                  AppFormat.date(tx.createdAt),
+                  style: const TextStyle(fontSize: 10),
+                ),
+                trailing: Text(
+                  '${credit ? '+' : '-'}₦${AppFormat.amount(tx.amount)}',
+                  style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: credit ? Theme.of(context).colorScheme.primary : null),
+                ),
+              );
+            }),
+        ],
+      ),
+    );
+  }
 
   Widget _gatewayCard() => TerraCard(
         child: Column(

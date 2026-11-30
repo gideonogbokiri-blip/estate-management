@@ -18,6 +18,7 @@ class TerraTopBar extends StatelessWidget {
     this.onProfile,
     this.onMenu,
     this.menuOnLeft = false,
+    this.showRightMenu = true,
   });
 
   final String estateName;
@@ -30,6 +31,7 @@ class TerraTopBar extends StatelessWidget {
   final VoidCallback? onProfile;
   final VoidCallback? onMenu;
   final bool menuOnLeft;
+  final bool showRightMenu;
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +141,7 @@ class TerraTopBar extends StatelessWidget {
               ],
             ),
           ),
-          if (onMenu != null)
+          if (onMenu != null && showRightMenu)
             IconButton(
               tooltip: 'Menu',
               onPressed: onMenu,
