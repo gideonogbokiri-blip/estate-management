@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/navigation/auth_redirect.dart';
 import '../../../core/theme/estate_theme.dart';
 import '../data/platform_application_repository.dart';
 import 'platform_admin_pages.dart';
@@ -90,15 +89,6 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
         ],
       ),
       actions: [
-        Tooltip(
-          message: 'Manage any estate as platform super admin',
-          child: TextButton.icon(
-            onPressed: goToEstateOperations,
-            icon: const Icon(Icons.apartment_outlined, size: 17),
-            label: const Text('Estate operations',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-          ),
-        ),
         IconButton(
           tooltip: 'Refresh applications',
           onPressed: _reload,

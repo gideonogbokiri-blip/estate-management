@@ -79,8 +79,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
     setState(() => _busy = true);
     try {
       _estates = await widget.repository.loadManagedEstates();
-      _selectedEstateId ??= _estates.firstOrNull?.id;
-      final estateId = _selectedEstateId ?? _estates.firstOrNull?.id;
+      final estateId = _estates.firstOrNull?.id;
       if (estateId == null) return;
       // Each section loads independently: a slow or cancelled request must not
       // leave the whole dashboard showing zeros.
@@ -114,16 +113,8 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
   }
 
   String get _displayName => _account?.displayName ?? 'Estate Manager';
-  String get _estateName => _estates
-          .firstWhere(
-            (estate) => estate.id == _estateId,
-            orElse: () => _estates.firstOrNull ??
-                const ManagedEstateChoice(
-                    id: '', name: 'Terra Crest', roles: []),
-          )
-          .name;
-  String get _estateId =>
-      _selectedEstateId ?? _estates.firstOrNull?.id ?? '';
+  String get _estateName => _estates.firstOrNull?.name ?? 'Terra Crest';
+  String get _estateId => _estates.firstOrNull?.id ?? '';
   List<String> get _roles => _estates.firstOrNull?.roles ?? const [];
   String get _collections => _money(_treasury?.collections);
 
@@ -144,53 +135,8 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
 
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   String _section = 'home';
-  String? _selectedEstateId;
 
   void _selectSection(String id) => setState(() => _section = id);
-
-  Future<void> _selectEstate(String id) async {
-    setState(() {
-      _selectedEstateId = id;
-      _summary = null;
-      _treasury = null;
-      _report = const {};
-    });
-    await _load();
-  }
-
-  Widget _estateSelector() => TerraCard(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        child: Row(
-          children: [
-            const Icon(Icons.apartment_outlined,
-                color: TerraColors.forest, size: 18),
-            const SizedBox(width: 10),
-            const Text('Estate',
-                style: TextStyle(fontSize: 11, color: TerraColors.muted)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  value: _estateId,
-                  isExpanded: true,
-                  items: [
-                    for (final estate in _estates)
-                      DropdownMenuItem<String>(
-                        value: estate.id,
-                        child: Text(estate.name,
-                            style: const TextStyle(fontSize: 13)),
-                      ),
-                  ],
-                  onChanged: (id) {
-                    if (id != null && id != _estateId) _selectEstate(id);
-                  },
-                ),
-              ),
-            ),
-            TerraBadge(label: '${_estates.length} estates'),
-          ],
-        ),
-      );
 
   Future<void> _signOut() async {
     await widget.repository.signOut();
@@ -653,11 +599,9 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                     width: 244,
                     header: TerraRailHeader(
                       estateName: _estateName,
-                      subtitle: _roles.contains('platform_super_admin')
-                          ? 'Platform Super Admin'
-                          : _roles.contains('estate_chairman')
-                              ? 'Estate Chairman'
-                              : 'Estate Manager',
+                      subtitle: _roles.contains('estate_chairman')
+                          ? 'Estate Chairman'
+                          : 'Estate Manager',
                       extended: wide,
                     ),
                     footer: ListTile(
@@ -675,36 +619,25 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                       child: Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 1320),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (_estates.length > 1) _estateSelector(),
-                              if (_estates.length > 1)
-                                const SizedBox(height: 14),
-                              _section == 'home'
-                                  ? twoColumns
-                                      ? Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Expanded(
-                                                flex: 3, child: _leftColumn()),
-                                            const SizedBox(width: 20),
-                                            Expanded(
-                                                flex: 2,
-                                                child: _rightColumn()),
-                                          ],
-                                        )
-                                      : Column(
-                                          children: [
-                                            _leftColumn(),
-                                            const SizedBox(height: 18),
-                                            _rightColumn(),
-                                          ],
-                                        )
-                                  : _sectionPage(),
-                            ],
-                          ),
+                          child: _section == 'home'
+                              ? twoColumns
+                                  ? Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Expanded(flex: 3, child: _leftColumn()),
+                                        const SizedBox(width: 20),
+                                        Expanded(flex: 2, child: _rightColumn()),
+                                      ],
+                                    )
+                                  : Column(
+                                      children: [
+                                        _leftColumn(),
+                                        const SizedBox(height: 18),
+                                        _rightColumn(),
+                                      ],
+                                    )
+                              : _sectionPage(),
                         ),
                       ),
                     ),
