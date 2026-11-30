@@ -25,12 +25,35 @@
     body {
       font-family: 'Nunito Sans', system-ui, sans-serif;
       color: var(--ink);
-      background: radial-gradient(circle at 10% 0%, #ffffff 0, transparent 45%), var(--cream);
+      background: linear-gradient(135deg, rgba(250,246,240,.93), rgba(250,246,240,.72)),
+        url('family-background.jpg') center center / cover fixed;
       min-height: 100vh;
       display: grid;
       place-items: center;
       padding: 28px 18px 40px;
     }
+    body.dark {
+      color: #e7eee9;
+      background: linear-gradient(135deg, rgba(11,20,15,.93), rgba(11,20,15,.76)),
+        url('family-background.jpg') center center / cover fixed;
+    }
+    body.dark .card, body.dark .soft, body.dark .join-strip, body.dark .badge {
+      background: #14221b; color: #e7eee9; border-color: #2a3c31;
+    }
+    body.dark .field, body.dark .mode-switches, body.dark .choice, body.dark .soft {
+      background: #1b2a22; color: #e7eee9; border-color: #2a3c31;
+    }
+    body.dark .tab { color: #9fb3a5; }
+    body.dark .tab[aria-selected="true"] { background: #1b2a22; color: #7ddba8; }
+    body.dark .mark { background: #1b2a22; }
+    body.dark .choice.selected, body.dark .mode.active { background: #23412f; color: #7ddba8; }
+    .theme-toggle {
+      position: fixed; top: 16px; right: 18px; z-index: 10;
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+      background: rgba(255,253,249,.9); color: var(--green);
+      cursor: pointer; font-size: 18px; display: grid; place-items: center;
+    }
+    body.dark .theme-toggle { background: #1b2a22; color: #7ddba8; border-color: #2a3c31; }
     .shell { width: min(460px, 100%); }
     .brand { text-align: center; margin-bottom: 22px; }
     .mark {
@@ -159,6 +182,7 @@
   </style>
 </head>
 <body>
+  <button class="theme-toggle" id="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light or dark mode">☾</button>
   <main class="shell">
     <div class="brand">
       <div class="mark">
@@ -185,10 +209,10 @@
 
       <form id="signin-form" class="active">
         <div class="mode-switches" role="group" aria-label="Sign in method">
-          <button class="mode active" type="button">Email</button>
-          <button class="mode" type="button" disabled title="Phone sign-in is not enabled yet">Phone</button>
+          <button class="mode active" type="button" data-mode="email">Email</button>
+          <button class="mode" type="button" data-mode="estate">Estate ID</button>
         </div>
-        <label for="email">Registered email <span>Resident or Staff</span></label>
+        <label for="email" id="identifier-label">Registered email <span>Resident or Landlord</span></label>
         <input class="field" id="email" name="email" type="email" autocomplete="username" required placeholder="you@example.test" />
         <label for="password">Gate passkey / password <a href="/recover/">Forgot code?</a></label>
         <div class="password-row">
@@ -253,6 +277,40 @@
     const signinForm = document.getElementById('signin-form');
     const createForm = document.getElementById('create-form');
     const errorBox = document.getElementById('error');
+    let signInMode = 'email';
+
+    const applyTheme = (mode) => {
+      document.body.classList.toggle('dark', mode === 'dark');
+      localStorage.setItem('lancon_theme_mode', mode);
+      document.getElementById('theme-toggle').textContent = mode === 'dark' ? '☀' : '☾';
+    };
+    applyTheme(localStorage.getItem('lancon_theme_mode') === 'dark' ? 'dark' : 'light');
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    for (const button of document.querySelectorAll('[data-mode]')) {
+      button.addEventListener('click', () => {
+        signInMode = button.dataset.mode;
+        for (const item of document.querySelectorAll('[data-mode]')) {
+          item.classList.toggle('active', item === button);
+        }
+        const input = document.getElementById('email');
+        const label = document.getElementById('identifier-label');
+        if (signInMode === 'estate') {
+          input.type = 'text';
+          input.placeholder = 'e.g. TERRA-CREST';
+          input.value = '';
+          label.innerHTML = 'Estate shortform <span>Chairman &amp; staff</span>';
+        } else {
+          input.type = 'email';
+          input.placeholder = 'you@example.test';
+          input.value = '';
+          label.innerHTML = 'Registered email <span>Resident or Landlord</span>';
+        }
+        errorBox.textContent = '';
+      });
+    }
 
     const intents = {
       estate: {
@@ -337,11 +395,11 @@
       return '/onboarding/';
     }
 
-    async function finishSignIn(email, password, overridePath) {
+    async function finishSignIn(identifier, password, overridePath) {
       const response = await fetch(API + '/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: identifier, password }),
       });
       const session = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(session.message || 'Sign in failed.');

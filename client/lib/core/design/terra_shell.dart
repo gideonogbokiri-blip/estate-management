@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'app_theme.dart';
+
 import 'terra_theme.dart';
 
 /// Top navigation bar shared by the role dashboards.
@@ -92,6 +94,8 @@ class TerraTopBar extends StatelessWidget {
                     ],
                   ),
                 )),
+          const ThemeToggleButton(),
+          const SizedBox(width: 6),
           IconButton(
             tooltip: 'Notifications',
             onPressed: onNotification,

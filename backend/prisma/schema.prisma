@@ -269,6 +269,7 @@ model EstateApplicationDocument {
 model Estate {
   id                      String                          @id @default(uuid()) @db.Uuid
   estateCode              String                          @unique @map("estate_code") @db.VarChar(40)
+  loginShortform          String?                         @unique @map("login_shortform") @db.VarChar(40)
   approvedApplicationId   String                          @unique @map("approved_application_id") @db.Uuid
   name                    String                          @db.VarChar(200)
   estateType              String                          @map("estate_type") @db.VarChar(80)

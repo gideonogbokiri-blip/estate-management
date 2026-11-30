@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/design/app_theme.dart';
 import '../../../core/theme/estate_theme.dart';
 import '../data/platform_application_repository.dart';
 import 'platform_admin_pages.dart';
@@ -93,6 +94,7 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
         ],
       ),
       actions: [
+        const ThemeToggleButton(),
         IconButton(
           tooltip: 'Refresh applications',
           onPressed: _reload,

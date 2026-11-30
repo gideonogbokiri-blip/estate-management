@@ -124,9 +124,9 @@ class _TerraUtilityVendingPageState extends State<TerraUtilityVendingPage> {
   Widget build(BuildContext context) {
     final wallet = _wallets.firstOrNull;
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Utility vending'),
           actions: [

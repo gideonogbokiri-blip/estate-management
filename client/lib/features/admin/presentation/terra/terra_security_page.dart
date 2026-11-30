@@ -163,9 +163,9 @@ class _TerraSecurityPageState extends State<TerraSecurityPage> {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Security'),
           actions: [

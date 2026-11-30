@@ -79,9 +79,9 @@ class _TerraSettingsPageState extends State<TerraSettingsPage> {
   Widget build(BuildContext context) {
     final rows = _rows.toList(growable: false);
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Settings'),
           actions: [

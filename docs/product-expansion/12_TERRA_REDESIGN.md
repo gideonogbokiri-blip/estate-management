@@ -80,6 +80,12 @@ Login routing: platform super admin → `/platform/`. Everyone else enters under
 - A configurable **2% platform fee** is deducted from resident payments (rent, levies/wallet invoice payments, rent schedules, wallet funding and wallet-funded service orders) and credited to `PLATFORM_REVENUE:NGN` via platform-level ledger journals (`estateId = null`). Estates/landlords receive the net; residents pay the stated amount. The rate is stored in `platform_settings` and editable at **Platform → Balances → Change fee rate**. Super-admin overview now shows `platformRevenue`.
 - **Platform → Customers** lists residents/landlords across all estates with estate filter and search. Opening a customer shows a full dossier: estates/roles, properties, tenancies, ownership, household, wallets and transactions, invoices/receipts, rent payments, service orders, visitor passes, maintenance, KYC and notifications. Super admins can edit the customer's name, **login email** and phone; every edit is audited.
 
+## Login and theming (2026-11-30)
+
+- `/login/` now uses the supplied family photo as a **full-page background** with a soft overlay and a light/dark toggle in the corner. The mode is saved in `localStorage` as `lancon_theme_mode`.
+- Estate chairmen and staff sign in with the **estate shortform** (e.g. `TERRA-CREST`) and their existing password; residents and landlords keep email login. Shortforms are generated from the estate name at approval and stored in `Estate.loginShortform`; existing estates were backfilled with `npm run seed:estate-shortforms`.
+- All main Flutter apps have a **light/dark toggle in the top bar** (resident, chairman, security, landlord, platform, onboarding). `ThemeAwareApp` applies the saved preference at the root; local light-theme overrides were removed and Scaffold backgrounds now follow the active color scheme. `TerraTheme.dark()` provides the deep green-black palette.
+
 ### Navigation additions
 
 - Manager rail/drawer: **Operations command**, **Treasury**, **Reconciliation** (in addition to the existing sections).

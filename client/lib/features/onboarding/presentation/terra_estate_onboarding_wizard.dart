@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/design/app_theme.dart';
 import '../../../core/design/terra_theme.dart';
 import '../../../core/navigation/auth_redirect.dart';
 import '../../../data/api.dart';
@@ -281,12 +282,13 @@ class _TerraEstateOnboardingWizardState
   Widget build(BuildContext context) {
     final status = _draft?.status ?? 'Draft';
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Estate application'),
           actions: [
+            const ThemeToggleButton(),
             IconButton(
               tooltip: 'Sign out',
               onPressed: widget.onSignOut,

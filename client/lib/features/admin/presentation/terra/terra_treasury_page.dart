@@ -108,9 +108,9 @@ class _TerraTreasuryPageState extends State<TerraTreasuryPage> {
   Widget build(BuildContext context) {
     final summary = _summary;
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Treasury & Collections'),
           actions: [

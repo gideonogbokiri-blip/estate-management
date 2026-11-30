@@ -22,6 +22,91 @@ abstract final class TerraColors {
 }
 
 class TerraTheme {
+  /// Dark companion to [light]. Keeps the same forest/sage identity on a deep
+  /// green-black canvas with readable amber accents.
+  static ThemeData dark() {
+    const canvas = Color(0xFF0C1510);
+    const surface = Color(0xFF14211A);
+    const mutedSurface = Color(0xFF1C2C23);
+    const line = Color(0xFF2B4033);
+    const ink = Color(0xFFE8F0EA);
+    const muted = Color(0xFFA8BBAD);
+    const leaf = Color(0xFF77C99B);
+    final base = ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      fontFamily: 'Helvetica',
+      colorScheme: const ColorScheme.dark(
+        primary: leaf,
+        onPrimary: Color(0xFF0C1510),
+        surface: surface,
+        onSurface: ink,
+      ).copyWith(primary: leaf, onPrimary: const Color(0xFF0C1510)),
+      scaffoldBackgroundColor: canvas,
+    );
+    return base.copyWith(
+      appBarTheme: const AppBarTheme(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: ink,
+        elevation: 0,
+        titleTextStyle: const TextStyle(
+            fontFamily: 'Georgia', fontSize: 18, fontWeight: FontWeight.w700),
+      ),
+      cardTheme: CardThemeData(
+        color: surface,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: line),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: mutedSurface,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: line),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: line),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: leaf, width: 1.4),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: leaf,
+          foregroundColor: const Color(0xFF0C1510),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: leaf,
+          side: const BorderSide(color: line),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        ),
+      ),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: surface,
+        selectedItemColor: leaf,
+        unselectedItemColor: muted,
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
+        type: BottomNavigationBarType.fixed,
+      ),
+      textTheme: base.textTheme.apply(bodyColor: ink, displayColor: ink),
+    );
+  }
+
   static ThemeData light() {
     const forest = TerraColors.forest;
     final base = ThemeData(

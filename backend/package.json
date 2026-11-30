@@ -30,6 +30,7 @@
     "seed:signup-estates": "node dist/src/cli/seed-signup-estates.js",
     "seed:chairman-demo": "node dist/src/cli/seed-chairman-demo.js",
     "migrate:admin-to-chairman": "node dist/src/cli/migrate-admin-to-chairman.js",
+    "seed:estate-shortforms": "node dist/src/cli/seed-estate-shortforms.js",
     "demo:reset-credentials": "node dist/src/cli/reset-demo-credentials.js",
     "notifications:deliver": "node dist/src/cli/deliver-notifications.js",
     "accounts:issue-code": "node dist/src/cli/issue-recovery-code.js"

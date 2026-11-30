@@ -154,9 +154,9 @@ class _TerraFacilityBookingPageState extends State<TerraFacilityBookingPage> {
   Widget build(BuildContext context) {
     final active = _bookings.firstOrNull;
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Facility bookings'),
           actions: [

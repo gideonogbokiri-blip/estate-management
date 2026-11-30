@@ -168,9 +168,9 @@ class _TerraApprovalConsolePageState extends State<TerraApprovalConsolePage> {
     final visible = _visible;
     final application = _detail;
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Approval console'),
           actions: [

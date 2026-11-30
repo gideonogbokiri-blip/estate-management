@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/design/terra_shell.dart';
 import '../../../../core/design/terra_theme.dart';
@@ -259,10 +259,10 @@ class _TerraLandlordPageState extends State<TerraLandlordPage> {
     if (_account == null) return singleSignInRedirect();
 
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
         key: _scaffoldKey,
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         drawer: TerraServiceDrawer(
           estateName: 'Terra Crest',
           userName: _displayName,
@@ -771,9 +771,9 @@ class _TerraLandlordPageState extends State<TerraLandlordPage> {
     final password = TextEditingController();
     final formKey = GlobalKey<FormState>();
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         body: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),

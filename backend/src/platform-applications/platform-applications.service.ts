@@ -18,6 +18,7 @@ import { planApplicationDecision } from '../../modules/onboarding/application-de
 import { planApplicationReviewStart } from '../../modules/onboarding/application-lifecycle.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { PrivateDocumentsService } from '../private-documents/private-documents.service.js';
+import { estateShortform } from '../auth/estate-shortform.js';
 import type { QueueQueryDto } from './platform-applications.dto.js';
 
 const REVIEWER = 'platform_application_reviewer';
@@ -297,11 +298,18 @@ export class PlatformApplicationsService {
       });
       if (update.count !== 1) throw new ConflictException('Application changed. Reload and try again.');
 
-      let estate: { id: string; estateCode: string } | undefined;
+      let estate: { id: string; estateCode: string; loginShortform: string | null } | undefined;
       if (decision === 'approve') {
+        const estateCode = `EST-${randomBytes(6).toString('hex').toUpperCase()}`;
+        let shortform = estateShortform(application.proposedName);
+        const taken = await tx.estate.findUnique({
+          where: { loginShortform: shortform }, select: { id: true },
+        });
+        if (taken) shortform = `${shortform}-${estateCode.slice(4, 8)}`;
         estate = await tx.estate.create({
           data: {
-            estateCode: `EST-${randomBytes(6).toString('hex').toUpperCase()}`,
+            estateCode,
+            loginShortform: shortform,
             approvedApplicationId: applicationId,
             name: application.proposedName,
             estateType: application.estateType,
@@ -318,7 +326,7 @@ export class PlatformApplicationsService {
               },
             },
           },
-          select: { id: true, estateCode: true },
+          select: { id: true, estateCode: true, loginShortform: true },
         });
         await this.audit(tx, actorUserId, 'estate.chairman_assigned', applicationId, decidedAt, {
           estateId: estate.id,
@@ -329,6 +337,12 @@ export class PlatformApplicationsService {
         ...(decision === 'approve' ? { estateId: estate!.id } : {}),
         ...(decision === 'approve' ? {} : { reason: reason.trim() }),
       });
+      if (estate?.loginShortform) {
+        await this.audit(tx, actorUserId, 'estate.login_shortform_issued', estate.id, decidedAt, {
+          shortform: estate.loginShortform,
+          estateName: application.proposedName,
+        });
+      }
       return {
         id: applicationId,
         status: plan!.nextStatus,

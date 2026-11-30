@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/design/app_theme.dart';
 import '../../../core/design/terra_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../data/security_repository.dart';
@@ -191,12 +192,13 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Security Gate 01'),
           actions: [
+            const ThemeToggleButton(),
             IconButton(
               tooltip: 'Refresh',
               onPressed: _refresh,

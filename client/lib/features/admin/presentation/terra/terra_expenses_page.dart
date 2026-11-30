@@ -323,9 +323,9 @@ class _TerraExpensesPageState extends State<TerraExpensesPage> {
         .toList();
 
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Expenses'),
           actions: [

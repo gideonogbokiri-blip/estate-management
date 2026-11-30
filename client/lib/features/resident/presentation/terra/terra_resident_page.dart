@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/design/terra_shell.dart';
 import '../../../../core/design/terra_theme.dart';
@@ -121,9 +121,9 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
     if (_account == null) return singleSignInRedirect();
 
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(70),
           child: TerraTopBar(
@@ -805,9 +805,9 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
     final password = TextEditingController();
     final formKey = GlobalKey<FormState>();
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         body: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),

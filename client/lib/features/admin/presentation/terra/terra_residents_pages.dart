@@ -61,9 +61,9 @@ class _TerraResidentsPageState extends State<TerraResidentsPage> {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Residents'),
           actions: [
@@ -249,9 +249,9 @@ class _TerraResidentHistoryPageState extends State<TerraResidentHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: Text(widget.residentName),
           actions: [

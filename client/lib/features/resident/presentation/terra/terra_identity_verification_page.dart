@@ -109,9 +109,9 @@ class _TerraIdentityVerificationPageState
   Widget build(BuildContext context) {
     final latest = _records.firstOrNull;
     return Theme(
-      data: TerraTheme.light(),
+      data: Theme.of(context),
       child: Scaffold(
-        backgroundColor: TerraColors.canvas,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
           title: const Text('Identity verification'),
           actions: [

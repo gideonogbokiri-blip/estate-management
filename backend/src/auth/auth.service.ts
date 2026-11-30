@@ -10,6 +10,7 @@ import {
   timingSafeEqual,
 } from 'node:crypto';
 import { hashAccountPassword, verifyAccountPassword } from './password-hash.js';
+import { normaliseEstateIdentifier } from './estate-shortform.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { AccountStatus } from '../generated/prisma/client.js';
 import type { Prisma } from '../generated/prisma/client.js';
@@ -79,10 +80,33 @@ export class AuthService {
   }
 
   async login(input: { email: string; password: string }) {
-    const emailNormalized = input.email.trim().toLowerCase();
-    const user = await this.prisma.user.findUnique({
-      where: { emailNormalized },
-    });
+    const identifier = input.email.trim();
+    const emailNormalized = identifier.toLowerCase();
+    let user = await this.prisma.user.findUnique({ where: { emailNormalized } });
+    if (!user && !identifier.includes('@')) {
+      // Estate shortform login: resolves to that estate's active chairman.
+      const shortform = normaliseEstateIdentifier(identifier);
+      if (shortform) {
+        const estate = await this.prisma.estate.findUnique({
+          where: { loginShortform: shortform },
+          select: { id: true },
+        });
+        if (estate) {
+          const membership = await this.prisma.estateMembership.findFirst({
+            where: {
+              estateId: estate.id,
+              role: 'ESTATE_CHAIRMAN',
+              status: 'ACTIVE',
+              user: { status: 'ACTIVE' },
+            },
+            select: { userId: true },
+          });
+          if (membership) {
+            user = await this.prisma.user.findUnique({ where: { id: membership.userId } });
+          }
+        }
+      }
+    }
     if (!user || user.status !== AccountStatus.ACTIVE) {
       throw new UnauthorizedException({
         code: 'INVALID_CREDENTIALS',
