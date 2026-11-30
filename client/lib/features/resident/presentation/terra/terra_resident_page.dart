@@ -11,6 +11,7 @@ import '../../../services/presentation/resident_service_pages.dart';
 import 'terra_resident_tabs.dart';
 import 'terra_gateway_page.dart';
 import 'terra_visitor_pass_page.dart';
+import 'terra_funding_page.dart';
 import '../../../notifications/presentation/estate_notifications_page.dart';
 
 /// Resident home — matches the Terra Crest reference design.
@@ -823,22 +824,17 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
   Future<void> _startFunding() async {
     final wallet = _wallets.firstOrNull;
     if (wallet == null) return;
-    try {
-      final intent = await widget.repository.createWalletFundingIntent(
-        estateId: _memberships.firstOrNull?.id ?? '',
-        amount: '50000.00',
-        idempotencyKey: 'fund-${DateTime.now().microsecondsSinceEpoch}',
-      );
-      if (intent['demo'] == true || true) {
-        await widget.repository.creditDemoWallet(intent['id'] as String);
-      }
-      await _load();
-    } catch (error) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Funding could not be completed: $error')),
-      );
-    }
+    await AppNavigation.push(
+      context,
+      TerraFundingPage(
+        repository: widget.repository,
+        estateId: _estateId,
+        estateName: _estateName,
+        walletLabel: wallet.accountNumber ?? wallet.status,
+        balance: _balance,
+      ),
+    );
+    await _load();
   }
 
   void _showProfileSheet() {
