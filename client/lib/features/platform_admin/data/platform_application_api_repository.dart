@@ -201,12 +201,14 @@ class PlatformApplicationApiClient implements PlatformApplicationApiRepository {
   }
 
   @override
-  Future<void> approve(String id, String initialAdministratorUserId) async {
+  Future<void> approve(String id, String? initialAdministratorUserId) async {
     await _json(
       _send(
         'POST',
         '/platform/applications/$id/approve',
-        body: {'initialAdministratorUserId': initialAdministratorUserId},
+        body: initialAdministratorUserId == null
+            ? <String, dynamic>{}
+            : {'initialAdministratorUserId': initialAdministratorUserId},
       ),
     );
   }

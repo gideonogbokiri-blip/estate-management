@@ -123,14 +123,19 @@ class _TerraApprovalConsolePageState extends State<TerraApprovalConsolePage> {
           break;
         case 'approve':
           await _loadAdministrators();
-          if (_administrators.isEmpty) {
-            throw StateError('No eligible administrator is available.');
-          }
-          final administratorId = await showDialog<String>(
+          final administratorId = await showDialog<String?>(
                 context: context,
                 builder: (context) => SimpleDialog(
-                  title: const Text('Assign initial administrator'),
+                  title: const Text('Who should chair this estate?'),
                   children: [
+                    SimpleDialogOption(
+                      onPressed: () => Navigator.pop(context, null),
+                      child: Text(
+                        'Applicant (${application.applicantName}) — recommended',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    const Divider(height: 1),
                     for (final admin in _administrators)
                       SimpleDialogOption(
                         onPressed: () => Navigator.pop(context, admin.id),
@@ -139,7 +144,6 @@ class _TerraApprovalConsolePageState extends State<TerraApprovalConsolePage> {
                   ],
                 ),
               );
-          if (administratorId == null) return;
           await widget.repository.approve(application.id, administratorId);
           break;
       }
@@ -426,7 +430,7 @@ class _TerraApprovalConsolePageState extends State<TerraApprovalConsolePage> {
                       FilledButton.icon(
                         onPressed: _busy ? null : () => _decide('approve'),
                         icon: const Icon(Icons.check_circle_outline),
-                        label: const Text('Approve & assign administrator'),
+                        label: const Text('Approve & assign chairman'),
                       ),
                       OutlinedButton.icon(
                         onPressed: _busy ? null : () => _decide('review'),

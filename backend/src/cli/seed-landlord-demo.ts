@@ -39,7 +39,7 @@ async function main() {
     });
     if (!property) throw new Error(`${PROPERTY_CODE} was not found in the demo estate.`);
     const manager = await prisma.estateMembership.findFirst({
-      where: { estateId: estate.id, role: 'ESTATE_ADMINISTRATOR', status: 'ACTIVE' },
+      where: { estateId: estate.id, role: 'ESTATE_CHAIRMAN', status: 'ACTIVE' },
       select: { userId: true },
       orderBy: { createdAt: 'asc' },
     });

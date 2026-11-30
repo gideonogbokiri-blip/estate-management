@@ -1,7 +1,8 @@
 ﻿import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
-import { Prisma } from '../generated/prisma/client.js';
+import { Prisma, type EstateRole } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import { EstateNotificationsService } from './notifications.service.js';
 import type { ConfigureExpensePolicyDto, CreateExpenseCategoryDto, CreateExpensePayeeDto, CreateExpenseRequestDto, ReconcileEstateExpenseDto, SubmitExpenseDecisionDto } from './expenses.dto.js';
 
@@ -14,6 +15,7 @@ export class EstateExpensesService {
 
   async list(actorId: string, estateId: string) {
     await this.requireRole(this.prisma, actorId, estateId, FINANCE_ROLES);
+    const isSuperAdmin = await isPlatformSuperAdmin(this.prisma, actorId);
     const memberships = await this.prisma.estateMembership.findMany({ where: { userId: actorId, estateId, status: 'ACTIVE' }, select: { role: true } });
     const policy = await this.prisma.estateExpensePolicy.findUnique({ where: { estateId } });
     const rows = await this.prisma.estateExpenseRequest.findMany({
@@ -32,7 +34,7 @@ export class EstateExpensesService {
       by: ['expenseId'], where: { estateId, expenseId: { in: rows.map((row) => row.id) } }, _sum: { amount: true },
     }) : [];
     const paidByExpense = new Map(paymentTotals.map((row) => [row.expenseId, row._sum.amount ?? new Prisma.Decimal(0)]));
-    return { estateId, items: rows.map((row) => ({ ...this.view(row, paidByExpense.get(row.id) ?? new Prisma.Decimal(0)), allowedCommands: this.allowedCommands(row, actorId, roles, policy) })) };
+    return { estateId, items: rows.map((row) => ({ ...this.view(row, paidByExpense.get(row.id) ?? new Prisma.Decimal(0)), allowedCommands: this.allowedCommands(row, actorId, roles, policy, isSuperAdmin) })) };
   }
 
   async readPolicy(actorId: string, estateId: string) {
@@ -212,7 +214,9 @@ export class EstateExpensesService {
       const stages = policy.approvalStages as Array<{ role: string; maximumAmount: string | null }>;
       const stage = stages[expense.approvalStageIndex];
       if (!stage || !POLICY_ROLES.includes(stage.role as (typeof POLICY_ROLES)[number])) throw new ConflictException('The current approval stage is not configured.');
-      const membership = await tx.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: stage.role as (typeof POLICY_ROLES)[number], estate: { status: 'ACTIVE' } }, select: { role: true } });
+      const membership = (await isPlatformSuperAdmin(tx, actorId))
+        ? { role: stage.role as EstateRole }
+        : await tx.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: stage.role as (typeof POLICY_ROLES)[number], estate: { status: 'ACTIVE' } }, select: { role: true } });
       if (!membership) throw new ForbiddenException('You do not have the role assigned to this approval stage.');
       if (input.decision === 'approve' && policy.preventRequesterApproval && expense.requesterUserId === actorId) throw new ForbiddenException('The requester cannot approve their own expense.');
       if (input.decision === 'approve' && policy.requireDistinctApprovers && expense.decisions.some((item) => item.actorUserId === actorId)) throw new ForbiddenException('A different approver is required for this stage.');
@@ -313,14 +317,14 @@ export class EstateExpensesService {
       requireDistinctApprovers: policy.requireDistinctApprovers, updatedAt: policy.updatedAt.toISOString() };
   }
 
-  private allowedCommands(row: { requesterUserId: string; budgetLineId?: string | null; status: string; approvalStageIndex: number; approvalPolicyVersion: number | null; amount: Prisma.Decimal; currency: string; payee: { currency: string; verifiedAt?: Date | null }; decisions: { actorUserId?: string }[] }, actorId: string, roles: string[], policy: { version: number; approvalStages: Prisma.JsonValue; allowUnbudgeted: boolean; preventRequesterApproval: boolean; requireDistinctApprovers: boolean } | null) {
+  private allowedCommands(row: { requesterUserId: string; budgetLineId?: string | null; status: string; approvalStageIndex: number; approvalPolicyVersion: number | null; amount: Prisma.Decimal; currency: string; payee: { currency: string; verifiedAt?: Date | null }; decisions: { actorUserId?: string }[] }, actorId: string, roles: string[], policy: { version: number; approvalStages: Prisma.JsonValue; allowUnbudgeted: boolean; preventRequesterApproval: boolean; requireDistinctApprovers: boolean } | null, isSuperAdmin = false) {
     const commands: string[] = [];
-    if (['APPROVED', 'PARTIALLY_PAID'].includes(row.status) && roles.some((role) => POLICY_ROLES.includes(role as (typeof POLICY_ROLES)[number]))) commands.push('reconcile');
+    if (['APPROVED', 'PARTIALLY_PAID'].includes(row.status) && (isSuperAdmin || roles.some((role) => POLICY_ROLES.includes(role as (typeof POLICY_ROLES)[number])))) commands.push('reconcile');
     if (row.status === 'DRAFT' && row.requesterUserId === actorId && (policy?.allowUnbudgeted || row.budgetLineId)) return ['submit'];
     if (row.status !== 'PENDING_APPROVAL' || !policy || policy.version !== row.approvalPolicyVersion) return commands;
     const stages = policy.approvalStages as Array<{ role: string; maximumAmount: string | null }>;
     const stage = stages[row.approvalStageIndex];
-    if (!stage || !roles.includes(stage.role)) return [];
+    if (!stage || !(isSuperAdmin || roles.includes(stage.role))) return [];
     commands.push('reject');
     const distinct = !policy.requireDistinctApprovers || !row.decisions.some((decision) => decision.actorUserId === actorId);
     const notRequester = !policy.preventRequesterApproval || row.requesterUserId !== actorId;
@@ -348,6 +352,7 @@ export class EstateExpensesService {
   }
 
   private async requireRole(db: PrismaService | Prisma.TransactionClient, actorId: string, estateId: string, roles: readonly string[]) {
+    if (await isPlatformSuperAdmin(db, actorId)) return;
     const membership = await db.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: { in: [...roles] as never }, estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!membership) throw new ForbiddenException('Active estate finance access is required.');
   }

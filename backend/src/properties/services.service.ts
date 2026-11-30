@@ -2,6 +2,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma, type EstateRole } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin, SUPER_ADMIN_ESTATE_ROLE } from '../platform-access/platform-access.js';
 import { LedgerService } from './ledger.service.js';
 import type { CreateEstateServiceDto, SetEstateServiceStatusDto } from './services.dto.js';
 
@@ -16,7 +17,8 @@ export class EstateServicesService {
 
   private hash(value: string) { return createHash('sha256').update(value, 'utf8').digest('hex'); }
 
-  private async membership(actorUserId: string, estateId: string, managementOnly = false) {
+  private async membership(actorUserId: string, estateId: string, managementOnly = false): Promise<{ role: EstateRole }> {
+    if (await isPlatformSuperAdmin(this.prisma, actorUserId)) return { role: SUPER_ADMIN_ESTATE_ROLE as EstateRole };
     const membership = await this.prisma.estateMembership.findFirst({
       where: {
         userId: actorUserId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' },

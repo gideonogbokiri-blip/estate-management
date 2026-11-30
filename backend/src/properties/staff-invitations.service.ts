@@ -2,6 +2,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type { CreateStaffInvitationDto } from './staff-invitations.dto.js';
 
 const ADMIN = 'ESTATE_ADMINISTRATOR' as const;
@@ -85,6 +86,7 @@ export class StaffInvitationsService {
   }
 
   private async requireAdministrator(db: PrismaService | Prisma.TransactionClient, actorId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(db, actorId)) return;
     const membership = await db.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: ADMIN, estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!membership) throw new ForbiddenException('Active estate administrator access is required to manage staff invitations.');
   }

@@ -32,6 +32,7 @@ export class DecisionReasonDto {
 }
 
 export class ApproveApplicationDto {
+  @IsOptional()
   @IsUUID()
-  initialAdministratorUserId!: string;
+  initialAdministratorUserId?: string;
 }

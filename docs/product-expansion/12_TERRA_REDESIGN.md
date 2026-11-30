@@ -64,6 +64,17 @@ The expanded library at `stitch_real_estate_fintech_app/` was used as a UI guide
 - **Login** no longer carries unverifiable certification wording; it identifies the workspace instead.
 - Utility and service orders may be fulfilled locally by the estate provider. They are presented as recorded requests with a reference, not as confirmed bank payments.
 
+## Role model change (2026-11-30)
+
+LANCON is operated centrally by us as the platform super admin. There is no longer a separate estate administrator role in the product:
+
+- **Platform super admin** (`sa@testlancon.com`) oversees every estate. It can open any estate's operations workspace from **Platform → Estate operations**, and all estate-scoped endpoints accept platform super admins without an estate membership (shared helper `backend/src/platform-access/platform-access.ts`). It holds all management and payout powers, with the two-person payout rule still enforced — a super admin cannot approve a payout they initiated.
+- **Estate chairman** (`chairman@testlancon.com`, and the applicant on approval) only sees records under their own estate and approves resident/landlord matters there. The manager rail and drawer are reduced to that estate's own operations.
+- Existing `ESTATE_ADMINISTRATOR` memberships were converted to `ESTATE_CHAIRMAN` on the hosted database with `npm run migrate:admin-to-chairman -- --confirm-admin-to-chairman --allow-remote-demo-seed` (2 converted, 0 remaining).
+- On super-admin approval of a new estate application, the applicant automatically receives `ESTATE_CHAIRMAN` for that estate; the super admin may override the assignee with an explicit choice. Only the platform super admin can approve an estate.
+
+Login routing: platform super admin → `/platform/` (with Estate operations), chairman/manager/finance → `/admin/` scoped to their estate. Estate administrator is no longer routed anywhere.
+
 ### Navigation additions
 
 - Manager rail/drawer: **Operations command**, **Treasury**, **Reconciliation** (in addition to the existing sections).

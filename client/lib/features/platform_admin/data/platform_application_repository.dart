@@ -258,7 +258,7 @@ abstract interface class PlatformApplicationApiRepository
   Future<PlatformApplication> loadApplication(String id);
   Future<void> startReview(String id);
   Future<List<PlatformAdministratorChoice>> loadInitialAdministrators();
-  Future<void> approve(String id, String initialAdministratorUserId);
+  Future<void> approve(String id, String? initialAdministratorUserId);
   Future<void> requestInformation(String id, String message);
   Future<void> reject(String id, String reason);
   Future<List<int>> downloadApplicationDocument(

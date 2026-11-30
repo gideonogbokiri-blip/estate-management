@@ -1,6 +1,7 @@
 ﻿import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { EstateRole, Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin, SUPER_ADMIN_ESTATE_ROLE } from '../platform-access/platform-access.js';
 import type { UpdateEstateSettingsDto } from './estate-settings.dto.js';
 
 const VIEW_ROLES = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER'] as const;
@@ -48,6 +49,7 @@ export class EstateSettingsService {
   }
 
   private async requireMembership(actorUserId: string, estateId: string, roles: readonly EstateRole[], tx: Prisma.TransactionClient | PrismaService = this.prisma) {
+    if (await isPlatformSuperAdmin(tx, actorUserId)) return { role: SUPER_ADMIN_ESTATE_ROLE };
     const membership = await tx.estateMembership.findFirst({ where: { userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...roles] }, estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!membership) throw new ForbiddenException('Active estate settings access is required.');
     return membership;

@@ -1,6 +1,7 @@
 ﻿import { ForbiddenException, Injectable } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin, SUPER_ADMIN_ESTATE_ROLE } from '../platform-access/platform-access.js';
 
 const MANAGEMENT_ROLES = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'];
 
@@ -18,7 +19,8 @@ function dateOnly(value: Date) {
 export class RentService {
   constructor(private readonly prisma: PrismaService) {}
 
-  private async membership(actorUserId: string, estateId: string) {
+  private async membership(actorUserId: string, estateId: string): Promise<{ role: string } | null> {
+    if (await isPlatformSuperAdmin(this.prisma, actorUserId)) return { role: SUPER_ADMIN_ESTATE_ROLE };
     return this.prisma.estateMembership.findFirst({
       where: { estateId, userId: actorUserId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
       select: { role: true },

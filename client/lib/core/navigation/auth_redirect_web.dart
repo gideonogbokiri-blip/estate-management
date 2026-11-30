@@ -10,6 +10,11 @@ void goToSingleSignIn() {
   html.window.location.href = '/login/';
 }
 
+/// Opens the estate operations workspace for the platform super admin.
+void goToEstateOperations() {
+  html.window.open('/admin/', '_blank');
+}
+
 /// Shows a brief hand-off screen while the browser navigates to /login/.
 Widget singleSignInRedirect() {
   unawaited(Future<void>.delayed(Duration.zero, goToSingleSignIn));

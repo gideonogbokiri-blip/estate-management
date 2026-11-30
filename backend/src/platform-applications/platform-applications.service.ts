@@ -236,7 +236,7 @@ export class PlatformApplicationsService {
     return this.applyDecision(actorUserId, applicationId, decision, reason, undefined, roles);
   }
 
-  async approve(actorUserId: string, applicationId: string, initialAdministratorUserId: string) {
+  async approve(actorUserId: string, applicationId: string, initialAdministratorUserId?: string) {
     const roles = await this.requireReviewer(actorUserId);
     if (!roles.includes(SUPER_ADMIN)) throw new ForbiddenException('Only a platform super administrator can approve estates.');
     return this.applyDecision(actorUserId, applicationId, 'approve', '', initialAdministratorUserId, roles);
@@ -254,13 +254,19 @@ export class PlatformApplicationsService {
       const application = await tx.estateApplication.findUnique({ where: { id: applicationId } });
       if (!application) throw new NotFoundException('Application not found.');
       this.assertAssignment(roles, actorUserId, application.assignedReviewerUserId);
+      // The applicant runs the approved estate locally as its chairman. A super
+      // admin may override the assignee explicitly, but the default is always
+      // the person who submitted the estate application.
+      const chairmanUserId = decision === 'approve'
+        ? initialAdministratorUserId ?? application.applicantUserId
+        : initialAdministratorUserId;
       if (decision === 'approve') {
         const administrator = await tx.user.findFirst({
-          where: { id: initialAdministratorUserId, status: 'ACTIVE' },
+          where: { id: chairmanUserId, status: 'ACTIVE' },
           select: { id: true },
         });
         if (!administrator) {
-          throw new UnprocessableEntityException('Select an active account as the initial estate administrator.');
+          throw new UnprocessableEntityException('Select an active account as the initial estate chairman.');
         }
       } else if (!roles.includes(SUPER_ADMIN) && application.assignedReviewerUserId !== actorUserId) {
         throw new ForbiddenException('Only the assigned reviewer can decide this application.');
@@ -269,7 +275,7 @@ export class PlatformApplicationsService {
       try {
         plan = planApplicationDecision(
           { ...application, status: application.status.toLowerCase() },
-          { decision, actorUserId, now: new Date(), reason, initialAdministratorUserId },
+          { decision, actorUserId, now: new Date(), reason, initialAdministratorUserId: chairmanUserId },
         );
       } catch (error) {
         this.raisePlannerError(error);
@@ -286,7 +292,7 @@ export class PlatformApplicationsService {
           decisionReason: decision === 'approve' ? null : reason.trim(),
           decidedByUserId: actorUserId,
           decidedAt,
-          ...(decision === 'approve' ? { initialAdministratorId: initialAdministratorUserId } : {}),
+          ...(decision === 'approve' ? { initialAdministratorId: chairmanUserId } : {}),
         },
       });
       if (update.count !== 1) throw new ConflictException('Application changed. Reload and try again.');
@@ -306,17 +312,17 @@ export class PlatformApplicationsService {
             activatedAt: decidedAt,
             memberships: {
               create: {
-                userId: initialAdministratorUserId!,
-                role: EstateRole.ESTATE_ADMINISTRATOR,
+                userId: chairmanUserId!,
+                role: EstateRole.ESTATE_CHAIRMAN,
                 status: EstateMembershipStatus.ACTIVE,
               },
             },
           },
           select: { id: true, estateCode: true },
         });
-        await this.audit(tx, actorUserId, 'estate.initial_administrator_assigned', applicationId, decidedAt, {
+        await this.audit(tx, actorUserId, 'estate.chairman_assigned', applicationId, decidedAt, {
           estateId: estate.id,
-          userId: initialAdministratorUserId,
+          userId: chairmanUserId,
         });
       }
       await this.audit(tx, actorUserId, `estate_application.${decision}`, applicationId, decidedAt, {

@@ -9,6 +9,7 @@
 import { createHash } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import { LedgerService } from './ledger.service.js';
 
 const ADMIN = 'ESTATE_ADMINISTRATOR';
@@ -28,6 +29,10 @@ export class EstatePayoutService {
     return membership;
   }
 
+  private async isSuperAdmin(actorUserId: string) {
+    return isPlatformSuperAdmin(this.prisma, actorUserId);
+  }
+
   async policy(actorUserId: string, estateId: string) {
     await this.membership(actorUserId, estateId);
     const stored = await this.prisma.estatePayoutPolicy.findUnique({ where: { estateId } });
@@ -36,7 +41,7 @@ export class EstatePayoutService {
 
   async updatePolicy(actorUserId: string, estateId: string, threshold: string, requiredApprovals: number) {
     const membership = await this.membership(actorUserId, estateId);
-    if (membership?.role !== ADMIN) throw new ForbiddenException('Only the estate administrator can change payout policy.');
+    if (membership?.role !== ADMIN && !(await this.isSuperAdmin(actorUserId))) throw new ForbiddenException('Only the estate administrator can change payout policy.');
     const amount = new Prisma.Decimal(threshold);
     if (amount.lte(0)) throw new BadRequestException('Threshold must be positive.');
     if (!Number.isInteger(requiredApprovals) || requiredApprovals < 1 || requiredApprovals > 3) {
@@ -58,7 +63,7 @@ export class EstatePayoutService {
   async createBeneficiary(actorUserId: string, estateId: string,
     input: { displayName: string; bankName: string; accountNumber: string; bankCode: string }) {
     const membership = await this.membership(actorUserId, estateId);
-    if (![ADMIN, FINANCE].includes(membership?.role ?? '')) {
+    if (![ADMIN, FINANCE].includes(membership?.role ?? '') && !(await this.isSuperAdmin(actorUserId))) {
       throw new ForbiddenException('Estate finance access is required.');
     }
     const beneficiary = await this.prisma.estatePayoutBeneficiary.create({ data: {
@@ -76,7 +81,7 @@ export class EstatePayoutService {
     const beneficiary = await this.prisma.estatePayoutBeneficiary.findUnique({ where: { id: beneficiaryId } });
     if (!beneficiary) throw new NotFoundException('Beneficiary not found.');
     const membership = await this.membership(actorUserId, beneficiary.estateId);
-    if (membership?.role !== ADMIN) throw new ForbiddenException('Only the estate administrator can verify beneficiaries.');
+    if (membership?.role !== ADMIN && !(await this.isSuperAdmin(actorUserId))) throw new ForbiddenException('Only the estate administrator can verify beneficiaries.');
     const verified = await this.prisma.estatePayoutBeneficiary.update({ where: { id: beneficiaryId },
       data: { verifiedAt: new Date(), verifiedBy: actorUserId } });
     await this.prisma.auditEvent.create({ data: {
@@ -96,7 +101,7 @@ export class EstatePayoutService {
     idempotencyKey: string | undefined,
     requestHash: string) {
     const membership = await this.membership(actorUserId, estateId);
-    if (membership?.role !== FINANCE && membership?.role !== ADMIN) {
+    if (membership?.role !== FINANCE && membership?.role !== ADMIN && !(await this.isSuperAdmin(actorUserId))) {
       throw new ForbiddenException('Only estate finance staff can initiate payouts.');
     }
     if (!idempotencyKey || !/^[A-Za-z0-9._~-]{24,128}$/.test(idempotencyKey)) {
@@ -158,7 +163,7 @@ export class EstatePayoutService {
     const payout = await this.prisma.estatePayoutRequest.findUnique({ where: { id: payoutId } });
     if (!payout) throw new NotFoundException('Payout request not found.');
     const membership = await this.membership(actorUserId, payout.estateId);
-    if (membership?.role !== CHAIRMAN) {
+    if (membership?.role !== CHAIRMAN && !(await this.isSuperAdmin(actorUserId))) {
       throw new ForbiddenException('Only the estate chairman can decide payouts.');
     }
     if (payout.initiatedBy === actorUserId) throw new ForbiddenException('Self-approval is not permitted.');
@@ -190,7 +195,7 @@ export class EstatePayoutService {
     });
     if (!payout) throw new NotFoundException('Payout request not found.');
     const membership = await this.membership(actorUserId, payout.estateId);
-    if (membership?.role !== ADMIN) throw new ForbiddenException('Only the estate administrator can execute payouts.');
+    if (membership?.role !== ADMIN && !(await this.isSuperAdmin(actorUserId))) throw new ForbiddenException('Only the estate administrator can execute payouts.');
     if (payout.status !== 'approved') throw new ConflictException('Payout must be approved before execution.');
     const key = process.env.PAYSTACK_SECRET_KEY;
     const demoMode = (process.env.FINANCIAL_DEMO_MODE ?? 'true').toLowerCase() !== 'false';

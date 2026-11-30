@@ -88724,7 +88724,7 @@ o=l.Q.a.a
 o=l.nL("Entity",o.length===0?"\u2014":o)
 n=l.at.a.a
 m=t.p
-m=A.nf(A.jr(A.c([B.QE,B.i1,B.Vz,B.cV,s,r,q,p,o,l.nL("Homes",n.length===0?"\u2014":n),l.nL("Documents",""+J.cN(l.db)),B.bv,A.nf(A.er(A.c([B.G5,B.z8,A.hj(A.ct("Submission activates the estate for platform vetting. Initial administrator credentials are provisioned only after approval.",k,k,k,B.RK,k,k),1)],m),B.az,B.L,B.ac,0),B.fw)],m),B.az,B.L,B.ac),k)
+m=A.nf(A.jr(A.c([B.QE,B.i1,B.Vz,B.cV,s,r,q,p,o,l.nL("Homes",n.length===0?"\u2014":n),l.nL("Documents",""+J.cN(l.db)),B.bv,A.nf(A.er(A.c([B.G5,B.z8,A.hj(A.ct("Submission places the estate in the platform review queue. You become its chairman only after super-admin approval.",k,k,k,B.RK,k,k),1)],m),B.az,B.L,B.ac,0),B.fw)],m),B.az,B.L,B.ac),k)
 s=m
 break A}return s},
 abY(){var s,r,q,p=this,o=null,n=A.j2(p.e,B.Gs,p.geM(),o,o,1,new A.arj()),m=p.ch,l=p.geM()?new A.ark(p):o,k=A.c([],t.FG)

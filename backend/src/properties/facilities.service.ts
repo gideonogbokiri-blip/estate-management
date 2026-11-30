@@ -2,6 +2,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type { CreateEstateFacilityDto, CreateFacilityBookingDto, ReviewFacilityBookingDto } from './facilities.dto.js';
 
 const MANAGERS = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER'] as const;
@@ -181,6 +182,7 @@ export class EstateFacilitiesService {
   }
 
   private async requireFacilityRead(actorId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(this.prisma, actorId)) return;
     const [manager, member, relation] = await Promise.all([
       this.prisma.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: { in: [...MANAGERS] }, estate: { status: 'ACTIVE' } }, select: { id: true } }),
       this.prisma.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } }, select: { id: true } }),
@@ -201,6 +203,7 @@ export class EstateFacilitiesService {
   }
 
   private async requirePropertyRelationship(tx: Prisma.TransactionClient | PrismaService, actorId: string, estateId: string, propertyId: string, startsAt: Date, endsAt: Date) {
+    if (await isPlatformSuperAdmin(tx, actorId)) return;
     const membership = await tx.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!membership) throw new ForbiddenException('Active estate membership is required to request a facility booking.');
     const property = await tx.estateProperty.findFirst({ where: { id: propertyId, estateId, status: { not: 'ARCHIVED' } }, select: { id: true } });
@@ -215,6 +218,7 @@ export class EstateFacilitiesService {
   }
 
   private async requireManager(tx: Prisma.TransactionClient | PrismaService, actorId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(tx, actorId)) return;
     const membership = await tx.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: { in: [...MANAGERS] }, estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!membership) throw new ForbiddenException('Active estate facility management access is required.');
   }

@@ -1,6 +1,7 @@
 ﻿import { ForbiddenException, Injectable } from '@nestjs/common';
 import { Prisma, type EstateRole } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 
 const MANAGEMENT_ROLES: EstateRole[] = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'];
 
@@ -9,6 +10,7 @@ export class ManagerResidentsService {
   constructor(private readonly prisma: PrismaService) {}
 
   private async requireManager(actorUserId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(this.prisma, actorUserId)) return;
     const membership = await this.prisma.estateMembership.findFirst({
       where: {
         userId: actorUserId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' },

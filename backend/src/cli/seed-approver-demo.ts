@@ -17,9 +17,9 @@ async function main() {
       select: { id: true },
     });
     await prisma.estateMembership.upsert({
-      where: { estateId_userId_role: { estateId: estate.id, userId: user.id, role: 'ESTATE_ADMINISTRATOR' } },
+      where: { estateId_userId_role: { estateId: estate.id, userId: user.id, role: 'ESTATE_CHAIRMAN' } },
       update: { status: 'ACTIVE' },
-      create: { estateId: estate.id, userId: user.id, role: 'ESTATE_ADMINISTRATOR' },
+      create: { estateId: estate.id, userId: user.id, role: 'ESTATE_CHAIRMAN' },
     });
     process.stdout.write(`Approver ready: ${email} / ${DEMO_PASSWORD}\n`);
   } finally {

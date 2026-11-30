@@ -1,6 +1,7 @@
 ﻿import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type { CreateEstateBudgetDto, DecideEstateBudgetDto } from './expenses.dto.js';
 
 const FINANCE_ROLES = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'] as const;
@@ -12,8 +13,9 @@ export class EstateBudgetsService {
 
   async list(actorId: string, estateId: string) {
     await this.requireRole(this.prisma, actorId, estateId, FINANCE_ROLES);
+    const isSuperAdmin = await isPlatformSuperAdmin(this.prisma, actorId);
     const memberships = await this.prisma.estateMembership.findMany({ where: { estateId, userId: actorId, status: 'ACTIVE' }, select: { role: true } });
-    const canDecide = memberships.some((membership) => APPROVER_ROLES.includes(membership.role as (typeof APPROVER_ROLES)[number]));
+    const canDecide = isSuperAdmin || memberships.some((membership) => APPROVER_ROLES.includes(membership.role as (typeof APPROVER_ROLES)[number]));
     const budgets = await this.prisma.estateBudget.findMany({
       where: { estateId }, orderBy: [{ periodStart: 'desc' }, { version: 'desc' }], take: 24,
       include: { lines: { include: { category: { select: { name: true, code: true } } } },
@@ -107,8 +109,10 @@ export class EstateBudgetsService {
     const reason = input.reason?.trim() ?? '';
     if (input.decision === 'reject' && !reason) throw new BadRequestException('A reason is required to reject a budget.');
     return this.prisma.$transaction(async (tx) => {
-      const membership = await tx.estateMembership.findFirst({ where: { estateId, userId: actorId, status: 'ACTIVE', role: { in: [...APPROVER_ROLES] }, estate: { status: 'ACTIVE' } }, select: { role: true } });
-      if (!membership) throw new ForbiddenException('An active estate administrator or finance manager role is required.');
+      if (!(await isPlatformSuperAdmin(tx, actorId))) {
+        const membership = await tx.estateMembership.findFirst({ where: { estateId, userId: actorId, status: 'ACTIVE', role: { in: [...APPROVER_ROLES] }, estate: { status: 'ACTIVE' } }, select: { role: true } });
+        if (!membership) throw new ForbiddenException('An active estate administrator or finance manager role is required.');
+      }
       await tx.$queryRaw`SELECT id FROM estate_budgets WHERE id = ${budgetId}::uuid AND estate_id = ${estateId}::uuid FOR UPDATE`;
       const budget = await tx.estateBudget.findFirst({ where: { id: budgetId, estateId }, include: { lines: true } });
       if (!budget) throw new NotFoundException('Budget not found in this estate.');
@@ -144,6 +148,7 @@ export class EstateBudgetsService {
   private date(value: Date) { return value.toISOString().slice(0, 10); }
   private validDate(value: string) { const parsed = new Date(`${value}T00:00:00.000Z`); return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value; }
   private async requireRole(db: PrismaService | Prisma.TransactionClient, actorId: string, estateId: string, roles: readonly string[]) {
+    if (await isPlatformSuperAdmin(db, actorId)) return;
     const membership = await db.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: { in: [...roles] as never }, estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!membership) throw new ForbiddenException('Active estate finance access is required.');
   }

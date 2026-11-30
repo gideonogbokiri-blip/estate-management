@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client.js';
 import type { Prisma as PrismaTypes } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type { CreateEstateChargeDto, CreateEstateChargeVersionDto, CreateEstateInvoiceDraftDto, CreateEstateSettlementPolicyDto, RecordEstateInvoiceSettlementDto } from './charges.dto.js';
 
 const MANAGER_ROLES = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'] as const;
@@ -247,10 +248,12 @@ export class EstateChargesService {
     const receiptNumber = `RCP-${settlementId.replaceAll('-', '').slice(0, 18).toUpperCase()}`;
     try {
       return await this.prisma.$transaction(async (tx) => {
-        const membership = await tx.estateMembership.findFirst({ where: {
-          userId: actorUserId, estateId, status: 'ACTIVE', role: { in: ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'FINANCE_MANAGER'] }, estate: { status: 'ACTIVE' },
-        }, select: { id: true } });
-        if (!membership) throw new ForbiddenException('Active estate finance or administrator access is required to reconcile bank transfers.');
+        if (!(await isPlatformSuperAdmin(tx, actorUserId))) {
+          const membership = await tx.estateMembership.findFirst({ where: {
+            userId: actorUserId, estateId, status: 'ACTIVE', role: { in: ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'FINANCE_MANAGER'] }, estate: { status: 'ACTIVE' },
+          }, select: { id: true } });
+          if (!membership) throw new ForbiddenException('Active estate finance or administrator access is required to reconcile bank transfers.');
+        }
 
         const duplicate = await tx.estateInvoiceSettlement.findFirst({ where: { estateId, normalizedBankReference } });
         if (duplicate) {
@@ -618,6 +621,7 @@ export class EstateChargesService {
   private hash(value: string) { return createHash('sha256').update(value, 'utf8').digest('hex'); }
 
   private async requireAccess(actorUserId: string, estateId: string, tx: Prisma.TransactionClient | PrismaService = this.prisma) {
+    if (await isPlatformSuperAdmin(tx, actorUserId)) return { estateId, actorUserId };
     const membership = await tx.estateMembership.findFirst({ where: {
       userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...MANAGER_ROLES] }, estate: { status: 'ACTIVE' },
     }, select: { id: true } });

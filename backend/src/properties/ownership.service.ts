@@ -7,6 +7,7 @@
 } from '@nestjs/common';
 import { OwnershipInterestStatus, OwnershipVerificationStatus, Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type {
   CreateOwnershipInterestDto,
   DecideOwnershipVerificationDto,
@@ -376,6 +377,7 @@ export class OwnershipService {
   }
 
   private async hasManagerMembership(actorUserId: string, estateId: string, tx: Prisma.TransactionClient | PrismaService = this.prisma) {
+    if (await isPlatformSuperAdmin(tx, actorUserId)) return true;
     const membership = await tx.estateMembership.findFirst({
       where: { userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...MANAGER_ROLES] }, estate: { status: 'ACTIVE' } },
       select: { id: true },

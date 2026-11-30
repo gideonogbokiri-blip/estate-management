@@ -1,6 +1,7 @@
 ﻿import { ForbiddenException, Injectable } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import { LedgerService } from './ledger.service.js';
 
 const MANAGEMENT_ROLES = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'];
@@ -10,11 +11,13 @@ export class EstateTreasuryService {
   constructor(private readonly prisma: PrismaService, private readonly ledger: LedgerService) {}
 
   async summary(actorUserId: string, estateId: string) {
-    const membership = await this.prisma.estateMembership.findFirst({
-      where: { estateId, userId: actorUserId, status: 'ACTIVE', role: { in: MANAGEMENT_ROLES as never } },
-      select: { id: true },
-    });
-    if (!membership) throw new ForbiddenException('Estate finance access is required.');
+    if (!(await isPlatformSuperAdmin(this.prisma, actorUserId))) {
+      const membership = await this.prisma.estateMembership.findFirst({
+        where: { estateId, userId: actorUserId, status: 'ACTIVE', role: { in: MANAGEMENT_ROLES as never } },
+        select: { id: true },
+      });
+      if (!membership) throw new ForbiddenException('Estate finance access is required.');
+    }
 
     const [collectionCredits, collectionDebits, invoices, expensesByStatus, pendingFunding, exceptions, walletRows] =
       await this.prisma.$transaction([

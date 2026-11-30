@@ -693,8 +693,8 @@ class _TerraEstateOnboardingWizardState
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Submission activates the estate for platform vetting. Initial '
-                      'administrator credentials are provisioned only after approval.',
+                      'Submission places the estate in the platform review queue. '
+                      'You become its chairman only after super-admin approval.',
                       style: const TextStyle(
                           fontSize: 11, color: TerraColors.muted, height: 1.5),
                     ),

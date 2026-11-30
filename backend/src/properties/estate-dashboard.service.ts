@@ -1,5 +1,6 @@
 ﻿import { ForbiddenException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 
 const MANAGER_ROLES = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'] as const;
 
@@ -8,14 +9,16 @@ export class EstateDashboardService {
   constructor(private readonly prisma: PrismaService) {}
 
   async summary(actorUserId: string, estateId: string) {
-    const membership = await this.prisma.estateMembership.findFirst({
-      where: {
-        userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...MANAGER_ROLES] },
-        estate: { status: 'ACTIVE' },
-      },
-      select: { id: true },
-    });
-    if (!membership) throw new ForbiddenException('Active estate management access is required.');
+    if (!(await isPlatformSuperAdmin(this.prisma, actorUserId))) {
+      const membership = await this.prisma.estateMembership.findFirst({
+        where: {
+          userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...MANAGER_ROLES] },
+          estate: { status: 'ACTIVE' },
+        },
+        select: { id: true },
+      });
+      if (!membership) throw new ForbiddenException('Active estate management access is required.');
+    }
 
     const today = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`);
     const [propertyCount, occupiedProperties, residentCount, pendingAccessRequests, activeTenancies, pendingTenancies, pendingOwnershipReviews, invoicesByCurrency] = await this.prisma.$transaction([

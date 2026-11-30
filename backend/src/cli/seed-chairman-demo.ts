@@ -53,7 +53,7 @@ async function main() {
           estateId: estate.id, userId: oldApprover.id,
           role: { in: ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN'] },
         },
-        data: { role: 'ESTATE_ADMINISTRATOR', status: 'ACTIVE' },
+        data: { role: 'ESTATE_CHAIRMAN', status: 'ACTIVE' },
       });
     }
 

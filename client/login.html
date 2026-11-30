@@ -208,7 +208,7 @@
         <div class="choices" id="intent" role="radiogroup" aria-label="Account intent">
           <button class="choice selected" type="button" role="radio" aria-checked="true" data-intent="estate">
             <span class="ico">▣</span>
-            <span><strong>Create an estate</strong><small>Register your estate and invite its first administrator.</small></span>
+            <span><strong>Create an estate</strong><small>Register your estate; once approved you become its chairman.</small></span>
           </button>
           <button class="choice" type="button" role="radio" aria-checked="false" data-intent="tenant">
             <span class="ico">♟</span>
@@ -257,17 +257,17 @@
     const intents = {
       estate: {
         heading: 'Create an estate',
-        hint: 'You will complete the estate application next: name, address, homes and initial administrator.',
+        hint: 'You will complete the estate application next: name, address, homes and estate details.',
         path: '/onboarding/',
       },
       tenant: {
         heading: 'Create as tenant',
-        hint: 'After creating your account you will find your estate and request access. An estate administrator approves the request.',
+        hint: 'After creating your account you will find your estate and request access. Your estate chairman approves the request.',
         path: '/join-estate/',
       },
       landlord: {
         heading: 'Create as landlord',
-        hint: 'An estate administrator must verify your ownership before your properties appear in the landlord portfolio.',
+        hint: 'Your estate chairman must verify your ownership before your properties appear in the landlord portfolio.',
         path: '/landlord-live/',
       },
     };
@@ -321,7 +321,7 @@
 
     function destination(estateRoles, hasPlatform, hasApplication) {
       if (hasPlatform) return '/platform/';
-      if (estateRoles.some((role) => ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'].includes(role))) return '/admin/';
+      if (estateRoles.some((role) => ['ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'].includes(role))) return '/admin/';
       if (estateRoles.includes('SECURITY_OFFICER')) return '/security/';
       if (estateRoles.includes('LANDLORD')) return '/landlord-live/';
       if (estateRoles.includes('RESIDENT')) return '/web/';

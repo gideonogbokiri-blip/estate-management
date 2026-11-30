@@ -95,7 +95,7 @@ async function main() {
       ));
 
       await tx.estateMembership.createMany({ data: [
-        { estateId: estate.id, userId: manager.id, role: 'ESTATE_ADMINISTRATOR' },
+        { estateId: estate.id, userId: manager.id, role: 'ESTATE_CHAIRMAN' },
         { estateId: estate.id, userId: resident.id, role: 'RESIDENT' },
       ] });
       await tx.propertyOccupancy.create({ data: {

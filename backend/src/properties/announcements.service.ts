@@ -1,6 +1,7 @@
 ﻿import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin, SUPER_ADMIN_ESTATE_ROLE } from '../platform-access/platform-access.js';
 import type { CreateEstateAnnouncementDto } from './announcements.dto.js';
 
 const STAFF_ROLES = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER'] as const;
@@ -100,6 +101,7 @@ export class EstateAnnouncementsService {
   }
 
   private async requireStaff(actorUserId: string, estateId: string, tx: Prisma.TransactionClient | PrismaService = this.prisma) {
+    if (await isPlatformSuperAdmin(tx, actorUserId)) return { role: SUPER_ADMIN_ESTATE_ROLE };
     const membership = await tx.estateMembership.findFirst({
       where: { userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...STAFF_ROLES] }, estate: { status: 'ACTIVE' } },
       select: { role: true },

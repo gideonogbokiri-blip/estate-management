@@ -2,6 +2,7 @@
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type { CreateMaintenanceRequestDto, MaintenanceQueueQueryDto, ReviewMaintenanceRequestDto } from './maintenance.dto.js';
 
 const { createMaintenanceRequestUseCase } = require('../../modules/operations/create-maintenance-request.js') as {
@@ -125,7 +126,7 @@ export class MaintenanceService {
         },
         select: { estateId: true },
       });
-      if (memberships.length === 0) {
+      if (memberships.length === 0 && !(await isPlatformSuperAdmin(tx, actorUserId))) {
         throw new ForbiddenException('Active landlord access is required to view property maintenance.');
       }
 
@@ -318,6 +319,13 @@ export class MaintenanceService {
   }
 
   private async resolvePropertyAccess(tx: Prisma.TransactionClient | PrismaService, actorUserId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(tx, actorUserId)) {
+      const properties = await tx.estateProperty.findMany({
+        where: { estateId, status: { not: 'ARCHIVED' } }, select: { id: true },
+      });
+      return { estateId, userId: actorUserId, propertyIds: properties.map((property) => property.id),
+        active: true, mayViewMaintenance: true, maySubmitMaintenance: true };
+    }
     const today = currentDate();
     const [occupancies, tenancies, ownerships] = await Promise.all([
       tx.propertyOccupancy.findMany({ where: { residentId: actorUserId, estateId, status: 'ACTIVE', effectiveFrom: { lte: today }, OR: [{ effectiveTo: null }, { effectiveTo: { gte: today } }], estate: { status: 'ACTIVE' }, property: { status: { not: 'ARCHIVED' } } }, select: { propertyId: true } }),
@@ -329,6 +337,7 @@ export class MaintenanceService {
   }
 
   private async requireManager(actorUserId: string, estateId: string, tx: Prisma.TransactionClient | PrismaService = this.prisma) {
+    if (await isPlatformSuperAdmin(tx, actorUserId)) return;
     const membership = await tx.estateMembership.findFirst({ where: {
       userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...MANAGER_ROLES] }, estate: { status: 'ACTIVE' },
     }, select: { id: true } });

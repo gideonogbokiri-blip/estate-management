@@ -8,6 +8,7 @@
 } from '@nestjs/common';
 import { Prisma, PropertyStatus } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import { validatePropertyDraft } from '../../modules/properties/property.js';
 import type {
   PropertyDraftDto,
@@ -58,6 +59,16 @@ export class PropertiesService {
   }
 
   async listMyEstates(actorUserId: string) {
+    if (await isPlatformSuperAdmin(this.prisma, actorUserId)) {
+      const estates = await this.prisma.estate.findMany({
+        where: { status: 'ACTIVE' }, orderBy: { name: 'asc' }, take: 200,
+        select: { id: true, estateCode: true, name: true, estateType: true, address: true, state: true, lga: true },
+      });
+      return { items: estates.map((estate) => ({
+        ...estate,
+        roles: ['platform_super_admin', 'estate_chairman', 'estate_manager', 'finance_manager'],
+      })) };
+    }
     const memberships = await this.prisma.estateMembership.findMany({
       where: {
         userId: actorUserId,
@@ -102,6 +113,18 @@ export class PropertiesService {
   }
 
   async listMyManagementEstates(actorUserId: string) {
+    if (await isPlatformSuperAdmin(this.prisma, actorUserId)) {
+      const estates = await this.prisma.estate.findMany({
+        where: { status: 'ACTIVE' }, orderBy: { name: 'asc' }, take: 200,
+        select: { id: true, name: true, address: true, state: true, lga: true },
+      });
+      return { items: estates.map((estate) => ({
+        id: estate.id,
+        name: estate.name,
+        location: [estate.address, estate.lga, estate.state].filter(Boolean).join(', '),
+        roles: ['platform_super_admin', 'estate_chairman', 'estate_manager', 'finance_manager'],
+      })) };
+    }
     const rows = await this.prisma.estateMembership.findMany({
       where: { userId: actorUserId, status: 'ACTIVE', role: { in: [...MANAGER_ROLES, 'FINANCE_MANAGER'] }, estate: { status: 'ACTIVE' } },
       orderBy: { estate: { name: 'asc' } },
@@ -533,7 +556,7 @@ export class PropertiesService {
       include: { estate: { select: { id: true, name: true } }, applicant: { select: { id: true, displayName: true, emailNormalized: true, phone: true } }, property: { select: { id: true, code: true } } },
     });
     if (!request) throw new NotFoundException('Resident join request not found.');
-    if (request.applicantId !== actorUserId) {
+    if (request.applicantId !== actorUserId && !(await isPlatformSuperAdmin(this.prisma, actorUserId))) {
       const reviewer = await this.prisma.estateMembership.findFirst({ where: {
         userId: actorUserId, estateId: request.estateId, status: 'ACTIVE', role: { in: [...MANAGER_ROLES] }, estate: { status: 'ACTIVE' },
       }, select: { id: true } });
@@ -637,6 +660,7 @@ export class PropertiesService {
     estateId: string,
     tx: Prisma.TransactionClient | PrismaService = this.prisma,
   ) {
+    if (await isPlatformSuperAdmin(tx, actorUserId)) return { id: 'platform-super-admin' } as any;
     const membership = await tx.estateMembership.findFirst({
       where: {
         userId: actorUserId,

@@ -9,6 +9,7 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import { LedgerService } from './ledger.service.js';
 
 const PAYSTACK_BASE = process.env.PAYSTACK_BASE_URL ?? 'https://api.paystack.co';
@@ -77,11 +78,14 @@ export class EstateWalletService {
   }
 
   async provision(userId: string, estateId: string) {
-    const membership = await this.prisma.estateMembership.findFirst({
-      where: { userId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
-      select: { id: true },
-    });
-    if (!membership) throw new ForbiddenException('Active estate membership is required.');
+    const [membership, superAdmin] = await Promise.all([
+      this.prisma.estateMembership.findFirst({
+        where: { userId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
+        select: { id: true },
+      }),
+      isPlatformSuperAdmin(this.prisma, userId),
+    ]);
+    if (!membership && !superAdmin) throw new ForbiddenException('Active estate membership is required.');
     const user = await this.prisma.user.findUnique({
       where: { id: userId }, select: { emailNormalized: true, displayName: true },
     });
@@ -231,11 +235,14 @@ export class EstateWalletService {
     if (!idempotencyKey || !/^[A-Za-z0-9._~-]{24,128}$/.test(idempotencyKey)) {
       throw new BadRequestException('A valid Idempotency-Key is required.');
     }
-    const membership = await this.prisma.estateMembership.findFirst({
-      where: { userId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
-      select: { id: true },
-    });
-    if (!membership) throw new ForbiddenException('Active estate membership is required.');
+    const [membership, superAdmin] = await Promise.all([
+      this.prisma.estateMembership.findFirst({
+        where: { userId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
+        select: { id: true },
+      }),
+      isPlatformSuperAdmin(this.prisma, userId),
+    ]);
+    if (!membership && !superAdmin) throw new ForbiddenException('Active estate membership is required.');
     const wallet = await this.prisma.estateWallet.findUnique({
       where: { estateId_userId_currency: { estateId, userId, currency: CURRENCY } },
     });

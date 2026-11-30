@@ -2,6 +2,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type { CreateEstateGateDto } from './gate-security.dto.js';
 
 const { createGateVisitCheckInUseCase } = require('../../modules/visitors/check-in-gate-visit.js') as { createGateVisitCheckInUseCase: (ports: any) => (input: any) => Promise<any> };
@@ -307,10 +308,14 @@ export class GateSecurityService {
   async listAccessEvents(actorUserId: string, estateId: string, query: {
     gateId?: string; eventKind?: string; from?: string; to?: string; page: number; pageSize: number;
   }) {
-    const manager = await this.prisma.estateMembership.findFirst({
-      where: { estateId, userId: actorUserId, role: { in: [...MANAGER_ROLES] }, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
-      select: { id: true },
-    });
+    const [managerMembership, superAdmin] = await Promise.all([
+      this.prisma.estateMembership.findFirst({
+        where: { estateId, userId: actorUserId, role: { in: [...MANAGER_ROLES] }, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
+        select: { id: true },
+      }),
+      isPlatformSuperAdmin(this.prisma, actorUserId),
+    ]);
+    const manager = Boolean(managerMembership) || superAdmin;
     let assignedGateIds: string[] | undefined;
     if (!manager) {
       assignedGateIds = (await this.prisma.estateGateAssignment.findMany({
@@ -361,11 +366,14 @@ export class GateSecurityService {
   }
 
   async listSecurityContacts(actorUserId: string, estateId: string) {
-    const membership = await this.prisma.estateMembership.findFirst({
-      where: { estateId, userId: actorUserId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
-      select: { id: true },
-    });
-    if (!membership) throw new ForbiddenException('Active estate membership is required.');
+    const [membership, superAdmin] = await Promise.all([
+      this.prisma.estateMembership.findFirst({
+        where: { estateId, userId: actorUserId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
+        select: { id: true },
+      }),
+      isPlatformSuperAdmin(this.prisma, actorUserId),
+    ]);
+    if (!membership && !superAdmin) throw new ForbiddenException('Active estate membership is required.');
     const items = await this.prisma.estateSecurityContact.findMany({
       where: { estateId, active: true },
       select: { id: true, label: true, displayName: true, phoneDisplay: true },
@@ -415,6 +423,7 @@ export class GateSecurityService {
     return tx.auditEvent.create({ data: { actorUserId: event.actorUserId, scope: event.scope, estateId: event.estateId, action: event.action, targetType: event.targetType, targetId: event.targetId, outcome: event.outcome, reason: event.reason ?? null, occurredAt: new Date(event.occurredAt), metadata: { gateId: event.gateId } } });
   }
   private async requireManager(actorUserId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(this.prisma, actorUserId)) return;
     const manager = await this.prisma.estateMembership.findFirst({ where: { estateId, userId: actorUserId, role: { in: [...MANAGER_ROLES] }, status: 'ACTIVE', estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!manager) throw new ForbiddenException('Active estate management access is required.');
   }

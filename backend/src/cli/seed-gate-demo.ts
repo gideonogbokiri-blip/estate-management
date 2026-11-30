@@ -109,7 +109,7 @@ async function main() {
     const administrator = await prisma.estateMembership.findFirst({
       where: {
         estateId: estate.id,
-        role: { in: ['ESTATE_ADMINISTRATOR', 'ESTATE_MANAGER'] },
+        role: { in: ['ESTATE_CHAIRMAN', 'ESTATE_MANAGER'] },
         status: 'ACTIVE',
       },
       select: { userId: true },

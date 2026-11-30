@@ -1,6 +1,7 @@
 ﻿import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma, type EstateRole } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin, SUPER_ADMIN_ESTATE_ROLE } from '../platform-access/platform-access.js';
 import type { AddHouseholdMemberDto, DecideHouseholdMemberDto, EndHouseholdMemberDto } from './household.dto.js';
 
 const MANAGEMENT_ROLES: EstateRole[] = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'];
@@ -21,7 +22,8 @@ export class HouseholdService {
     return `${part('year')}-${part('month')}-${part('day')}`;
   }
 
-  private async membership(actorUserId: string, estateId: string, managementOnly = false) {
+  private async membership(actorUserId: string, estateId: string, managementOnly = false): Promise<{ role: EstateRole }> {
+    if (await isPlatformSuperAdmin(this.prisma, actorUserId)) return { role: SUPER_ADMIN_ESTATE_ROLE as EstateRole };
     const membership = await this.prisma.estateMembership.findFirst({
       where: {
         userId: actorUserId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' },

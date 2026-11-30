@@ -2,6 +2,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import { PrivateDocumentsService } from '../private-documents/private-documents.service.js';
 import { EstateNotificationsService } from './notifications.service.js';
 import type { CreateSecurityIncidentDto, ReviewSecurityIncidentDto } from './incidents.dto.js';
@@ -26,11 +27,14 @@ export class SecurityIncidentsService {
     const reference = `INC-${incidentId.replaceAll('-', '').slice(0, 10).toUpperCase()}`;
     try {
       return await this.prisma.$transaction(async (tx) => {
-        const membership = await tx.estateMembership.findFirst({
-          where: { userId: actorId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
-          select: { id: true },
-        });
-        if (!membership) throw new ForbiddenException('Active membership in this estate is required to report an incident.');
+        const [membership, superAdmin] = await Promise.all([
+          tx.estateMembership.findFirst({
+            where: { userId: actorId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } },
+            select: { id: true },
+          }),
+          isPlatformSuperAdmin(tx, actorId),
+        ]);
+        if (!membership && !superAdmin) throw new ForbiddenException('Active membership in this estate is required to report an incident.');
         const incident = await tx.estateSecurityIncident.create({ data: {
           id: incidentId, estateId, reference, category: input.category, priority: input.priority, description,
           locationDescription: input.locationDescription?.trim() || null, observedAt, reporterUserId: actorId,
@@ -193,11 +197,13 @@ export class SecurityIncidentsService {
   }
 
   private async requireMembership(db: PrismaService | Prisma.TransactionClient, actorId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(db, actorId)) return;
     const membership = await db.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!membership) throw new ForbiddenException('Active membership in this estate is required.');
   }
 
   private async requireReviewer(db: PrismaService | Prisma.TransactionClient, actorId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(db, actorId)) return;
     const membership = await db.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: { in: [...REVIEWERS] }, estate: { status: 'ACTIVE' } }, select: { id: true } });
     if (!membership) throw new ForbiddenException('Active estate manager or security officer access is required.');
   }

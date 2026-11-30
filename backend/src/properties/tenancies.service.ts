@@ -7,6 +7,7 @@
 } from '@nestjs/common';
 import { Prisma, RentFrequency, TenancyStatus } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type { ApproveTenancyDto, CreateTenancyDto, TenancyQueryDto, TerminateTenancyDto } from './tenancies.dto.js';
 
 const MANAGER_ROLES = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER'] as const;
@@ -315,6 +316,7 @@ export class TenanciesService {
   }
 
   private async requireManager(actorUserId: string, estateId: string, tx: Prisma.TransactionClient | PrismaService = this.prisma) {
+    if (await isPlatformSuperAdmin(tx, actorUserId)) return;
     const membership = await tx.estateMembership.findFirst({
       where: { userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...MANAGER_ROLES] }, estate: { status: 'ACTIVE' } }, select: { id: true },
     });
@@ -322,6 +324,7 @@ export class TenanciesService {
   }
 
   private async requireFinanceAccess(actorUserId: string, estateId: string) {
+    if (await isPlatformSuperAdmin(this.prisma, actorUserId)) return;
     const membership = await this.prisma.estateMembership.findFirst({
       where: { userId: actorUserId, estateId, status: 'ACTIVE', role: { in: [...FINANCE_MANAGER_ROLES] }, estate: { status: 'ACTIVE' } }, select: { id: true },
     });
