@@ -73,7 +73,7 @@ LANCON is operated centrally by us as the platform super admin. There is no long
 - Existing `ESTATE_ADMINISTRATOR` memberships were converted to `ESTATE_CHAIRMAN` on the hosted database with `npm run migrate:admin-to-chairman -- --confirm-admin-to-chairman --allow-remote-demo-seed` (2 converted, 0 remaining).
 - On super-admin approval of a new estate application, the applicant automatically receives `ESTATE_CHAIRMAN` for that estate; the super admin may override the assignee with an explicit choice. Only the platform super admin can approve an estate.
 
-Login routing: platform super admin → `/platform/`; each estate's chairman (the applicant's own account) → `/admin/` scoped to that estate only; manager/finance → `/admin/` scoped to their estate. Estate administrator is no longer routed anywhere.
+Login routing: platform super admin → `/platform/`. Everyone else enters under their estate: `/estate/<slug>/` — for example `/estate/terra-crest/`. The serverless function `api/estate-route.js` reads the session cookie, resolves the actor's role for that estate from the API, and serves the matching bundle (chairman → admin, security → security, landlord → landlord-live, resident → web). It works immediately for a newly approved estate; no per-estate static build or redeploy is needed. The old role URLs (`/web/`, `/admin/`, `/security/`, `/landlord-live/`) still load the bundles directly. Estate administrator is no longer routed anywhere.
 
 ### Navigation additions
 

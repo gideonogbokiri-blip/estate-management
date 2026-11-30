@@ -319,12 +319,20 @@
       return { ok: response.ok, status: response.status, body };
     }
 
-    function destination(estateRoles, hasPlatform, hasApplication) {
+    function slugify(value) {
+      return String(value || '').normalize('NFKD').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function destination(items, hasPlatform, hasApplication) {
       if (hasPlatform) return '/platform/';
-      if (estateRoles.some((role) => ['ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'].includes(role))) return '/admin/';
-      if (estateRoles.includes('SECURITY_OFFICER')) return '/security/';
-      if (estateRoles.includes('LANDLORD')) return '/landlord-live/';
-      if (estateRoles.includes('RESIDENT')) return '/web/';
+      const priority = ['ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER',
+        'SECURITY_OFFICER', 'LANDLORD', 'RESIDENT'];
+      for (const role of priority) {
+        const estate = (items || []).find((item) =>
+          (item.roles || []).map((r) => String(r).toUpperCase()).includes(role));
+        if (estate) return '/estate/' + slugify(estate.name) + '/';
+      }
       if (hasApplication) return '/onboarding/';
       return '/onboarding/';
     }
@@ -341,13 +349,13 @@
       if (!token) throw new Error('The service did not return a session.');
       localStorage.setItem('estate_shared_accessToken', token);
       localStorage.setItem('estate_shared_refreshToken', session.refreshToken || '');
+      // The estate URL is resolved server-side from this cookie, so a newly
+      // approved estate works immediately without a new static deployment.
+      document.cookie = 'lancon_token=' + encodeURIComponent(token) + '; path=/; max-age=86400; SameSite=Lax';
       const estates = await get('/estate/estates/mine', token);
-      const estateRoles = (estates.body.items || [])
-        .flatMap((item) => item.roles || [])
-        .map((role) => String(role).toUpperCase());
       const platform = await get('/platform/admin/estates?pageSize=1', token);
       const application = await get('/estate/applications/mine', token);
-      window.location.assign(overridePath || destination(estateRoles, platform.ok, (application.body.items || []).length > 0));
+      window.location.assign(overridePath || destination(estates.body.items || [], platform.ok, (application.body.items || []).length > 0));
     }
 
     function withBusy(button, task) {

@@ -5,9 +5,15 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 30
+    },
+    "api/estate-route.js": {
+      "maxDuration": 10,
+      "includeFiles": "client/build/**"
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" }
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/estate/:slug", "destination": "/api/estate-route.js" },
+    { "source": "/estate/:slug/", "destination": "/api/estate-route.js" }
   ]
 }
