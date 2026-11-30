@@ -3,231 +3,183 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#4a7c59" />
+  <meta name="theme-color" content="#0d3b30" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>LANCON | Sign in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,500;0,600;0,700;1,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --green: #4a7c59;
-      --green-deep: #35593f;
-      --cream: #faf6f0;
-      --warm: #efe6d9;
-      --amber: #705c30;
-      --ink: #2e322f;
-      --muted: #7b8079;
-      --line: #e5dccf;
-      --white: #fffdf9;
+      color-scheme: light;
+      font-family: 'Nunito Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+      color: #17231e;
+      --forest: #0d3b30;
+      --forest-2: #115644;
+      --leaf: #258565;
+      --muted: #6d7b74;
+      --line: #e2eae5;
+      --card: #ffffff;
+      --field: #fbfdfb;
     }
     * { box-sizing: border-box; }
     html, body { min-height: 100%; margin: 0; }
     body {
-      font-family: 'Nunito Sans', system-ui, sans-serif;
-      color: var(--ink);
-      background: linear-gradient(135deg, rgba(250,246,240,.93), rgba(250,246,240,.72)),
-        url('family-background.jpg') center center / cover fixed;
       min-height: 100vh;
+      background: radial-gradient(circle at 12% 12%, #155a47 0, transparent 38%),
+                  radial-gradient(circle at 92% 88%, #0a2f27 0, transparent 42%),
+                  var(--forest);
       display: grid;
       place-items: center;
-      padding: 28px 18px 40px;
+      padding: 32px 20px;
     }
     body.dark {
+      --forest: #0a1c15;
+      --forest-2: #123d2f;
+      --muted: #a8bbad;
+      --line: #2a3c31;
+      --card: #14221b;
+      --field: #1b2a22;
       color: #e7eee9;
-      background: linear-gradient(135deg, rgba(11,20,15,.93), rgba(11,20,15,.76)),
-        url('family-background.jpg') center center / cover fixed;
     }
-    body.dark .card, body.dark .soft, body.dark .join-strip, body.dark .badge {
-      background: #14221b; color: #e7eee9; border-color: #2a3c31;
+    .shell {
+      width: min(980px, 100%);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: 0 30px 80px rgba(3,19,15,.4);
     }
-    body.dark .field, body.dark .mode-switches, body.dark .choice, body.dark .soft {
-      background: #1b2a22; color: #e7eee9; border-color: #2a3c31;
+    .visual {
+      position: relative;
+      min-height: 560px;
+      background-image: linear-gradient(180deg, rgba(13,59,48,.6) 0%, rgba(13,59,48,.15) 45%, rgba(13,59,48,.88) 100%),
+        url('family-background.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 34px;
     }
-    body.dark .tab { color: #9fb3a5; }
-    body.dark .tab[aria-selected="true"] { background: #1b2a22; color: #7ddba8; }
-    body.dark .mark { background: #1b2a22; }
-    body.dark .choice.selected, body.dark .mode.active { background: #23412f; color: #7ddba8; }
+    .visual::after {
+      content: "";
+      position: absolute;
+      inset: auto -40% -45% auto;
+      width: 70%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(23,128,91,.4);
+      pointer-events: none;
+    }
+    .brand { position: absolute; top: 28px; left: 30px; display: flex; align-items: center; gap: 10px; z-index: 2; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); }
+    .brand-mark svg { width: 19px; height: 19px; display: block; }
+    .brand strong { display: block; font-size: 16px; letter-spacing: .4px; }
+    .brand small { display: block; font-size: 10px; opacity: .85; }
+    .visual h1 {
+      position: relative; z-index: 1; margin: 0 0 10px; max-width: 400px;
+      font-family: 'Literata', Georgia, serif;
+      font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -1px;
+    }
+    .visual p { position: relative; z-index: 1; margin: 0; max-width: 360px; color: #e8f2ed; font-size: 13px; line-height: 1.65; }
+    .resident-chip {
+      position: relative; z-index: 1; display: flex; align-items: center; gap: 10px;
+      margin-top: 22px; padding: 9px 12px; border-radius: 14px;
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(6px);
+    }
+    .resident-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    .resident-chip strong { display: block; font-size: 12px; }
+    .resident-chip span { display: block; font-size: 10px; opacity: .85; }
+    .resident-chip em { margin-left: auto; font-style: normal; font-size: 10px; font-weight: 800; }
+    .panel { padding: 38px 38px 30px; display: flex; flex-direction: column; }
+    .panel-head h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.6px; font-family: 'Literata', Georgia, serif; }
+    .panel-head p { margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .tabs { display: flex; gap: 4px; padding: 4px; background: var(--field); border-radius: 12px; margin-bottom: 18px; }
+    .tab { flex: 1; padding: 10px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--card); color: var(--forest); box-shadow: 0 2px 8px rgba(14,80,61,.1); }
+    body.dark .tab[aria-selected="true"] { color: #7ddba8; }
+    .mode-switches { display: flex; gap: 8px; margin-bottom: 18px; }
+    .mode { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--field); color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .mode.active { border-color: var(--leaf); color: var(--leaf); background: rgba(37,133,101,.1); }
+    form { display: none; }
+    form.active { display: block; }
+    label { display: flex; justify-content: space-between; align-items: center; margin: 0 0 6px; font-size: 12px; font-weight: 700; }
+    label span { color: var(--muted); font-size: 10px; font-weight: 600; }
+    label a, label .link { color: var(--leaf); font-size: 11px; font-weight: 700; text-decoration: none; }
+    .field { width: 100%; padding: 12px 13px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 11px; font: inherit; font-size: 14px; background: var(--field); color: inherit; }
+    .field:focus { outline: 2px solid #9ec9ae; border-color: var(--leaf); background: var(--card); }
+    .password-row { position: relative; }
+    .password-row .eye { position: absolute; right: 10px; top: 9px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; }
+    .between { display: flex; align-items: center; justify-content: space-between; margin: -2px 0 16px; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .check input { accent-color: var(--leaf); }
+    .primary { width: 100%; padding: 13px; border: 0; border-radius: 11px; background: var(--forest); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    body.dark .primary { background: var(--leaf); color: #08150f; }
+    .primary:hover { background: var(--forest-2); }
+    .primary:disabled { opacity: .6; cursor: wait; }
+    .soft { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--field); color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: not-allowed; }
+    .divider { text-align: center; color: var(--muted); font-size: 10px; margin: 16px 0 10px; }
+    .choices { display: grid; gap: 8px; margin-bottom: 18px; }
+    .choice { display: flex; align-items: flex-start; gap: 11px; width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+    .choice.selected { border-color: var(--leaf); background: rgba(37,133,101,.1); }
+    .choice .ico { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 10px; background: rgba(37,133,101,.14); color: var(--leaf); }
+    .choice strong { display: block; font-size: 13px; }
+    .choice small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .hint { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .error { margin-top: 12px; color: #a32c2c; font-size: 12px; min-height: 18px; }
+    .note { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .join-strip { margin-top: 16px; padding: 12px; border-radius: 12px; background: var(--field); text-align: center; font-size: 12px; color: var(--muted); }
+    .join-strip button { display: block; width: 100%; margin-top: 9px; padding: 10px; border: 0; border-radius: 10px; background: rgba(37,133,101,.12); color: var(--leaf); font: inherit; font-weight: 800; cursor: pointer; }
+    .foot { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.6; }
+    .foot strong { color: var(--leaf); }
     .theme-toggle {
-      position: fixed; top: 16px; right: 18px; z-index: 10;
+      position: fixed; top: 16px; right: 18px; z-index: 20;
       width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
-      background: rgba(255,253,249,.9); color: var(--green);
+      background: rgba(255,255,255,.9); color: var(--forest);
       cursor: pointer; font-size: 18px; display: grid; place-items: center;
     }
     body.dark .theme-toggle { background: #1b2a22; color: #7ddba8; border-color: #2a3c31; }
-    .shell { width: min(460px, 100%); }
-    .brand { text-align: center; margin-bottom: 22px; }
-    .mark {
-      width: 66px; height: 66px; margin: 0 auto 16px;
-      border-radius: 50%; display: grid; place-items: center;
-      background: #dce9dd; color: var(--green);
-      box-shadow: 0 4px 20px rgba(46,50,48,.06);
+    @media (max-width: 760px) {
+      .shell { grid-template-columns: 1fr; }
+      .visual { min-height: 220px; padding: 22px; }
+      .visual h1 { font-size: 23px; }
+      .visual p, .resident-chip { display: none; }
+      .panel { padding: 26px 22px; }
+      .theme-toggle { top: 10px; right: 10px; }
     }
-    .mark svg { width: 32px; height: 32px; }
-    .kicker {
-      font-size: 11px; font-weight: 800; letter-spacing: 2.4px;
-      color: var(--amber); text-transform: uppercase;
-    }
-    h1 {
-      font-family: 'Literata', Georgia, serif;
-      font-size: clamp(28px, 7vw, 38px); line-height: 1.15;
-      margin: 8px 0 2px; letter-spacing: -.8px;
-    }
-    h1 em { color: var(--green); font-style: italic; }
-    .scene {
-      margin: 18px 0 22px; border-radius: 18px; overflow: hidden;
-      position: relative; min-height: 130px;
-      background: linear-gradient(180deg, rgba(74,124,89,.05), rgba(74,124,89,.35)),
-        url('family-background.jpg') center 42% / cover;
-    }
-    .badges { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 8px; }
-    .estate-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
-    body.dark .estate-note { color: #a8bbad; }
-    .resident-strip {
-      display: flex; align-items: center; gap: 12px; margin: -8px 0 16px;
-      padding: 10px 14px; border-radius: 14px;
-      background: rgba(255,253,249,.9); border: 1px solid var(--line);
-    }
-    .resident-strip img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
-    .resident-strip div { display: flex; flex-direction: column; line-height: 1.35; }
-    .resident-strip strong { font-size: 12px; color: var(--ink); }
-    .resident-strip span { font-size: 10px; color: var(--muted); }
-    .resident-strip small { margin-left: auto; font-size: 10px; font-weight: 800; color: var(--green); }
-    body.dark .resident-strip { background: #14221b; border-color: #2a3c31; }
-    body.dark .resident-strip strong { color: #e7eee9; }
-    body.dark .resident-strip span { color: #a8bbad; }
-    .badge {
-      flex: 1; text-align: center; font-size: 11px; font-weight: 700;
-      padding: 9px 6px; border-radius: 12px;
-      background: rgba(255,253,249,.92); color: var(--green);
-      backdrop-filter: blur(6px);
-    }
-    .card {
-      background: var(--white); border-radius: 22px; padding: 26px 24px 22px;
-      box-shadow: 0 4px 20px rgba(46,50,48,.06);
-    }
-    .tabs {
-      display: flex; padding: 4px; background: var(--warm);
-      border-radius: 12px; margin-bottom: 22px;
-    }
-    .tab {
-      flex: 1; border: 0; border-radius: 9px; padding: 11px;
-      background: transparent; color: var(--muted);
-      font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
-    }
-    .tab[aria-selected="true"] {
-      background: var(--white); color: var(--green);
-      box-shadow: 0 2px 8px rgba(46,50,48,.06);
-    }
-    form { display: none; }
-    form.active { display: block; }
-    .mode-switches { display: flex; gap: 8px; margin-bottom: 18px; }
-    .mode {
-      flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 11px;
-      background: var(--cream); color: var(--muted); font: inherit;
-      font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .mode.active { border-color: var(--green); color: var(--green); background: #edf5ee; }
-    label {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; font-weight: 800; margin: 0 0 7px;
-    }
-    label a, label .link { color: var(--green); font-weight: 700; font-size: 11px; text-decoration: none; }
-    .field {
-      width: 100%; padding: 14px 14px; margin-bottom: 18px;
-      border: 1px solid var(--line); border-radius: 12px;
-      background: var(--cream); font: inherit; font-size: 14px; color: var(--ink);
-    }
-    .field:focus { outline: 3px solid rgba(74,124,89,.18); border-color: var(--green); }
-    .password-row { position: relative; }
-    .password-row .eye {
-      position: absolute; right: 12px; top: 12px; border: 0; background: transparent;
-      color: var(--muted); cursor: pointer; font-size: 16px;
-    }
-    .between { display: flex; align-items: center; justify-content: space-between; margin: -4px 0 18px; }
-    .check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
-    .check input { accent-color: var(--green); width: 16px; height: 16px; }
-    .primary {
-      width: 100%; padding: 15px; border: 0; border-radius: 12px;
-      background: var(--green); color: #fff; font: inherit;
-      font-size: 15px; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 4px 20px rgba(46,50,48,.06);
-    }
-    .primary:hover { background: var(--green-deep); }
-    .primary:disabled { opacity: .6; cursor: wait; }
-    .divider {
-      text-align: center; font-size: 11px; color: var(--muted);
-      margin: 20px 0 14px; position: relative;
-    }
-    .divider::before, .divider::after {
-      content: ''; position: absolute; top: 50%; width: 28%; height: 1px; background: var(--line);
-    }
-    .divider::before { left: 0; } .divider::after { right: 0; }
-    .soft {
-      width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 12px;
-      background: var(--warm); color: var(--amber); font: inherit;
-      font-size: 13px; font-weight: 800; cursor: pointer;
-    }
-    .choices { display: grid; gap: 8px; margin: 4px 0 18px; }
-    .choice {
-      display: flex; align-items: flex-start; gap: 12px; width: 100%;
-      padding: 12px; border: 1px solid var(--line); border-radius: 12px;
-      background: var(--cream); text-align: left; font: inherit; color: var(--ink); cursor: pointer;
-    }
-    .choice.selected { border-color: var(--green); background: #edf5ee; }
-    .choice .ico {
-      width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px;
-      background: #dce9dd; color: var(--green); display: grid; place-items: center;
-    }
-    .choice strong { display: block; font-size: 13px; }
-    .choice small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; line-height: 1.45; }
-    .error { color: #a33; font-size: 12px; min-height: 18px; margin-top: 12px; text-align: center; }
-    .foot { text-align: center; margin-top: 22px; font-size: 11px; color: var(--muted); line-height: 1.65; }
-    .foot strong { color: var(--green); }
-    .join-strip {
-      margin-top: 16px; padding: 14px; border-radius: 14px;
-      background: var(--warm); text-align: center; font-size: 12px; color: var(--muted);
-    }
-    .join-strip button {
-      display: block; width: 100%; margin-top: 10px; padding: 12px;
-      border: 0; border-radius: 12px; background: var(--white);
-      color: var(--green); font: inherit; font-weight: 800; cursor: pointer;
-    }
-    @media (max-width: 480px) { .card { padding: 22px 18px 18px; } }
   </style>
 </head>
 <body>
   <button class="theme-toggle" id="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light or dark mode">☾</button>
   <main class="shell">
-    <div class="brand">
-      <div class="mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12Z"/><path d="M12 21C12 14 9 9 4 7c1 7 4 11 8 14Z"/><path d="M12 21v-6"/>
-        </svg>
+    <section class="visual">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21c0-6 3-10 8-12-1 6-4 10-8 12Z"/><path d="M12 21C12 14 9 9 4 7c1 7 4 11 8 14Z"/><path d="M12 21v-6"/>
+          </svg>
+        </span>
+        <span><strong>LANCON</strong><small>Terra Crest estate workspace</small></span>
       </div>
-      <div class="kicker">Lancon · Estate Operations</div>
-      <h1>Smarter Estates.<br><em>Better Living.</em></h1>
-      <p class="estate-note">Terra Crest is one estate managed on LANCON</p>
-    </div>
-
-    <div class="scene" aria-hidden="true">
-      <div class="badges">
-        <div class="badge">Eco-Smart Haven</div>
-        <div class="badge">Verified Residences</div>
+      <h1>A better way to live in your estate.</h1>
+      <p>Manage your home, services, visitors and community in one connected place — built for estates, residents, landlords and the teams who run them.</p>
+      <div class="resident-chip">
+        <img src="resident-portrait.png" alt="Dr. Funke Adeyemi" />
+        <span><strong>Dr. Funke Adeyemi</strong><span>Terra Crest · Villa Lotus 12</span></span>
+        <em>Resident</em>
       </div>
-    </div>
+    </section>
 
-    <div class="resident-strip">
-      <img src="resident-portrait.png" alt="Dr. Funke Adeyemi" />
-      <div>
-        <strong>Dr. Funke Adeyemi</strong>
-        <span>Terra Crest · Villa Lotus 12</span>
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="heading">Welcome back</h2>
+        <p id="subheading">Sign in to open your estate workspace.</p>
       </div>
-      <small>Resident</small>
-    </div>
 
-    <section class="card">
       <div class="tabs" role="tablist">
         <button class="tab" id="tab-signin" role="tab" aria-selected="true" type="button">Sign in</button>
         <button class="tab" id="tab-create" role="tab" aria-selected="false" type="button">Create account</button>
@@ -238,20 +190,21 @@
           <button class="mode active" type="button" data-mode="email">Email</button>
           <button class="mode" type="button" data-mode="estate">Estate ID</button>
         </div>
-        <label for="email" id="identifier-label">Registered email <span>Resident or Landlord</span></label>
+        <label for="email" id="identifier-label">Email address <span>Resident or Landlord</span></label>
         <input class="field" id="email" name="email" type="email" autocomplete="username" required placeholder="you@example.test" />
-        <label for="password">Gate passkey / password <a href="/recover/">Forgot code?</a></label>
+        <label for="password">Password <a href="/recover/">Forgot your password?</a></label>
         <div class="password-row">
-          <input class="field" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your passkey" />
+          <input class="field" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password" />
           <button class="eye" id="toggle-password" type="button" aria-label="Show password">◉</button>
         </div>
         <div class="between">
           <label class="check"><input type="checkbox" id="keep-active" checked /> Keep estate active</label>
           <a class="link" href="/recover/">Recover account</a>
         </div>
-        <button class="primary" id="signin-button" type="submit">Sign In to Your Estate →</button>
+        <button class="primary" id="signin-button" type="submit">Sign in</button>
         <div class="divider">or seamless access</div>
-        <button class="soft" type="button" disabled title="Biometric sign-in requires device enrollment">Sign In with Face ID / Fingerprint</button>
+        <button class="soft" type="button" disabled title="Biometric sign-in requires device enrollment">Sign in with Face ID / Fingerprint</button>
+        <p class="note">Managers, landlords, residents, security staff and platform admins all use this page. Estate chairmen and staff can also sign in with their estate ID.</p>
       </form>
 
       <form id="create-form">
@@ -286,12 +239,11 @@
         New to LANCON or your estate?
         <button type="button" id="join-button">Create Account / Join Estate</button>
       </div>
+      <div class="foot">
+        <strong>LANCON · ESTATE OPERATIONS</strong><br />
+        Terra Crest and every estate run on LANCON — services, finance and gate access in one place.
+      </div>
     </section>
-
-    <div class="foot">
-      <strong>LANCON · ESTATE OPERATIONS</strong><br />
-      Terra Crest and every estate run on LANCON — services, finance and gate access in one place.
-    </div>
   </main>
 
   <script>
@@ -332,7 +284,7 @@
           input.type = 'email';
           input.placeholder = 'you@example.test';
           input.value = '';
-          label.innerHTML = 'Registered email <span>Resident or Landlord</span>';
+          label.innerHTML = 'Email address <span>Resident or Landlord</span>';
         }
         errorBox.textContent = '';
       });
@@ -363,6 +315,10 @@
       createForm.classList.toggle('active', !isSignIn);
       document.getElementById('tab-signin').setAttribute('aria-selected', String(isSignIn));
       document.getElementById('tab-create').setAttribute('aria-selected', String(!isSignIn));
+      document.getElementById('heading').textContent = isSignIn ? 'Welcome back' : intents[selectedIntent].heading;
+      document.getElementById('subheading').textContent = isSignIn
+        ? 'Sign in to open your estate workspace.'
+        : intents[selectedIntent].hint;
       if (!isSignIn) applyIntent();
       errorBox.textContent = '';
     }
@@ -433,8 +389,6 @@
       if (!token) throw new Error('The service did not return a session.');
       localStorage.setItem('estate_shared_accessToken', token);
       localStorage.setItem('estate_shared_refreshToken', session.refreshToken || '');
-      // The estate URL is resolved server-side from this cookie, so a newly
-      // approved estate works immediately without a new static deployment.
       document.cookie = 'lancon_token=' + encodeURIComponent(token) + '; path=/; max-age=86400; SameSite=Lax';
       const estates = await get('/estate/estates/mine', token);
       const platform = await get('/platform/admin/estates?pageSize=1', token);
