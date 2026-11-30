@@ -8,6 +8,7 @@ import '../data/platform_application_repository.dart';
 import 'platform_admin_pages.dart';
 import 'platform_money_page.dart';
 import 'platform_plans_page.dart';
+import 'platform_customers_page.dart';
 import 'terra_approval_console_page.dart';
 
 class PlatformAdminShell extends StatefulWidget {
@@ -27,6 +28,7 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
   late Future<List<PlatformApplication>> _applications;
   late Future<List<PlatformEstateRecord>> _estates;
   late Future<List<PlatformTeamMember>> _team;
+  late Future<List<PlatformCustomerRecord>> _customers;
   final _search = TextEditingController();
   String _status = 'all';
   int _selectedNav = 0;
@@ -37,6 +39,7 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
     _applications = widget.repository.loadApplications();
     _estates = widget.repository.loadPlatformEstates();
     _team = widget.repository.loadPlatformTeam();
+    _customers = widget.repository.loadPlatformCustomers();
   }
 
   @override
@@ -49,6 +52,7 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
     _applications = widget.repository.loadApplications();
     _estates = widget.repository.loadPlatformEstates();
     _team = widget.repository.loadPlatformTeam();
+    _customers = widget.repository.loadPlatformCustomers();
   });
 
   @override
@@ -150,6 +154,10 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
               icon: Icon(Icons.gavel_outlined),
               label: Text('Approval console'),
             ),
+            const NavigationRailDestination(
+              icon: Icon(Icons.people_alt_outlined),
+              label: Text('Customers'),
+            ),
           ],
         ),
         const VerticalDivider(width: 1, thickness: 1),
@@ -182,6 +190,14 @@ class _PlatformAdminShellState extends State<PlatformAdminShell> {
                       onChanged: () async => _reload(),
                     );
                   },
+                )
+              : _selectedNav == 6
+              ? FutureBuilder<List<PlatformEstateRecord>>(
+                  future: _estates,
+                  builder: (context, snapshot) => PlatformCustomersPage(
+                    repository: widget.repository,
+                    estates: snapshot.data ?? const [],
+                  ),
                 )
               : FutureBuilder<List<PlatformApplication>>(
                   future: _applications,

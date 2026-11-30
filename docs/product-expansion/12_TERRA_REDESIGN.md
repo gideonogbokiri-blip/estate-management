@@ -75,6 +75,11 @@ LANCON is operated centrally by us as the platform super admin. There is no long
 
 Login routing: platform super admin → `/platform/`. Everyone else enters under their estate: `/estate/<slug>/` — for example `/estate/terra-crest/`. The serverless function `api/estate-route.js` reads the session cookie, resolves the actor's role for that estate from the API, and serves the matching bundle (chairman → admin, security → security, landlord → landlord-live, resident → web). It works immediately for a newly approved estate; no per-estate static build or redeploy is needed. The old role URLs (`/web/`, `/admin/`, `/security/`, `/landlord-live/`) still load the bundles directly. Estate administrator is no longer routed anywhere.
 
+## Platform fee and customer support (2026-11-30)
+
+- A configurable **2% platform fee** is deducted from resident payments (rent, levies/wallet invoice payments, rent schedules, wallet funding and wallet-funded service orders) and credited to `PLATFORM_REVENUE:NGN` via platform-level ledger journals (`estateId = null`). Estates/landlords receive the net; residents pay the stated amount. The rate is stored in `platform_settings` and editable at **Platform → Balances → Change fee rate**. Super-admin overview now shows `platformRevenue`.
+- **Platform → Customers** lists residents/landlords across all estates with estate filter and search. Opening a customer shows a full dossier: estates/roles, properties, tenancies, ownership, household, wallets and transactions, invoices/receipts, rent payments, service orders, visitor passes, maintenance, KYC and notifications. Super admins can edit the customer's name, **login email** and phone; every edit is audited.
+
 ### Navigation additions
 
 - Manager rail/drawer: **Operations command**, **Treasury**, **Reconciliation** (in addition to the existing sections).

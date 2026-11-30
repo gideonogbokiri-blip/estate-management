@@ -60,10 +60,12 @@ import { ReportsController } from './reports.controller.js';
 import { ReportsService } from './reports.service.js';
 import { ManagerResidentsController } from './manager-residents.controller.js';
 import { ManagerResidentsService } from './manager-residents.service.js';
+import { PlatformFeeService } from '../platform-access/platform-fee.service.js';
 
 @Module({
   imports: [AuthModule, PrivateDocumentsModule],
   controllers: [EstatesController, PropertiesController, StructureController, ResidentRequestsController, OwnershipController, LandlordPortfolioController, LandlordEstatesController, TenanciesController, TenantAccessController, EstateDashboardController, MaintenanceController, LandlordMaintenanceController, VisitorPassesController, GateSecurityController, EstateChargesController, ResidentInvoicesController, EstateFacilitiesController, EstateAnnouncementsController, ResidentAnnouncementsController, SecurityIncidentsController, EstateExpensesController, EstateBudgetsController, EstateNotificationsController, StaffInvitationsController, EstateSettingsController, EstateWalletsController, PaystackWebhookController, EstateTreasuryController, EstatePayoutController, RentController, HouseholdController, MyHouseholdController, PropertyLocationController, PropertyLocationActionController, IdentityController, EstateServicesController, ReportsController, ManagerResidentsController],
-  providers: [PropertiesService, OwnershipService, TenanciesService, TenantAccessService, EstateDashboardService, MaintenanceService, VisitorPassesService, GateSecurityService, EstateChargesService, EstateFacilitiesService, EstateAnnouncementsService, SecurityIncidentsService, EstateExpensesService, EstateBudgetsService, EstateNotificationsService, StaffInvitationsService, EstateSettingsService, EstateWalletService, LedgerService, EstateTreasuryService, EstatePayoutService, RentService, HouseholdService, PropertyLocationService, IdentityService, EstateServicesService, ReportsService, ManagerResidentsService],
+  providers: [PropertiesService, OwnershipService, TenanciesService, TenantAccessService, EstateDashboardService, MaintenanceService, VisitorPassesService, GateSecurityService, EstateChargesService, EstateFacilitiesService, EstateAnnouncementsService, SecurityIncidentsService, EstateExpensesService, EstateBudgetsService, EstateNotificationsService, StaffInvitationsService, EstateSettingsService, EstateWalletService, LedgerService, EstateTreasuryService, EstatePayoutService, RentService, HouseholdService, PropertyLocationService, IdentityService, EstateServicesService, ReportsService, ManagerResidentsService, PlatformFeeService],
+  exports: [PlatformFeeService],
 })
 export class PropertiesModule {}

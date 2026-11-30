@@ -194,6 +194,14 @@ model PlatformRoleGrant {
   @@map("platform_role_grants")
 }
 
+model PlatformSetting {
+  key       String   @id @db.VarChar(80)
+  value     String   @db.VarChar(500)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("platform_settings")
+}
+
 model EstateApplication {
   id                     String                      @id @default(uuid()) @db.Uuid
   applicationCode        String                      @unique @map("application_code") @db.VarChar(40)

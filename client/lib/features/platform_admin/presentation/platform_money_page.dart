@@ -18,6 +18,7 @@ class _PlatformMoneyPageState extends State<PlatformMoneyPage> {
   late Future<List<PlatformEstateRecord>> _estates;
   String? _estateId;
   late Future<List<PlatformMoneyAccount>> _accounts;
+  late Future<String> _feeRate;
   final _search = TextEditingController();
 
   @override
@@ -26,6 +27,7 @@ class _PlatformMoneyPageState extends State<PlatformMoneyPage> {
     _overview = widget.repository.loadPlatformMoneyOverview();
     _estates = widget.repository.loadPlatformEstates();
     _accounts = Future.value(const []);
+    _feeRate = widget.repository.loadPlatformFeeRate();
     _estates.then((items) {
       if (items.isNotEmpty && mounted) {
         setState(() {
@@ -49,7 +51,52 @@ class _PlatformMoneyPageState extends State<PlatformMoneyPage> {
       if (_estateId != null) {
         _accounts = widget.repository.loadPlatformMoneyAccounts(_estateId!);
       }
+      _feeRate = widget.repository.loadPlatformFeeRate();
     });
+  }
+
+  Future<void> _editFeeRate() async {
+    final current = await _feeRate.catchError((_) => '0.02');
+    if (!mounted) return;
+    final controller = TextEditingController(text: current);
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Platform fee rate'),
+        content: TextField(
+          controller: controller,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: const InputDecoration(
+            labelText: 'Rate (0.02 = 2%)',
+            helperText: 'Deducted from resident payments, credited to platform revenue.',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    if (saved != true) return;
+    try {
+      await widget.repository.updatePlatformFeeRate(controller.text.trim());
+      if (!mounted) return;
+      _reload();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Platform fee rate updated.')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not update fee rate: $error')),
+      );
+    }
   }
 
   Future<void> _adjust(PlatformMoneyAccount account) async {
@@ -123,6 +170,52 @@ class _PlatformMoneyPageState extends State<PlatformMoneyPage> {
             ],
           );
         },
+      ),
+      const SizedBox(height: 14),
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.account_balance_wallet_outlined,
+                      color: EstateColors.forest),
+                  const SizedBox(width: 10),
+                  const Text('Platform revenue',
+                      style: TextStyle(fontWeight: FontWeight.w700)),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: _editFeeRate,
+                    icon: const Icon(Icons.edit_outlined, size: 15),
+                    label: const Text('Change fee rate'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              FutureBuilder<PlatformMoneyOverview>(
+                future: _overview,
+                builder: (context, snapshot) => Text(
+                  snapshot.hasData
+                      ? '₦${snapshot.requireData.platformRevenue} collected from resident payments'
+                      : 'Loading revenue…',
+                  style: const TextStyle(fontSize: 12, color: EstateColors.muted),
+                ),
+              ),
+              const SizedBox(height: 4),
+              FutureBuilder<String>(
+                future: _feeRate,
+                builder: (context, snapshot) => Text(
+                  snapshot.hasData
+                      ? 'Current fee: ${(double.tryParse(snapshot.requireData) ?? 0) * 100}% on resident payments'
+                      : 'Loading fee rate…',
+                  style: const TextStyle(fontSize: 12, color: EstateColors.muted),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
       const SizedBox(height: 18),
       FutureBuilder<List<PlatformEstateRecord>>(

@@ -389,6 +389,66 @@ class PlatformApplicationApiClient implements PlatformApplicationApiRepository {
         .map(PlatformBalanceAdjustment.fromJson)
         .toList(growable: false);
   }
+
+  @override
+  Future<String> loadPlatformFeeRate() async {
+    final response = await _json(_send('GET', '/platform/admin/settings/fees'));
+    return response['platformFeeRate']?.toString() ?? '0.02';
+  }
+
+  @override
+  Future<String> updatePlatformFeeRate(String rate) async {
+    final response = await _json(
+      _send('PATCH', '/platform/admin/settings/fees', body: {'rate': rate}),
+    );
+    return response['platformFeeRate']?.toString() ?? rate;
+  }
+
+  @override
+  Future<List<PlatformCustomerRecord>> loadPlatformCustomers({
+    String? search,
+    String? estateId,
+  }) async {
+    final parameters = <String, String>{
+      'pageSize': '100',
+      if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
+      if (estateId != null) 'estateId': estateId,
+    };
+    final query = parameters.entries
+        .map((entry) =>
+            '${Uri.encodeQueryComponent(entry.key)}=${Uri.encodeQueryComponent(entry.value)}')
+        .join('&');
+    final response = await _json(
+      _send('GET', '/platform/admin/customers?$query'),
+    );
+    return (response['items'] as List? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map(PlatformCustomerRecord.fromJson)
+        .toList(growable: false);
+  }
+
+  @override
+  Future<PlatformCustomerDetail> loadPlatformCustomer(String userId) async {
+    final response =
+        await _json(_send('GET', '/platform/admin/customers/$userId'));
+    return PlatformCustomerDetail.fromJson(response);
+  }
+
+  @override
+  Future<void> updatePlatformCustomer(
+    String userId, {
+    required String displayName,
+    String? phone,
+    String? email,
+  }) async {
+    await _json(
+      _send('PATCH', '/platform/admin/customers/$userId', body: {
+        'displayName': displayName,
+        if (phone != null) 'phone': phone,
+        if (email != null) 'email': email,
+      }),
+    );
+  }
 }
 
 extension PlatformApplicationApiParsing on PlatformApplication {

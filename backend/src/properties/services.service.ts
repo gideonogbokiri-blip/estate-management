@@ -1,9 +1,10 @@
-﻿import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+﻿import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma, type EstateRole } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { isPlatformSuperAdmin, SUPER_ADMIN_ESTATE_ROLE } from '../platform-access/platform-access.js';
 import { LedgerService } from './ledger.service.js';
+import { PlatformFeeService } from '../platform-access/platform-fee.service.js';
 import type { CreateEstateServiceDto, SetEstateServiceStatusDto } from './services.dto.js';
 
 const MANAGEMENT_ROLES: EstateRole[] = ['ESTATE_ADMINISTRATOR', 'ESTATE_CHAIRMAN', 'ESTATE_MANAGER', 'FINANCE_MANAGER'];
@@ -13,6 +14,7 @@ export class EstateServicesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly ledger: LedgerService,
+    @Optional() private readonly fees?: PlatformFeeService,
   ) {}
 
   private hash(value: string) { return createHash('sha256').update(value, 'utf8').digest('hex'); }
@@ -174,6 +176,27 @@ export class EstateServicesService {
           currency: service.currency, reference, description: `Service: ${service.name}`,
           sourceType: 'service_order', sourceId: serviceId, status: 'posted', journalId,
         } });
+        const feePosting = this.fees ? await this.fees.postFee(tx, {
+          reference,
+          sourceType: 'platform_fee_service',
+          description: `Platform fee on service ${service.name}`,
+          debitAccount: this.ledger.providerClearing(
+            service.demo ? 'LANCON' : service.provider,
+            service.currency,
+          ),
+          currency: service.currency,
+          amount: service.amount,
+          occurredAt: now,
+        }) : null;
+        if (feePosting) {
+          await tx.estateWalletTransaction.create({ data: {
+            walletId: wallet.id, estateId, type: 'debit', amount: feePosting.fee,
+            currency: service.currency, reference: `FEE-${reference}`,
+            description: `Platform fee on ${service.name}`,
+            sourceType: 'platform_fee', sourceId: feePosting.journalId,
+            status: 'posted', journalId: feePosting.journalId,
+          } });
+        }
         const order = await tx.estateServiceOrder.create({ data: {
           estateId, serviceId, orderedBy: actorUserId, amount: service.amount,
           currency: service.currency, status: 'FULFILLED',

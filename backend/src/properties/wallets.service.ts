@@ -4,6 +4,7 @@
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
@@ -11,6 +12,7 @@ import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import { LedgerService } from './ledger.service.js';
+import { PlatformFeeService } from '../platform-access/platform-fee.service.js';
 
 const PAYSTACK_BASE = process.env.PAYSTACK_BASE_URL ?? 'https://api.paystack.co';
 const CURRENCY = 'NGN';
@@ -20,6 +22,7 @@ export class EstateWalletService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly ledger: LedgerService,
+    @Optional() private readonly fees?: PlatformFeeService,
   ) {}
 
   private demoMode() {
@@ -218,11 +221,28 @@ export class EstateWalletService {
         receivedAt: now,
         verificationNote: 'Paid from the resident estate fund account.',
       } });
+      // Platform fee is split out of the collected amount and credited to
+      // platform revenue; the estate receives the net.
+      const feePosting = this.fees ? await this.fees.postFee(tx, {
+        reference,
+        sourceType: 'platform_fee_rent',
+        description: `Platform fee on ${invoice.invoiceNumber}`,
+        debitAccount: this.ledger.estateCollection(estateId, CURRENCY),
+        currency: CURRENCY,
+        amount,
+        occurredAt: now,
+      }) : null;
       await tx.auditEvent.create({ data: {
         actorUserId: userId, scope: 'estate', estateId, action: 'wallet.rent_paid',
         targetType: 'estate_invoice', targetId: invoiceId, outcome: 'success', occurredAt: now,
       } });
-      return { paid: true, reference, amount: amount.toString(), journalId };
+      return {
+        paid: true,
+        reference,
+        amount: amount.toString(),
+        platformFee: feePosting?.fee.toString() ?? '0',
+        journalId,
+      };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   }
 
@@ -327,12 +347,28 @@ export class EstateWalletService {
       await tx.rentSchedule.update({ where: { id: scheduleId }, data: {
         status: totalPaid.gte(schedule.amount) ? 'paid' : 'partially_paid',
       } });
+      const feePosting = this.fees ? await this.fees.postFee(tx, {
+        reference,
+        sourceType: 'platform_fee_rent',
+        description: `Platform fee on rent schedule ${schedule.id}`,
+        debitAccount: this.ledger.landlordPayable(schedule.payeeUserId),
+        currency: schedule.currency,
+        amount,
+        occurredAt: now,
+      }) : null;
       await tx.auditEvent.create({ data: {
         actorUserId: userId, scope: 'estate', estateId: schedule.estateId,
         action: 'rent.wallet_payment', targetType: 'rent_schedule', targetId: scheduleId,
         outcome: 'success', occurredAt: now, metadata: { amount: amount.toString(), journalId },
       } });
-      return { paid: true, reference, receiptNumber, amount: amount.toString(), journalId };
+      return {
+        paid: true,
+        reference,
+        receiptNumber,
+        amount: amount.toString(),
+        platformFee: feePosting?.fee.toString() ?? '0',
+        journalId,
+      };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   }
 
@@ -370,13 +406,38 @@ export class EstateWalletService {
         description: 'Demo funding (no real money)', sourceType: 'demo_funding',
         sourceId: intent.id, status: 'posted', journalId,
       } });
+      const feePosting = this.fees ? await this.fees.postFee(tx, {
+        reference: `DEMO-FUND-${intent.id}`,
+        sourceType: 'platform_fee_funding',
+        description: 'Platform fee on wallet funding',
+        debitAccount: this.ledger.walletAccount(wallet.id),
+        currency: wallet.currency,
+        amount: intent.amount,
+        occurredAt: now,
+      }) : null;
+      if (feePosting) {
+        await tx.estateWalletTransaction.create({ data: {
+          walletId: wallet.id, estateId: wallet.estateId, type: 'debit',
+          amount: feePosting.fee, currency: wallet.currency,
+          reference: `FEE-DEMO-${intent.id}`,
+          description: 'Platform fee on wallet funding',
+          sourceType: 'platform_fee', sourceId: feePosting.journalId,
+          status: 'posted', journalId: feePosting.journalId,
+        } });
+      }
       await tx.walletFundingIntent.update({ where: { id: intent.id }, data: { status: 'completed' } });
       await tx.auditEvent.create({ data: {
         actorUserId: userId, scope: 'estate', estateId: wallet.estateId,
         action: 'wallet.demo_funding_posted', targetType: 'wallet_funding_intent', targetId: intent.id,
         outcome: 'success', occurredAt: now, metadata: { amount: intent.amount.toString(), demo: true },
       } });
-      return { credited: true, demo: true, amount: intent.amount.toString(), journalId };
+      return {
+        credited: true,
+        demo: true,
+        amount: intent.amount.toString(),
+        platformFee: feePosting?.fee.toString() ?? '0',
+        journalId,
+      };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   }
 
@@ -458,6 +519,25 @@ export class EstateWalletService {
         description: 'Funding received to estate fund account',
         sourceType: 'paystack_webhook', sourceId: providerReference, status: 'posted', journalId,
       } });
+      const feePosting = this.fees ? await this.fees.postFee(tx, {
+        reference: `FUND-${providerReference}`,
+        sourceType: 'platform_fee_funding',
+        description: 'Platform fee on wallet funding',
+        debitAccount: this.ledger.walletAccount(creditWallet.id),
+        currency: creditWallet.currency,
+        amount,
+        occurredAt: now,
+      }) : null;
+      if (feePosting) {
+        await tx.estateWalletTransaction.create({ data: {
+          walletId: creditWallet.id, estateId: creditWallet.estateId, type: 'debit',
+          amount: feePosting.fee, currency: creditWallet.currency,
+          reference: `FEE-${providerReference}`,
+          description: 'Platform fee on wallet funding',
+          sourceType: 'platform_fee', sourceId: feePosting.journalId,
+          status: 'posted', journalId: feePosting.journalId,
+        } });
+      }
       await tx.walletFundingIntent.update({ where: { id: matchedIntent.id }, data: { status: 'completed' } });
       await tx.providerWebhookEvent.update({ where: { id: eventRecord.id }, data: { status: 'processed', processedAt: now } });
       await tx.auditEvent.create({ data: {

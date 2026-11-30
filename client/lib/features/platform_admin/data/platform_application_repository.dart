@@ -102,6 +102,74 @@ class PlatformTeamMember {
       );
 }
 
+class PlatformCustomerRecord {
+  const PlatformCustomerRecord({
+    required this.userId,
+    required this.name,
+    required this.email,
+    required this.estateId,
+    required this.estateName,
+    this.phone,
+    this.accountStatus = '',
+    this.membershipStatus = '',
+    this.role = '',
+    this.propertyCode,
+    this.unitNumber,
+  });
+
+  final String userId;
+  final String name;
+  final String email;
+  final String estateId;
+  final String estateName;
+  final String? phone;
+  final String accountStatus;
+  final String membershipStatus;
+  final String role;
+  final String? propertyCode;
+  final String? unitNumber;
+
+  factory PlatformCustomerRecord.fromJson(Map<String, dynamic> json) =>
+      PlatformCustomerRecord(
+        userId: json['userId']?.toString() ?? '',
+        name: json['name']?.toString() ?? 'Resident',
+        email: json['email']?.toString() ?? '',
+        estateId: json['estateId']?.toString() ?? '',
+        estateName: json['estateName']?.toString() ?? '',
+        phone: json['phone']?.toString(),
+        accountStatus: json['accountStatus']?.toString() ?? '',
+        membershipStatus: json['membershipStatus']?.toString() ?? '',
+        role: json['role']?.toString() ?? '',
+        propertyCode: json['propertyCode']?.toString(),
+        unitNumber: json['unitNumber']?.toString(),
+      );
+}
+
+class PlatformCustomerDetail {
+  const PlatformCustomerDetail({
+    required this.customer,
+    required this.sections,
+  });
+
+  final Map<String, dynamic> customer;
+  final Map<String, List<Map<String, dynamic>>> sections;
+
+  factory PlatformCustomerDetail.fromJson(Map<String, dynamic> json) {
+    final rawSections = json['sections'] as Map<String, dynamic>? ?? json;
+    final sections = <String, List<Map<String, dynamic>>>{};
+    for (final entry in rawSections.entries) {
+      if (entry.key == 'customer') continue;
+      sections[entry.key] = (entry.value as List? ?? const [])
+          .whereType<Map<String, dynamic>>()
+          .toList(growable: false);
+    }
+    return PlatformCustomerDetail(
+      customer: (json['customer'] as Map<String, dynamic>?) ?? const {},
+      sections: sections,
+    );
+  }
+}
+
 class PlatformMoneyOverview {
   const PlatformMoneyOverview({
     required this.estatesTotal,
@@ -112,6 +180,7 @@ class PlatformMoneyOverview {
     required this.adjustmentsTotal,
     required this.credited,
     required this.debited,
+    this.platformRevenue = '0',
   });
   final int estatesTotal;
   final int estatesActive;
@@ -121,6 +190,7 @@ class PlatformMoneyOverview {
   final int adjustmentsTotal;
   final String credited;
   final String debited;
+  final String platformRevenue;
 
   factory PlatformMoneyOverview.fromJson(Map<String, dynamic> json) {
     final estates = json['estates'] as Map<String, dynamic>? ?? const {};
@@ -134,6 +204,7 @@ class PlatformMoneyOverview {
       adjustmentsTotal: (adjustments['total'] as num?)?.toInt() ?? 0,
       credited: adjustments['credited']?.toString() ?? '0',
       debited: adjustments['debited']?.toString() ?? '0',
+      platformRevenue: json['platformRevenue']?.toString() ?? '0',
     );
   }
 }
@@ -294,6 +365,19 @@ abstract interface class PlatformApplicationApiRepository
     String estateId,
     String userId,
   );
+  Future<String> loadPlatformFeeRate();
+  Future<String> updatePlatformFeeRate(String rate);
+  Future<List<PlatformCustomerRecord>> loadPlatformCustomers({
+    String? search,
+    String? estateId,
+  });
+  Future<PlatformCustomerDetail> loadPlatformCustomer(String userId);
+  Future<void> updatePlatformCustomer(
+    String userId, {
+    required String displayName,
+    String? phone,
+    String? email,
+  });
 }
 
 /// Illustrative data only; the production repository must use the host

@@ -18,7 +18,7 @@ export class PlatformMoneyService {
 
   async overview(actorUserId: string) {
     await this.requireSuperAdmin(actorUserId);
-    const [estates, activeEstates, users, applications, adjustments, credits, debits, roleRows] =
+    const [estates, activeEstates, users, applications, adjustments, credits, debits, roleRows, platformRevenue] =
       await this.prisma.$transaction([
         this.prisma.estate.count(),
         this.prisma.estate.count({ where: { status: 'ACTIVE' } }),
@@ -28,6 +28,10 @@ export class PlatformMoneyService {
         this.prisma.estateAccountAdjustment.aggregate({ where: { direction: 'credit' }, _sum: { amount: true } }),
         this.prisma.estateAccountAdjustment.aggregate({ where: { direction: 'debit' }, _sum: { amount: true } }),
         this.prisma.estateMembership.groupBy({ by: ['role'], where: { status: 'ACTIVE' }, orderBy: { role: 'asc' }, _count: { _all: true } }),
+        this.prisma.ledgerEntry.aggregate({
+          where: { accountCode: 'PLATFORM_REVENUE:NGN', direction: 'credit' },
+          _sum: { amount: true },
+        }),
       ]);
     return {
       estates: { total: estates, active: activeEstates },
@@ -39,6 +43,7 @@ export class PlatformMoneyService {
         credited: credits._sum.amount?.toString() ?? '0',
         debited: debits._sum.amount?.toString() ?? '0',
       },
+      platformRevenue: platformRevenue._sum.amount?.toString() ?? '0',
     };
   }
 
