@@ -45,6 +45,7 @@ try {
   New-Item -ItemType Directory -Force -Path $loginDir | Out-Null
   Copy-Item (Join-Path $client 'login.html') (Join-Path $loginDir 'index.html') -Force
   Copy-Item (Join-Path $client 'assets/images/onboarding_background.jpg') (Join-Path $loginDir 'family-background.jpg') -Force
+  Copy-Item (Join-Path $client 'login-assets/resident-portrait.png') (Join-Path $loginDir 'resident-portrait.png') -Force
   Copy-Item (Join-Path $client 'preview.html') (Join-Path $client 'build/index.html') -Force
   $demoDir = Join-Path $client 'build/demo'
   New-Item -ItemType Directory -Force -Path $demoDir | Out-Null
