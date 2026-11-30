@@ -11,8 +11,7 @@ final ValueNotifier<ThemeMode> themeModeNotifier =
 ThemeMode _load() {
   final value = html.window.localStorage[_key];
   if (value == 'dark') return ThemeMode.dark;
-  if (value == 'light') return ThemeMode.light;
-  return ThemeMode.system;
+  return ThemeMode.light;
 }
 
 ThemeMode loadThemeMode() => themeModeNotifier.value;
@@ -21,7 +20,7 @@ void saveThemeMode(ThemeMode mode) {
   html.window.localStorage[_key] = switch (mode) {
     ThemeMode.dark => 'dark',
     ThemeMode.light => 'light',
-    ThemeMode.system => 'system',
+    ThemeMode.system => 'light',
   };
   themeModeNotifier.value = mode;
 }

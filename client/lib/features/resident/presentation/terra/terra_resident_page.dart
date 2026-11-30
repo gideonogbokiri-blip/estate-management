@@ -201,14 +201,14 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
         ? Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(flex: 3, child: _leftColumn()),
+              Expanded(flex: 3, child: _leftColumn(wide: true)),
               const SizedBox(width: 20),
               Expanded(flex: 2, child: _rightColumn()),
             ],
           )
         : Column(
             children: [
-              _leftColumn(),
+              _leftColumn(wide: false),
               const SizedBox(height: 18),
               _rightColumn(),
             ],
@@ -224,7 +224,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
     });
   }
 
-  Widget _leftColumn() => Column(
+  Widget _leftColumn({required bool wide}) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _greetingCard(),
@@ -253,7 +253,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
             ],
           ),
           const SizedBox(height: 18),
-          _quickServices(),
+          _quickServices(wide: wide),
           const SizedBox(height: 22),
           _outstandingPayments(),
         ],
@@ -329,7 +329,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
         ),
       );
 
-  Widget _quickServices() => Column(
+  Widget _quickServices({required bool wide}) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TerraSectionTitle(
@@ -342,12 +342,12 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
           ),
           const SizedBox(height: 12),
           GridView.count(
-            crossAxisCount: 2,
+            crossAxisCount: wide ? 4 : 2,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 10,
             crossAxisSpacing: 10,
-            childAspectRatio: 1.55,
+            childAspectRatio: wide ? 2.2 : 1.8,
             children: [
               _essentialCard(
                 icon: Icons.qr_code_2_outlined,
@@ -408,31 +408,48 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
     required VoidCallback onTap,
   }) =>
       Material(
-        color: TerraColors.surfaceMuted,
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(14),
           child: Padding(
             padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Row(
-                  children: [
-                    Icon(icon, color: TerraColors.forest, size: 20),
-                    const Spacer(),
-                    TerraBadge(label: badge, tone: TerraBadgeTone.sage),
-                  ],
+                Icon(icon,
+                    color: Theme.of(context).colorScheme.primary, size: 22),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w700, fontSize: 13)),
+                          ),
+                          const SizedBox(width: 8),
+                          TerraBadge(label: badge, tone: TerraBadgeTone.sage),
+                        ],
+                      ),
+                      const SizedBox(height: 3),
+                      Text(subtitle,
+                          style: TextStyle(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: .6),
+                              fontSize: 11)),
+                    ],
+                  ),
                 ),
-                const Spacer(),
-                Text(title,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w700, fontSize: 14)),
-                const SizedBox(height: 2),
-                Text(subtitle,
-                    style: const TextStyle(
-                        color: TerraColors.muted, fontSize: 11)),
               ],
             ),
           ),

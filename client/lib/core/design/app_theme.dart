@@ -42,12 +42,15 @@ class ThemeToggleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<ThemeMode>(
         valueListenable: themeModeNotifier,
-        builder: (context, mode, _) => IconButton(
-          tooltip: tooltip,
-          onPressed: () => toggleThemeMode(mode),
-          icon: Icon(mode == ThemeMode.dark
-              ? Icons.light_mode_outlined
-              : Icons.dark_mode_outlined),
-        ),
+        builder: (context, mode, _) {
+          final isDark = Theme.of(context).brightness == Brightness.dark;
+          return IconButton(
+            tooltip: tooltip,
+            onPressed: () => toggleThemeMode(isDark ? ThemeMode.dark : ThemeMode.light),
+            icon: Icon(isDark
+                ? Icons.light_mode_outlined
+                : Icons.dark_mode_outlined),
+          );
+        },
       );
 }

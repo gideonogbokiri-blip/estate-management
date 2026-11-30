@@ -197,7 +197,7 @@ class TerraCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-        color: color ?? TerraColors.surface,
+        color: color ?? Theme.of(context).colorScheme.surface,
         child: Padding(padding: padding, child: child),
       );
 }
@@ -266,7 +266,7 @@ class TerraLabel extends StatelessWidget {
   Widget build(BuildContext context) => Text(
         text.toUpperCase(),
         style: TextStyle(
-          color: color ?? TerraColors.muted,
+          color: color ?? Theme.of(context).colorScheme.onSurface.withValues(alpha: .6),
           fontSize: 10,
           fontWeight: FontWeight.w700,
           letterSpacing: 1.1,
@@ -291,11 +291,11 @@ class TerraSectionTitle extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Georgia',
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: TerraColors.ink,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),
@@ -393,7 +393,7 @@ class TerraMetric extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: TerraColors.surfaceMuted,
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -403,11 +403,11 @@ class TerraMetric extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Georgia',
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
-                color: TerraColors.ink,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             if (icon != null) ...[
@@ -430,12 +430,14 @@ class TerraEmpty extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 18),
         child: Row(
           children: [
-            Icon(icon, color: TerraColors.forest, size: 20),
+            Icon(icon, color: Theme.of(context).colorScheme.primary, size: 20),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 message,
-                style: const TextStyle(color: TerraColors.muted, fontSize: 12),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6),
+                    fontSize: 12),
               ),
             ),
           ],
