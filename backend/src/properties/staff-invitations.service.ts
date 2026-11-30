@@ -6,6 +6,7 @@ import { isPlatformSuperAdmin } from '../platform-access/platform-access.js';
 import type { CreateStaffInvitationDto } from './staff-invitations.dto.js';
 
 const ADMIN = 'ESTATE_ADMINISTRATOR' as const;
+const CHAIRMAN = 'ESTATE_CHAIRMAN' as const;
 const hash = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
 const EXPIRY_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -87,8 +88,14 @@ export class StaffInvitationsService {
 
   private async requireAdministrator(db: PrismaService | Prisma.TransactionClient, actorId: string, estateId: string) {
     if (await isPlatformSuperAdmin(db, actorId)) return;
-    const membership = await db.estateMembership.findFirst({ where: { userId: actorId, estateId, status: 'ACTIVE', role: ADMIN, estate: { status: 'ACTIVE' } }, select: { id: true } });
-    if (!membership) throw new ForbiddenException('Active estate administrator access is required to manage staff invitations.');
+    const membership = await db.estateMembership.findFirst({
+      where: {
+        userId: actorId, estateId, status: 'ACTIVE',
+        role: { in: [ADMIN, CHAIRMAN] }, estate: { status: 'ACTIVE' },
+      },
+      select: { id: true },
+    });
+    if (!membership) throw new ForbiddenException('Active estate chairman access is required to manage staff invitations.');
   }
 }
 
