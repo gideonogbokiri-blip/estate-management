@@ -42,15 +42,15 @@ class TerraManagerPage extends StatefulWidget {
 
 class _TerraManagerPageState extends State<TerraManagerPage> {
   EstateAccount? _account;
-  List<ManagedEstateChoice> _estates = const [];
+  List<ManagedEstateChoice> _estates = [];
   EstateManagerDashboardSummary? _summary;
   EstateTreasurySummary? _treasury;
   Map<String, dynamic> _report = const {};
-  List<HouseholdMemberRecord> _household = const [];
-  List<IdentityVerificationRecord> _identity = const [];
-  List<PropertyLocationRecord> _locations = const [];
-  List<EstateServiceOrderRecord> _serviceOrders = const [];
-  List<dynamic> _audit = const [];
+  List<HouseholdMemberRecord> _household = [];
+  List<IdentityVerificationRecord> _identity = [];
+  List<PropertyLocationRecord> _locations = [];
+  List<EstateServiceOrderRecord> _serviceOrders = [];
+  List<dynamic> _audit = [];
   bool _restoring = true;
   bool _busy = false;
   String? _error;
@@ -102,7 +102,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
         load(() async => _serviceOrders = await widget.repository.loadEstateServiceOrders(estateId)),
         load(() async {
           final log = await widget.repository.loadAuditLog(estateId);
-          _audit = log['items'] as List<dynamic>? ?? const [];
+          _audit = log['items'] as List<dynamic>? ?? [];
         }),
       ]);
     } catch (error) {
@@ -115,7 +115,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
   String get _displayName => _account?.displayName ?? 'Estate Manager';
   String get _estateName => _estates.firstOrNull?.name ?? 'Terra Crest';
   String get _estateId => _estates.firstOrNull?.id ?? '';
-  List<String> get _roles => _estates.firstOrNull?.roles ?? const [];
+  List<String> get _roles => _estates.firstOrNull?.roles ?? [];
   String get _collections => _money(_treasury?.collections);
 
   ManagerServiceContext get _serviceContext => ManagerServiceContext(
@@ -253,15 +253,15 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
             children: [
               const TerraSectionTitle(title: 'Household'),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Household links and dependants are managed from each resident record.',
-                style: TextStyle(color: TerraColors.muted, fontSize: 12),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 12),
               ),
               const SizedBox(height: 14),
               FilledButton.icon(
                 onPressed: () => _selectSection('residents'),
                 icon: const Icon(Icons.people_outlined),
-                label: const Text('Open residents'),
+                label: Text('Open residents'),
               ),
             ],
           ),
@@ -291,9 +291,9 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
               trailing: TerraBadge(label: '${_managerMenuServices().length}'),
             ),
             const SizedBox(height: 6),
-            const Text(
+            Text(
               'Open any service from here. Each one has its own page.',
-              style: TextStyle(color: TerraColors.muted, fontSize: 12),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 12),
             ),
             const SizedBox(height: 16),
             ..._managerMenuServices().map(
@@ -301,11 +301,11 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(service.icon, color: TerraColors.forest, size: 20),
                 title: Text(service.label,
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                 subtitle: Text(service.section,
-                    style: const TextStyle(fontSize: 10, color: TerraColors.muted)),
-                trailing: const Icon(Icons.chevron_right,
-                    size: 16, color: TerraColors.muted),
+                    style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6))),
+                trailing: Icon(Icons.chevron_right,
+                    size: 16, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6)),
                 onTap: () {
                   Navigator.of(context).pop();
                   service.onTap();
@@ -501,11 +501,11 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
               TerraSectionTitle(title: _displayName),
               const SizedBox(height: 6),
               Text(_estateName,
-                  style: const TextStyle(color: TerraColors.muted)),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6))),
               const SizedBox(height: 18),
               ListTile(
                 leading: const Icon(Icons.logout, color: TerraColors.forest),
-                title: const Text('Sign out'),
+                title: Text('Sign out'),
                 onTap: () async {
                   final navigator = Navigator.of(context);
                   await widget.repository.signOut();
@@ -607,7 +607,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                     footer: ListTile(
                       leading: const Icon(Icons.logout_outlined,
                           color: TerraColors.danger, size: 19),
-                      title: const Text('Sign out',
+                      title: Text('Sign out',
                           style: TextStyle(
                               color: TerraColors.danger, fontSize: 12)),
                       onTap: _signOut,
@@ -660,7 +660,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
               child: TerraCard(
                 color: TerraColors.amberWash,
                 child: Text(_error!,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: TerraColors.amber, fontSize: 12)),
               ),
             ),
@@ -719,7 +719,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                   backgroundColor: TerraColors.sage,
                   child: Text(
                     _initials(_displayName),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: TerraColors.forest),
@@ -734,19 +734,19 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                       const SizedBox(height: 3),
                       Text(
                         _displayName,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Georgia',
                           fontSize: 30,
                           fontWeight: FontWeight.w700,
-                          color: TerraColors.ink,
+                          color: Theme.of(context).colorScheme.onSurface,
                           letterSpacing: -.5,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'Terra Crest Sanctuary • $_estateName • Cluster Alpha-A',
-                        style: const TextStyle(
-                            fontSize: 11, color: TerraColors.muted),
+                        style: TextStyle(
+                            fontSize: 11, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6)),
                       ),
                     ],
                   ),
@@ -969,11 +969,11 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                 const SizedBox(height: 8),
                 Text(
                   value,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Georgia',
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: TerraColors.ink,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -1046,17 +1046,17 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                 OutlinedButton.icon(
                   onPressed: () => _exportReport('wallet'),
                   icon: const Icon(Icons.download_outlined, size: 16),
-                  label: const Text('Wallet CSV'),
+                  label: Text('Wallet CSV'),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => _exportReport('ledger'),
                   icon: const Icon(Icons.download_outlined, size: 16),
-                  label: const Text('Ledger CSV'),
+                  label: Text('Ledger CSV'),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => _exportReport('audit'),
                   icon: const Icon(Icons.download_outlined, size: 16),
-                  label: const Text('Audit CSV'),
+                  label: Text('Audit CSV'),
                 ),
               ],
             ),
@@ -1123,10 +1123,10 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(label,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: TerraColors.ink)),
+                          color: Theme.of(context).colorScheme.onSurface)),
                 ),
                 TerraBadge(
                   label: '$count pending',
@@ -1189,14 +1189,14 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(action,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: TerraColors.ink)),
+                        color: Theme.of(context).colorScheme.onSurface)),
                 const SizedBox(height: 2),
                 Text('$actor${at.isEmpty ? '' : ' • ${AppFormat.date(at)}'}',
-                    style: const TextStyle(
-                        fontSize: 10, color: TerraColors.muted)),
+                    style: TextStyle(
+                        fontSize: 10, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6))),
               ],
             ),
           ),
@@ -1208,7 +1208,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
   Widget _bottomNav() => BottomNavigationBar(
         currentIndex: _tab,
         onTap: (index) => setState(() => _tab = index),
-        items: const [
+        items: [
           BottomNavigationBarItem(
               icon: Icon(Icons.home_outlined), label: 'Home'),
           BottomNavigationBarItem(
@@ -1243,17 +1243,17 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                       const Icon(Icons.eco_outlined,
                           size: 40, color: TerraColors.forest),
                       const SizedBox(height: 12),
-                      const Text('Welcome to Terra Crest',
+                      Text('Welcome to Terra Crest',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontFamily: 'Georgia',
                               fontSize: 24,
                               fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
-                      const Text('Sign in to open your estate workspace.',
+                      Text('Sign in to open your estate workspace.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                              color: TerraColors.muted, fontSize: 12)),
+                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 12)),
                       const SizedBox(height: 22),
                       TextFormField(
                         controller: email,
@@ -1277,7 +1277,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                       if (_error != null) ...[
                         const SizedBox(height: 10),
                         Text(_error!,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: TerraColors.danger, fontSize: 12)),
                       ],
                       const SizedBox(height: 18),
@@ -1296,7 +1296,7 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                             setState(() => _error = '$error');
                           }
                         },
-                        child: const Text('Sign in'),
+                        child: Text('Sign in'),
                       ),
                     ],
                   ),

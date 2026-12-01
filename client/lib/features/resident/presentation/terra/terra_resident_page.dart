@@ -315,7 +315,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
               backgroundColor: TerraColors.sage,
               child: Text(
                 _initials(_displayName),
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: TerraColors.forest),
@@ -330,19 +330,19 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                   const SizedBox(height: 3),
                   Text(
                     _displayName,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Georgia',
                       fontSize: 30,
                       fontWeight: FontWeight.w700,
-                      color: TerraColors.ink,
+                      color: Theme.of(context).colorScheme.onSurface,
                       letterSpacing: -.5,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'Terra Crest Sanctuary • $_propertyName (Cluster Alpha-A) • $_propertyCode',
-                    style: const TextStyle(
-                        fontSize: 11, color: TerraColors.muted),
+                    style: TextStyle(
+                        fontSize: 11, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6)),
                   ),
                 ],
               ),
@@ -451,7 +451,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                             child: Text(title,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontWeight: FontWeight.w700, fontSize: 13)),
                           ),
                           const SizedBox(width: 8),
@@ -482,7 +482,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
             title: 'Outstanding Payments',
             trailing: TextButton(
               onPressed: _openBills,
-              child: const Text('View all',
+              child: Text('View all',
                   style: TextStyle(color: TerraColors.forest)),
             ),
           ),
@@ -521,24 +521,24 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                 children: [
                   Text(
                     invoice['description']?.toString() ?? 'Estate levy',
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
-                        color: TerraColors.ink),
+                        color: Theme.of(context).colorScheme.onSurface),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'Due $due • Auto-debit available from Escrow',
-                    style: const TextStyle(
-                        fontSize: 10, color: TerraColors.muted),
+                    style: TextStyle(
+                        fontSize: 10, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6)),
                   ),
                 ],
               ),
             ),
             Text(
               '₦${AppFormat.amount(balance)}',
-              style: const TextStyle(
-                  fontWeight: FontWeight.w700, color: TerraColors.ink),
+              style: TextStyle(
+                  fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface),
             ),
             const SizedBox(width: 10),
             FilledButton(
@@ -546,7 +546,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
               style: FilledButton.styleFrom(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 10)),
-              child: const Text('Pay Now', style: TextStyle(fontSize: 11)),
+              child: Text('Pay Now', style: TextStyle(fontSize: 11)),
             ),
           ],
         ),
@@ -565,7 +565,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
             title: 'History',
             trailing: TextButton(
               onPressed: _openHistory,
-              child: const Text('View all', style: TextStyle(fontSize: 11)),
+              child: Text('View all', style: TextStyle(fontSize: 11)),
             ),
           ),
           const SizedBox(height: 8),
@@ -587,11 +587,11 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                   tx.description.isEmpty ? tx.reference : tx.description,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
                 ),
                 subtitle: Text(
                   AppFormat.date(tx.createdAt),
-                  style: const TextStyle(fontSize: 10),
+                  style: TextStyle(fontSize: 10),
                 ),
                 trailing: Text(
                   '${credit ? '+' : '-'}₦${AppFormat.amount(tx.amount)}',
@@ -628,9 +628,9 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
               ],
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Your household gateway is verified. Open it to view or issue gate passes.',
-              style: TextStyle(fontSize: 11, color: TerraColors.muted, height: 1.4),
+              style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), height: 1.4),
             ),
             const SizedBox(height: 12),
             Row(
@@ -639,7 +639,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                   radius: 16,
                   backgroundColor: TerraColors.sage,
                   child: Text(_initials(_displayName),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           color: TerraColors.forest)),
@@ -650,11 +650,11 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(_displayName,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 12, fontWeight: FontWeight.w700)),
                       Text('Head of Household • $_propertyCode',
-                          style: const TextStyle(
-                              fontSize: 10, color: TerraColors.muted)),
+                          style: TextStyle(
+                              fontSize: 10, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6))),
                     ],
                   ),
                 ),
@@ -667,7 +667,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
               child: FilledButton.icon(
                 onPressed: _openGateway,
                 icon: const Icon(Icons.arrow_forward),
-                label: const Text('Enter Sanctuary Gateway'),
+                label: Text('Enter Sanctuary Gateway'),
               ),
             ),
           ],
@@ -734,7 +734,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                 color: TerraColors.sage,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Text(
+              child: Text(
                 'Central Courtyard Canopy: Passive Thermal Buffer · 3.4°C',
                 style: TextStyle(
                     fontSize: 11,
@@ -768,7 +768,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                             backgroundColor: TerraColors.amberWash,
                             child: Text(
                               _initials(member.fullName),
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
                                   color: TerraColors.amber),
@@ -781,14 +781,14 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                               children: [
                                 Text(
                                   member.fullName,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700),
                                 ),
                                 Text(
                                   '${member.relationship} • ${member.status}',
-                                  style: const TextStyle(
-                                      fontSize: 10, color: TerraColors.muted),
+                                  style: TextStyle(
+                                      fontSize: 10, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6)),
                                 ),
                               ],
                             ),
@@ -851,11 +851,11 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
               TerraSectionTitle(title: _displayName),
               const SizedBox(height: 6),
               Text('$_propertyName • $_propertyCode',
-                  style: const TextStyle(color: TerraColors.muted)),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6))),
               const SizedBox(height: 18),
               ListTile(
                 leading: const Icon(Icons.logout, color: TerraColors.forest),
-                title: const Text('Sign out'),
+                title: Text('Sign out'),
                 onTap: () async {
                   await widget.repository.signOut();
                   if (mounted) Navigator.of(context).pop();
@@ -891,17 +891,17 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                       const Icon(Icons.eco_outlined,
                           size: 40, color: TerraColors.forest),
                       const SizedBox(height: 12),
-                      const Text('Welcome to Terra Crest',
+                      Text('Welcome to Terra Crest',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontFamily: 'Georgia',
                               fontSize: 24,
                               fontWeight: FontWeight.w700)),
                       const SizedBox(height: 6),
-                      const Text('Sign in to open your estate workspace.',
+                      Text('Sign in to open your estate workspace.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                              color: TerraColors.muted, fontSize: 12)),
+                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 12)),
                       const SizedBox(height: 22),
                       TextFormField(
                         controller: email,
@@ -923,7 +923,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                       if (_error != null) ...[
                         const SizedBox(height: 10),
                         Text(_error!,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: TerraColors.danger, fontSize: 12)),
                       ],
                       const SizedBox(height: 18),
@@ -942,7 +942,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                             setState(() => _error = '$error');
                           }
                         },
-                        child: const Text('Sign in'),
+                        child: Text('Sign in'),
                       ),
                     ],
                   ),

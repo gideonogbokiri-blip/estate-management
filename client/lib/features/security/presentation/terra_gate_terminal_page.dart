@@ -112,7 +112,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
     final saved = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Manual admission'),
+        title: Text('Manual admission'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -126,8 +126,8 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Admit')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text('Admit')),
         ],
       ),
     );
@@ -153,7 +153,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
     final saved = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Log incident'),
+        title: Text('Log incident'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -166,8 +166,8 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Submit')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text('Submit')),
         ],
       ),
     );
@@ -196,7 +196,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
       child: Scaffold(
         backgroundColor: Theme.of(context).colorScheme.surface,
         appBar: AppBar(
-          title: const Text('Security Gate 01'),
+          title: Text('Security Gate 01'),
           actions: [
             const ThemeToggleButton(),
             IconButton(
@@ -229,8 +229,8 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                           gate == null
                               ? 'No active gate assignment.'
                               : '${gate.estateName} · ${gate.gateName} · ${gate.shiftLabel}',
-                          style: const TextStyle(
-                              color: TerraColors.muted, fontSize: 12),
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 12),
                         ),
                         const SizedBox(height: 16),
                         if (_message != null)
@@ -240,7 +240,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                               color: TerraColors.sage,
                               child: Text(
                                 _message!,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     color: TerraColors.forest, fontSize: 12),
                               ),
                             ),
@@ -269,7 +269,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
   Widget _bottomNav() => BottomNavigationBar(
         currentIndex: _tab,
         onTap: (index) => setState(() => _tab = index),
-        items: const [
+        items: [
           BottomNavigationBarItem(icon: Icon(Icons.qr_code_scanner_outlined), label: 'Terminal'),
           BottomNavigationBarItem(icon: Icon(Icons.people_outline), label: 'Manifest'),
           BottomNavigationBarItem(icon: Icon(Icons.lock_outline), label: 'Override'),
@@ -290,7 +290,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                     color: TerraColors.surfaceMuted,
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Column(
+                  child: Column(
                     children: [
                       Icon(Icons.qr_code_scanner_outlined,
                           size: 52, color: TerraColors.forest),
@@ -300,7 +300,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                               fontWeight: FontWeight.w700, fontSize: 15)),
                       Text('or tap resident NFC tag',
                           style: TextStyle(
-                              color: TerraColors.muted, fontSize: 11)),
+                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 11)),
                       SizedBox(height: 10),
                       TerraBadge(label: 'Sensor beam armed · Ready'),
                     ],
@@ -329,10 +329,10 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                           child: Icon(Icons.check, color: TerraColors.forest),
                         ),
                         title: Text(current.visitorName,
-                            style: const TextStyle(fontWeight: FontWeight.w700)),
+                            style: TextStyle(fontWeight: FontWeight.w700)),
                         subtitle: Text(
                           '${current.propertyLabel} · Host: ${current.hostName}',
-                          style: const TextStyle(fontSize: 11),
+                          style: TextStyle(fontSize: 11),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -340,7 +340,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                         onPressed: () => setState(() =>
                             _message = 'Barrier cycle triggered (demo).'),
                         icon: const Icon(Icons.lock_open_outlined),
-                        label: const Text('Trigger barrier cycle'),
+                        label: Text('Trigger barrier cycle'),
                       ),
                     ] else if (expected.isEmpty)
                       const TerraEmpty(
@@ -352,11 +352,11 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                               leading: const Icon(Icons.person_outline,
                                   color: TerraColors.forest),
                               title: Text(visitor.visitorName,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontWeight: FontWeight.w700)),
                               subtitle: Text(
                                 '${visitor.propertyLabel} · ${visitor.validUntilLabel}',
-                                style: const TextStyle(fontSize: 11),
+                                style: TextStyle(fontSize: 11),
                               ),
                             ),
                           ),
@@ -372,17 +372,17 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
               OutlinedButton.icon(
                 onPressed: () => setState(() => _tab = 2),
                 icon: const Icon(Icons.dialpad_outlined, size: 16),
-                label: const Text('PIN override'),
+                label: Text('PIN override'),
               ),
               OutlinedButton.icon(
                 onPressed: _manualAdmission,
                 icon: const Icon(Icons.how_to_reg_outlined, size: 16),
-                label: const Text('Manual admission'),
+                label: Text('Manual admission'),
               ),
               OutlinedButton.icon(
                 onPressed: _reportIncident,
                 icon: const Icon(Icons.report_problem_outlined, size: 16),
-                label: const Text('Emergency hold'),
+                label: Text('Emergency hold'),
               ),
             ],
           ),
@@ -411,10 +411,10 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                       leading: const Icon(Icons.people_outline,
                           color: TerraColors.forest),
                       title: Text(visitor.visitorName,
-                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                          style: TextStyle(fontWeight: FontWeight.w700)),
                       subtitle: Text(
                         '${visitor.propertyLabel} · ${visitor.checkedInLabel}',
-                        style: const TextStyle(fontSize: 11),
+                        style: TextStyle(fontSize: 11),
                       ),
                     ),
                   ),
@@ -430,9 +430,9 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
           children: [
             const TerraSectionTitle(title: 'Turnstile PIN override'),
             const SizedBox(height: 4),
-            const Text(
+            Text(
               'Enter the 6-digit guest access passcode.',
-              style: TextStyle(color: TerraColors.muted, fontSize: 12),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6), fontSize: 12),
             ),
             const SizedBox(height: 16),
             Row(
@@ -450,7 +450,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                   ),
                   child: Text(
                     index < _pin.length ? '•' : '',
-                    style: const TextStyle(fontSize: 20, color: TerraColors.forest),
+                    style: TextStyle(fontSize: 20, color: TerraColors.forest),
                   ),
                 ),
               ),
@@ -471,16 +471,16 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                     child: Text('${index + 1}'),
                   ),
                 ),
-                OutlinedButton(onPressed: () => _pinPress('CLR'), child: const Text('CLR')),
-                OutlinedButton(onPressed: () => _pinPress('0'), child: const Text('0')),
-                FilledButton(onPressed: () => _pinPress('OK'), child: const Text('OK')),
+                OutlinedButton(onPressed: () => _pinPress('CLR'), child: Text('CLR')),
+                OutlinedButton(onPressed: () => _pinPress('0'), child: Text('0')),
+                FilledButton(onPressed: () => _pinPress('OK'), child: Text('OK')),
               ],
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: _manualAdmission,
               icon: const Icon(Icons.how_to_reg_outlined),
-              label: const Text('Manual admission'),
+              label: Text('Manual admission'),
             ),
           ],
         ),
@@ -508,11 +508,11 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                       leading: const Icon(Icons.report_problem_outlined,
                           color: TerraColors.amber),
                       title: Text('${report.reference} · ${report.category}',
-                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                          style: TextStyle(fontWeight: FontWeight.w700)),
                       subtitle: Text(
                         '${report.description} · ${report.status} · '
                         '${AppFormat.date(report.observedAt.toIso8601String())}',
-                        style: const TextStyle(fontSize: 11),
+                        style: TextStyle(fontSize: 11),
                       ),
                     ),
                   ),
@@ -520,7 +520,7 @@ class _TerraGateTerminalPageState extends State<TerraGateTerminalPage> {
                 OutlinedButton.icon(
                   onPressed: _reportIncident,
                   icon: const Icon(Icons.add),
-                  label: const Text('Log incident'),
+                  label: Text('Log incident'),
                 ),
               ],
             ),
