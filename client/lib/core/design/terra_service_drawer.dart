@@ -200,6 +200,7 @@ class TerraServiceDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Drawer(
         backgroundColor: Theme.of(context).colorScheme.surface,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         child: TerraMenuPanel(
           estateName: estateName,
           userName: userName,
