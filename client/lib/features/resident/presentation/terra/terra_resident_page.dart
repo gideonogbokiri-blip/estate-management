@@ -677,10 +677,12 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_displayName,
+                      Text('Head of Household',
                           style: TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.w700)),
-                      Text('Head of Household • $_propertyCode',
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: Theme.of(context).colorScheme.onSurface)),
+                      Text('$_propertyName • $_propertyCode',
                           style: TextStyle(
                               fontSize: 10, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .6))),
                     ],

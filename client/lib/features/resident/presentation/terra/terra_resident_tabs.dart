@@ -300,6 +300,13 @@ class TerraProfileTab extends StatelessWidget {
   final String propertyLabel;
   final VoidCallback onSignOut;
 
+  String get _greeting {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    return 'Good evening';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -334,11 +341,12 @@ class TerraProfileTab extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                account.displayName,
-                style: const TextStyle(
+                _greeting,
+                style: TextStyle(
                     fontFamily: 'Georgia',
                     fontSize: 22,
-                    fontWeight: FontWeight.w700),
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onSurface),
               ),
               const SizedBox(height: 4),
               Text(account.email,
