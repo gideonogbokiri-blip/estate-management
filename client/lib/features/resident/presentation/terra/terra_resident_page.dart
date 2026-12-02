@@ -112,39 +112,50 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
         estates: _memberships,
       );
 
-  Widget _menu() => TerraServiceDrawer(
+  List<TerraMenuService> _menuItems() => [
+        TerraMenuService(
+          label: 'Home',
+          icon: Icons.home_outlined,
+          section: 'WORKSPACE',
+          onTap: () => _selectTab(0),
+        ),
+        ...residentServices().map(
+          (service) => TerraMenuService(
+            label: service.label,
+            icon: service.icon,
+            section: 'SERVICES',
+            onTap: () => _selectTab(1),
+          ),
+        ),
+        TerraMenuService(
+          label: 'Kinship',
+          icon: Icons.family_restroom_outlined,
+          section: 'ACCOUNT',
+          onTap: () => _selectTab(2),
+        ),
+        TerraMenuService(
+          label: 'Profile & about',
+          icon: Icons.person_outline,
+          section: 'ACCOUNT',
+          onTap: () => _selectTab(3),
+        ),
+      ];
+
+  Widget _topBar({required bool wide}) => TerraTopBar(
         estateName: _estateName,
+        estateDescriptor: '$_propertyName • $_propertyCode',
         userName: _displayName,
-        services: [
-          TerraMenuService(
-            label: 'Home',
-            icon: Icons.home_outlined,
-            section: 'WORKSPACE',
-            onTap: () => _selectTab(0),
-          ),
-          ...residentServices().map(
-            (service) => TerraMenuService(
-              label: service.label,
-              icon: service.icon,
-              section: 'SERVICES',
-              onTap: () => _selectTab(1),
-            ),
-          ),
-          TerraMenuService(
-            label: 'Kinship',
-            icon: Icons.family_restroom_outlined,
-            section: 'ACCOUNT',
-            onTap: () => _selectTab(2),
-          ),
-          TerraMenuService(
-            label: 'Profile & about',
-            icon: Icons.person_outline,
-            section: 'ACCOUNT',
-            onTap: () => _selectTab(3),
-          ),
-        ],
+        userSubtitle: 'Resident Tier 1',
+        statuses: const [],
+        menuOnLeft: false,
+        showRightMenu: false,
         onProfile: () => _selectTab(3),
-        onSignOut: _signOut,
+        onNotification: () => Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                EstateNotificationsPage(repository: widget.repository),
+          ),
+        ),
       );
 
   void _selectTab(int tab) {
@@ -164,46 +175,63 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= 1000;
+        final content = SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 36),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1320),
+              child: _tabContent(wide),
+            ),
+          ),
+        );
+        if (wide) {
+          return Theme(
+            data: Theme.of(context),
+            child: Scaffold(
+              backgroundColor: Theme.of(context).colorScheme.surface,
+              body: SafeArea(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TerraSidebar(
+                      estateName: _estateName,
+                      userName: _displayName,
+                      services: _menuItems(),
+                      onProfile: () => _selectTab(3),
+                      onSignOut: _signOut,
+                    ),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          SizedBox(height: 70, child: _topBar(wide: true)),
+                          Expanded(child: content),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
         return Theme(
           data: Theme.of(context),
           child: Scaffold(
             key: _scaffoldKey,
             backgroundColor: Theme.of(context).colorScheme.surface,
-            drawer: wide ? _menu() : null,
+            drawer: TerraServiceDrawer(
+              estateName: _estateName,
+              userName: _displayName,
+              services: _menuItems(),
+              onProfile: () => _selectTab(3),
+              onSignOut: _signOut,
+            ),
             appBar: PreferredSize(
               preferredSize: const Size.fromHeight(70),
-              child: TerraTopBar(
-                estateName: _estateName,
-                estateDescriptor: '$_propertyName • $_propertyCode',
-                userName: _displayName,
-                userSubtitle: 'Resident Tier 1',
-                statuses: const [],
-                menuOnLeft: wide,
-                showRightMenu: false,
-                onMenu: wide
-                    ? () => _scaffoldKey.currentState?.openDrawer()
-                    : null,
-                onProfile: () => _selectTab(3),
-                onNotification: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute<void>(
-                    builder: (_) => EstateNotificationsPage(
-                        repository: widget.repository),
-                  ),
-                ),
-              ),
+              child: _topBar(wide: false),
             ),
-            body: SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 36),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1320),
-                    child: _tabContent(wide),
-                  ),
-                ),
-              ),
-            ),
-            bottomNavigationBar: wide ? null : _bottomNav(),
+            body: SafeArea(child: content),
+            bottomNavigationBar: _bottomNav(),
           ),
         );
       },
