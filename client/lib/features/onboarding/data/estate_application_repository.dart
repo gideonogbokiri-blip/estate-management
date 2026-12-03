@@ -2514,6 +2514,7 @@ class EstateApplicationApiClient implements EstateApplicationApiRepository {
     if (kIsWeb) {
       _webAccessToken = access;
       _webRefreshToken = refresh;
+      saveSharedSession(accessToken: access, refreshToken: refresh);
     } else {
       await _storage.write(key: _accessKey, value: access);
       await _storage.write(key: _refreshKey, value: refresh);

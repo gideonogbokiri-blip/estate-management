@@ -100464,6 +100464,8 @@ n=A.a1(p.h(a,"refreshToken"))
 if(o==null||n==null)throw A.f(B.KA)
 q.d=o
 q.e=n
+window.localStorage.setItem("estate_shared_accessToken",o)
+window.localStorage.setItem("estate_shared_refreshToken",n)
 return A.G(null,r)}})
 return A.H($async$JJ,r)},
 A5(){var s=0,r=A.I(t.H),q=this,p
