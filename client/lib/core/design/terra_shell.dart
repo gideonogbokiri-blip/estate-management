@@ -19,12 +19,14 @@ class TerraTopBar extends StatelessWidget {
     this.onMenu,
     this.menuOnLeft = false,
     this.showRightMenu = true,
+    this.userLabel,
   });
 
   final String estateName;
   final String estateDescriptor;
   final String userName;
   final String userSubtitle;
+  final String? userLabel;
   final String tier;
   final List<TerraStatus> statuses;
   final VoidCallback? onNotification;
@@ -126,7 +128,7 @@ class TerraTopBar extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(userName,
+                    Text(userLabel ?? userName,
                         style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,

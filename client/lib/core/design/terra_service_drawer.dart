@@ -32,6 +32,7 @@ class TerraMenuPanel extends StatelessWidget {
     this.onSignOut,
     this.asDrawer = true,
     this.width,
+    this.userLabel,
   });
 
   final String estateName;
@@ -41,6 +42,7 @@ class TerraMenuPanel extends StatelessWidget {
   final VoidCallback? onSignOut;
   final bool asDrawer;
   final double? width;
+  final String? userLabel;
 
   void _activate(BuildContext context, VoidCallback action) {
     if (asDrawer && Navigator.of(context).canPop()) Navigator.of(context).pop();
@@ -96,13 +98,7 @@ class TerraMenuPanel extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  estateName,
-                  style: TextStyle(
-                      color: scheme.onPrimary.withValues(alpha: .78), fontSize: 11),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  userName,
+                  userLabel ?? userName,
                   style: TextStyle(
                     color: scheme.onPrimary,
                     fontSize: 15,
@@ -189,6 +185,7 @@ class TerraServiceDrawer extends StatelessWidget {
     required this.services,
     this.onProfile,
     this.onSignOut,
+    this.userLabel,
   });
 
   final String estateName;
@@ -196,6 +193,7 @@ class TerraServiceDrawer extends StatelessWidget {
   final List<TerraMenuService> services;
   final VoidCallback? onProfile;
   final VoidCallback? onSignOut;
+  final String? userLabel;
 
   @override
   Widget build(BuildContext context) => Drawer(
@@ -207,6 +205,7 @@ class TerraServiceDrawer extends StatelessWidget {
           services: services,
           onProfile: onProfile,
           onSignOut: onSignOut,
+          userLabel: userLabel,
         ),
       );
 }
@@ -221,6 +220,7 @@ class TerraSidebar extends StatelessWidget {
     this.onProfile,
     this.onSignOut,
     this.width = 248,
+    this.userLabel,
   });
 
   final String estateName;
@@ -229,6 +229,7 @@ class TerraSidebar extends StatelessWidget {
   final VoidCallback? onProfile;
   final VoidCallback? onSignOut;
   final double width;
+  final String? userLabel;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -246,6 +247,7 @@ class TerraSidebar extends StatelessWidget {
           onSignOut: onSignOut,
           asDrawer: false,
           width: width,
+          userLabel: userLabel,
         ),
       );
 }

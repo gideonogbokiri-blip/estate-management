@@ -145,6 +145,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
         estateName: _estateName,
         estateDescriptor: '$_propertyName • $_propertyCode',
         userName: _displayName,
+        userLabel: 'Resident',
         userSubtitle: 'Resident Tier 1',
         statuses: const [],
         menuOnLeft: false,
@@ -196,6 +197,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
                     TerraSidebar(
                       estateName: _estateName,
                       userName: _displayName,
+                      userLabel: 'Resident Head',
                       services: _menuItems(),
                       onProfile: () => _selectTab(3),
                       onSignOut: _signOut,
@@ -222,6 +224,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
             drawer: TerraServiceDrawer(
               estateName: _estateName,
               userName: _displayName,
+              userLabel: 'Resident Head',
               services: _menuItems(),
               onProfile: () => _selectTab(3),
               onSignOut: _signOut,
@@ -354,10 +357,10 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TerraLabel('$_greeting • Resident Head'),
+                  TerraLabel('RESIDENT HEAD'),
                   const SizedBox(height: 3),
                   Text(
-                    _displayName,
+                    _greeting,
                     style: TextStyle(
                       fontFamily: 'Georgia',
                       fontSize: 30,
