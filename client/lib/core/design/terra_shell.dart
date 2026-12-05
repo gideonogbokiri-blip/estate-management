@@ -20,6 +20,7 @@ class TerraTopBar extends StatelessWidget {
     this.menuOnLeft = false,
     this.showRightMenu = true,
     this.userLabel,
+    this.showEstateIdentity = true,
   });
 
   final String estateName;
@@ -34,6 +35,7 @@ class TerraTopBar extends StatelessWidget {
   final VoidCallback? onMenu;
   final bool menuOnLeft;
   final bool showRightMenu;
+  final bool showEstateIdentity;
 
   @override
   Widget build(BuildContext context) {
@@ -51,28 +53,30 @@ class TerraTopBar extends StatelessWidget {
               onPressed: onMenu,
               icon: const Icon(Icons.menu, color: TerraColors.ink, size: 21),
             ),
-          const _Logo(),
-          const SizedBox(width: 12),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                estateName.toUpperCase(),
-                style: const TextStyle(
-                  fontFamily: 'Georgia',
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: .6,
-                  color: TerraColors.ink,
+          if (showEstateIdentity) ...[
+            const _Logo(),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  estateName.toUpperCase(),
+                  style: const TextStyle(
+                    fontFamily: 'Georgia',
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: .6,
+                    color: TerraColors.ink,
+                  ),
                 ),
-              ),
-              Text(
-                estateDescriptor,
-                style: const TextStyle(fontSize: 10, color: TerraColors.muted),
-              ),
-            ],
-          ),
-          const SizedBox(width: 10),
+                Text(
+                  estateDescriptor,
+                  style: const TextStyle(fontSize: 10, color: TerraColors.muted),
+                ),
+              ],
+            ),
+            const SizedBox(width: 10),
+          ],
           TerraBadge(label: tier, tone: TerraBadgeTone.sage),
           const Spacer(),
           if (MediaQuery.sizeOf(context).width > 1100)

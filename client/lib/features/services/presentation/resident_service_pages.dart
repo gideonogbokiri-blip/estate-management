@@ -67,6 +67,13 @@ List<ResidentService> residentServices() => [
         open: (c) => ElectricityPage(serviceContext: c),
       ),
       ResidentService(
+        id: 'meter-review',
+        label: 'Meter Review',
+        description: 'Preview your household meter and choose a demo provider.',
+        icon: Icons.electric_meter_outlined,
+        open: (c) => TerraMeterReviewPage(serviceContext: c),
+      ),
+      ResidentService(
         id: 'airtime',
         label: 'Airtime',
         description: 'Buy phone airtime and see your past purchases.',
@@ -779,6 +786,197 @@ class _DocumentsPageState extends State<DocumentsPage> {
                     ),
     );
   }
+}
+
+/// Demo-only meter and provider review surface. It never claims a real meter
+/// number, credit balance or STS token — those require an approved aggregator.
+class TerraMeterReviewPage extends StatelessWidget {
+  const TerraMeterReviewPage({super.key, required this.serviceContext});
+
+  final ServicePageContext serviceContext;
+
+  static const List<({String label, IconData icon})> _electricProviders = [
+    (label: 'EKEDC', icon: Icons.bolt_outlined),
+    (label: 'IKEDC', icon: Icons.electric_bolt_outlined),
+    (label: 'AEDC', icon: Icons.power_outlined),
+  ];
+
+  static const List<({String label, IconData icon})> _mobileProviders = [
+    (label: 'MTN', icon: Icons.phone_android_outlined),
+    (label: 'Glo', icon: Icons.smartphone_outlined),
+    (label: 'Airtel', icon: Icons.cell_wifi_outlined),
+    (label: '9mobile', icon: Icons.phonelink_setup_outlined),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final muted = scheme.onSurface.withValues(alpha: .6);
+
+    Widget providerTile({required String label, required IconData icon, required VoidCallback onTap}) =>
+        Material(
+          color: scheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(14),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(14),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircleAvatar(
+                    backgroundColor: scheme.primaryContainer,
+                    child: Icon(icon, color: scheme.onPrimaryContainer, size: 20),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(label,
+                      style: TextStyle(
+                          color: scheme.onSurface,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12)),
+                  const SizedBox(height: 3),
+                  TerraBadge(label: 'Demo', tone: TerraBadgeTone.sage),
+                ],
+              ),
+            ),
+          ),
+        );
+
+    Widget providerGroup(String title, List<({String label, IconData icon})> providers, Widget Function(List<Widget> tiles) wrap) =>
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TerraLabel(title),
+            const SizedBox(height: 10),
+            wrap(providers
+                .map((p) => providerTile(
+                      label: p.label,
+                      icon: p.icon,
+                      onTap: () => openServicePage(
+                        context,
+                        title == 'Electricity'
+                            ? ElectricityPage(serviceContext: serviceContext)
+                            : AirtimePage(serviceContext: serviceContext),
+                      ),
+                    ))
+                .toList()),
+          ],
+        );
+
+    return ServicePageScaffold(
+      title: 'Meter Review',
+      description: '${serviceContext.estateName} · Review your household meter and choose a demo provider.',
+      icon: Icons.electric_meter_outlined,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TerraCard(
+            child: Row(
+              children: [
+                Icon(Icons.info_outline, color: scheme.primary, size: 22),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TerraLabel('Demo preview'),
+                      const SizedBox(height: 3),
+                      Text(
+                        'No real meter, credit balance or STS token is shown here. Orders use simulated wallet credit only.',
+                        style: TextStyle(color: muted, fontSize: 12, height: 1.4),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          TerraSectionTitle(title: 'Meter status'),
+          const SizedBox(height: 10),
+          TerraCard(
+            child: Column(
+              children: [
+                _statusRow(Icons.numbers_outlined, 'Meter', 'Not linked in demo', scheme, muted),
+                _statusRow(Icons.bolt_outlined, 'Credit', 'No meter credit', scheme, muted),
+                _statusRow(Icons.vpn_key_outlined, 'STS token', 'None issued', scheme, muted),
+                _statusRow(Icons.apartment_outlined, 'Estate', serviceContext.estateName, scheme, muted),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          TerraSectionTitle(title: 'Demo providers'),
+          const SizedBox(height: 4),
+          Text(
+            'Electricity and mobile providers available in this demo estate.',
+            style: TextStyle(color: muted, fontSize: 12),
+          ),
+          const SizedBox(height: 16),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final crossAxisCount = constraints.maxWidth > 700 ? 4 : 2;
+              return providerGroup(
+                'Electricity',
+                _electricProviders,
+                (tiles) => GridView.count(
+                  crossAxisCount: crossAxisCount,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: .9,
+                  children: tiles,
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final crossAxisCount = constraints.maxWidth > 700 ? 4 : 2;
+              return providerGroup(
+                'Mobile & airtime',
+                _mobileProviders,
+                (tiles) => GridView.count(
+                  crossAxisCount: crossAxisCount,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: .9,
+                  children: tiles,
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Real vending requires an approved provider aggregator and meter linkage. This screen is a design preview only.',
+            style: TextStyle(color: muted, fontSize: 11, height: 1.4),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _statusRow(IconData icon, String label, String value, ColorScheme scheme, Color muted) =>
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: scheme.primary),
+            const SizedBox(width: 10),
+            Text(label, style: TextStyle(color: muted, fontSize: 12)),
+            const Spacer(),
+            Text(value,
+                style: TextStyle(
+                    color: scheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12)),
+          ],
+        ),
+      );
 }
 
 class MoreServicesPage extends StatelessWidget {

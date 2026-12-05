@@ -232,22 +232,38 @@ class TerraSidebar extends StatelessWidget {
   final String? userLabel;
 
   @override
-  Widget build(BuildContext context) => Container(
-        width: width,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          border: Border(
-              right: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
-        ),
-        child: TerraMenuPanel(
-          estateName: estateName,
-          userName: userName,
-          services: services,
-          onProfile: onProfile,
-          onSignOut: onSignOut,
-          asDrawer: false,
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      width: width + 24,
+      padding: const EdgeInsets.all(12),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Container(
           width: width,
-          userLabel: userLabel,
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: scheme.shadow.withValues(alpha: .12),
+                blurRadius: 20,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: TerraMenuPanel(
+            estateName: estateName,
+            userName: userName,
+            services: services,
+            onProfile: onProfile,
+            onSignOut: onSignOut,
+            asDrawer: false,
+            width: width,
+            userLabel: userLabel,
+          ),
         ),
-      );
+      ),
+    );
+  }
 }

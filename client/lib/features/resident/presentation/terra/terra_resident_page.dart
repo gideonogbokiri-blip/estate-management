@@ -144,6 +144,7 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
   Widget _topBar({required bool wide}) => TerraTopBar(
         estateName: _estateName,
         estateDescriptor: '$_propertyName • $_propertyCode',
+        showEstateIdentity: !wide,
         userName: _displayName,
         userLabel: 'Resident',
         userSubtitle: 'Resident Tier 1',
