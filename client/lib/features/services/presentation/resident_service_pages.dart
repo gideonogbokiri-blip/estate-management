@@ -801,13 +801,6 @@ class TerraMeterReviewPage extends StatelessWidget {
     (label: 'AEDC', icon: Icons.power_outlined),
   ];
 
-  static const List<({String label, IconData icon})> _mobileProviders = [
-    (label: 'MTN', icon: Icons.phone_android_outlined),
-    (label: 'Glo', icon: Icons.smartphone_outlined),
-    (label: 'Airtel', icon: Icons.cell_wifi_outlined),
-    (label: '9mobile', icon: Icons.phonelink_setup_outlined),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -855,9 +848,7 @@ class TerraMeterReviewPage extends StatelessWidget {
                       icon: p.icon,
                       onTap: () => openServicePage(
                         context,
-                        title == 'Electricity'
-                            ? ElectricityPage(serviceContext: serviceContext)
-                            : AirtimePage(serviceContext: serviceContext),
+                        ElectricityPage(serviceContext: serviceContext),
                       ),
                     ))
                 .toList()),
@@ -909,7 +900,7 @@ class TerraMeterReviewPage extends StatelessWidget {
           TerraSectionTitle(title: 'Demo providers'),
           const SizedBox(height: 4),
           Text(
-            'Electricity and mobile providers available in this demo estate.',
+            'Electricity providers available in this demo estate.',
             style: TextStyle(color: muted, fontSize: 12),
           ),
           const SizedBox(height: 16),
@@ -919,25 +910,6 @@ class TerraMeterReviewPage extends StatelessWidget {
               return providerGroup(
                 'Electricity',
                 _electricProviders,
-                (tiles) => GridView.count(
-                  crossAxisCount: crossAxisCount,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: .9,
-                  children: tiles,
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 20),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final crossAxisCount = constraints.maxWidth > 700 ? 4 : 2;
-              return providerGroup(
-                'Mobile & airtime',
-                _mobileProviders,
                 (tiles) => GridView.count(
                   crossAxisCount: crossAxisCount,
                   shrinkWrap: true,
