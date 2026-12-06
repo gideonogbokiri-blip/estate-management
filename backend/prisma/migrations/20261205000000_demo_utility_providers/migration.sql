@@ -25,6 +25,7 @@ SELECT
 FROM estates e
 CROSS JOIN (VALUES
   ('a1000000-0000-4000-8000-000000000001', 'ELEC-DEMO', 'Demo Electricity Token', 'Simulated prepaid electricity top-up. No real meter is credited.', 'utilities', 'DEMO-EKEDC', 10000),
+  ('a1000000-0000-4000-8000-000000000006', 'ELEC-BDEC', 'Demo BDEC Electricity', 'Simulated BDEC prepaid electricity top-up. No real meter is credited.', 'utilities', 'BDEC', 10000),
   ('a1000000-0000-4000-8000-000000000002', 'AIRTIME-MTN', 'Demo MTN Airtime', 'Simulated MTN airtime top-up for the household.', 'airtime', 'MTN', 2000),
   ('a1000000-0000-4000-8000-000000000003', 'AIRTIME-GLO', 'Demo Glo Airtime', 'Simulated Glo airtime top-up for the household.', 'airtime', 'GLO', 2000),
   ('a1000000-0000-4000-8000-000000000004', 'AIRTIME-AIRTEL', 'Demo Airtel Airtime', 'Simulated Airtel airtime top-up for the household.', 'airtime', 'AIRTEL', 2000),

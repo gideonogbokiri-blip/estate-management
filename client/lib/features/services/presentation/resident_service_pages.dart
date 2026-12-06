@@ -799,6 +799,7 @@ class TerraMeterReviewPage extends StatelessWidget {
     (label: 'EKEDC', icon: Icons.bolt_outlined),
     (label: 'IKEDC', icon: Icons.electric_bolt_outlined),
     (label: 'AEDC', icon: Icons.power_outlined),
+    (label: 'BDEC', icon: Icons.flash_on_outlined),
   ];
 
   @override
