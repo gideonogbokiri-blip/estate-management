@@ -182,7 +182,10 @@ class _TerraResidentPageState extends State<TerraResidentPage> {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1320),
-              child: _tabContent(wide),
+              child: TerraFadeSlideIn(
+                key: ValueKey<int>(_tab),
+                child: _tabContent(wide),
+              ),
             ),
           ),
         );

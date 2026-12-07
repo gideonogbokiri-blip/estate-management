@@ -558,7 +558,8 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
             userName: _displayName,
             userSubtitle: 'Estate Manager • $_estateName',
             tier: 'Estate Manager',
-            menuOnLeft: true,
+            menuOnLeft: MediaQuery.sizeOf(context).width < 1000,
+            showRightMenu: false,
             statuses: [
               TerraStatus(
                 label: 'Collections',
@@ -619,25 +620,28 @@ class _TerraManagerPageState extends State<TerraManagerPage> {
                       child: Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 1320),
-                          child: _section == 'home'
-                              ? twoColumns
-                                  ? Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Expanded(flex: 3, child: _leftColumn()),
-                                        const SizedBox(width: 20),
-                                        Expanded(flex: 2, child: _rightColumn()),
-                                      ],
-                                    )
-                                  : Column(
-                                      children: [
-                                        _leftColumn(),
-                                        const SizedBox(height: 18),
-                                        _rightColumn(),
-                                      ],
-                                    )
-                              : _sectionPage(),
+                          child: TerraFadeSlideIn(
+                            key: ValueKey<String>(_section),
+                            child: _section == 'home'
+                                ? twoColumns
+                                    ? Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Expanded(flex: 3, child: _leftColumn()),
+                                          const SizedBox(width: 20),
+                                          Expanded(flex: 2, child: _rightColumn()),
+                                        ],
+                                      )
+                                    : Column(
+                                        children: [
+                                          _leftColumn(),
+                                          const SizedBox(height: 18),
+                                          _rightColumn(),
+                                        ],
+                                      )
+                                : _sectionPage(),
+                          ),
                         ),
                       ),
                     ),

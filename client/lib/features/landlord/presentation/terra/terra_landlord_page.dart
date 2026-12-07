@@ -288,7 +288,8 @@ class _TerraLandlordPageState extends State<TerraLandlordPage> {
             userName: _displayName,
             userSubtitle: 'Property Owner • $_estateName',
             tier: 'Property Owner',
-            menuOnLeft: true,
+            menuOnLeft: MediaQuery.sizeOf(context).width < 1000,
+            showRightMenu: false,
             statuses: [
               TerraStatus(
                 label: 'Verified properties',
@@ -346,32 +347,35 @@ class _TerraLandlordPageState extends State<TerraLandlordPage> {
                       child: Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 1320),
-                          child: _section == 'yield'
-                              ? TerraYieldPage(
-                                  repository: widget.repository,
-                                  estateId: _estateId,
-                                  estateName: _estateName,
-                                  onNavigate: _selectSection,
-                                )
-                              : _section == 'home'
-                              ? twoColumns
-                                  ? Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Expanded(flex: 3, child: _leftColumn()),
-                                        const SizedBox(width: 20),
-                                        Expanded(flex: 2, child: _rightColumn()),
-                                      ],
-                                    )
-                                  : Column(
-                                      children: [
-                                        _leftColumn(),
-                                        const SizedBox(height: 18),
-                                        _rightColumn(),
-                                      ],
-                                    )
-                              : _sectionPage(),
+                          child: TerraFadeSlideIn(
+                            key: ValueKey<String>(_section),
+                            child: _section == 'yield'
+                                ? TerraYieldPage(
+                                    repository: widget.repository,
+                                    estateId: _estateId,
+                                    estateName: _estateName,
+                                    onNavigate: _selectSection,
+                                  )
+                                : _section == 'home'
+                                ? twoColumns
+                                    ? Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Expanded(flex: 3, child: _leftColumn()),
+                                          const SizedBox(width: 20),
+                                          Expanded(flex: 2, child: _rightColumn()),
+                                        ],
+                                      )
+                                    : Column(
+                                        children: [
+                                          _leftColumn(),
+                                          const SizedBox(height: 18),
+                                          _rightColumn(),
+                                        ],
+                                      )
+                                : _sectionPage(),
+                          ),
                         ),
                       ),
                     ),

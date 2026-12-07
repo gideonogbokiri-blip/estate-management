@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../design/terra_theme.dart';
+
 abstract final class EstateColors {
   static const forest = Color(0xFF0E503D);
   static const forestDeep = Color(0xFF093C2F);
@@ -16,13 +18,16 @@ abstract final class EstateColors {
 abstract final class EstateTheme {
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
-      seedColor: EstateColors.forest,
+      seedColor: TerraColors.forest,
       brightness: Brightness.light,
       surface: Colors.white,
     );
     return ThemeData(
       useMaterial3: true,
-      colorScheme: scheme.copyWith(primary: EstateColors.forest),
+      colorScheme: scheme.copyWith(
+        primary: TerraColors.forest,
+        onPrimary: Colors.white,
+      ),
       scaffoldBackgroundColor: EstateColors.canvas,
       fontFamily: 'Roboto',
       textTheme: const TextTheme(

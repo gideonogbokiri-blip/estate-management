@@ -187,6 +187,35 @@ class TerraTheme {
   }
 }
 
+/// Reusable entrance animation: fade + slight rise, matching Terra motion.
+class TerraFadeSlideIn extends StatelessWidget {
+  const TerraFadeSlideIn({
+    super.key,
+    required this.child,
+    this.duration = const Duration(milliseconds: 380),
+  });
+
+  final Widget child;
+  final Duration duration;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: duration,
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0, 1),
+        child: Transform.translate(
+          offset: Offset(0, 14 * (1 - t)),
+          child: child,
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
 /// A soft card used throughout the dashboards.
 class TerraCard extends StatelessWidget {
   const TerraCard({super.key, required this.child, this.padding = const EdgeInsets.all(18), this.color});
