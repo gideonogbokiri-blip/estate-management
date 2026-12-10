@@ -458,6 +458,8 @@ class EstateApplicationDraft {
     required this.structureSummary,
     required this.updatedAt,
     this.status = 'draft',
+    this.latitude,
+    this.longitude,
   });
 
   final String reference;
@@ -477,6 +479,8 @@ class EstateApplicationDraft {
   final String structureSummary;
   final DateTime updatedAt;
   final String status;
+  final double? latitude;
+  final double? longitude;
 
   EstateApplicationDraft copyWith({String? status}) => EstateApplicationDraft(
     reference: reference,
@@ -496,6 +500,8 @@ class EstateApplicationDraft {
     structureSummary: structureSummary,
     updatedAt: updatedAt,
     status: status ?? this.status,
+    latitude: latitude,
+    longitude: longitude,
   );
 }
 
@@ -5062,6 +5068,8 @@ class EstateApplicationApiClient implements EstateApplicationApiRepository {
       'registrationNumber': draft.registrationNumber,
       'structureSummary': draft.structureSummary,
     };
+    if (draft.latitude != null) changes['latitude'] = draft.latitude;
+    if (draft.longitude != null) changes['longitude'] = draft.longitude;
     final homeCount = int.tryParse(draft.homeCount);
     final phaseCount = int.tryParse(draft.phaseCount);
     if (homeCount != null) changes['homeCount'] = homeCount;
@@ -5091,6 +5099,8 @@ class EstateApplicationApiClient implements EstateApplicationApiRepository {
       homeCount: draft.homeCount,
       phaseCount: draft.phaseCount,
       structureSummary: draft.structureSummary,
+      latitude: draft.latitude,
+      longitude: draft.longitude,
       updatedAt:
           DateTime.tryParse(updated['updatedAt'] as String? ?? '') ??
           DateTime.now(),
@@ -5139,6 +5149,8 @@ class EstateApplicationApiClient implements EstateApplicationApiRepository {
           DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
           DateTime.now(),
       status: json['status'] as String? ?? 'draft',
+      latitude: (json['latitude'] as num?)?.toDouble(),
+      longitude: (json['longitude'] as num?)?.toDouble(),
     );
   }
 }

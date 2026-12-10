@@ -99,6 +99,8 @@ export class ApplicationsService {
         submittedAt: true,
         updatedAt: true,
         decisionReason: true,
+        latitude: true,
+        longitude: true,
         documents: { select: { id: true, category: true, displayName: true, contentType: true, byteSize: true, status: true, uploadedAt: true }, orderBy: { uploadedAt: 'asc' } },
       },
     });

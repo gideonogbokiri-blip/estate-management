@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/config/gps_capture.dart';
 import '../../../core/design/app_theme.dart';
 import '../../../core/design/terra_theme.dart';
 import '../../../core/navigation/auth_redirect.dart';
@@ -50,8 +51,13 @@ class _TerraEstateOnboardingWizardState
   bool _loading = true;
   bool _busy = false;
   bool _uploading = false;
+  bool _capturingGps = false;
   String? _error;
   String? _notice;
+  double? _latitude;
+  double? _longitude;
+  double? _accuracyMeters;
+  String? _gpsMessage;
 
   static const _types = [
     'Gated community',
@@ -135,6 +141,8 @@ class _TerraEstateOnboardingWizardState
         _homeCount.text = draft.homeCount;
         _phaseCount.text = draft.phaseCount;
         _structure.text = draft.structureSummary;
+        _latitude = draft.latitude;
+        _longitude = draft.longitude;
         if (_types.contains(draft.estateType)) _type = draft.estateType;
         if (_relationships.contains(draft.applicantRelationship)) {
           _relationship = draft.applicantRelationship;
@@ -169,7 +177,32 @@ class _TerraEstateOnboardingWizardState
         phaseCount: _phaseCount.text.trim(),
         structureSummary: _structure.text.trim(),
         updatedAt: DateTime.now(),
+        latitude: _latitude,
+        longitude: _longitude,
       );
+
+  Future<void> _captureGps() async {
+    if (!_editable) return;
+    setState(() {
+      _capturingGps = true;
+      _gpsMessage = null;
+    });
+    try {
+      final pos = await captureCurrentLocation();
+      if (!mounted) return;
+      setState(() {
+        _latitude = pos.latitude;
+        _longitude = pos.longitude;
+        _accuracyMeters = pos.accuracyMeters;
+        _gpsMessage = 'GPS location captured.';
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _gpsMessage = 'Could not capture GPS location: $error');
+    } finally {
+      if (mounted) setState(() => _capturingGps = false);
+    }
+  }
 
   Future<void> _saveDraft() async {
     if (!_editable) return;
@@ -525,6 +558,26 @@ class _TerraEstateOnboardingWizardState
                 ),
               ],
             ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: _editable && !_capturingGps ? _captureGps : null,
+              icon: const Icon(Icons.my_location_outlined, size: 18),
+              label: _capturingGps
+                  ? const Text('Capturing location…')
+                  : const Text('Capture GPS location'),
+            ),
+            if (_latitude != null && _longitude != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                'Location: ${_latitude!.toStringAsFixed(6)}, ${_longitude!.toStringAsFixed(6)}'
+                '${_accuracyMeters != null ? ' · ±${_accuracyMeters!.toStringAsFixed(0)} m' : ''}',
+                style: const TextStyle(fontSize: 11, color: TerraColors.muted),
+              ),
+            ],
+            if (_gpsMessage != null) ...[
+              const SizedBox(height: 4),
+              Text(_gpsMessage!, style: const TextStyle(fontSize: 11)),
+            ],
           ],
         ),
       );
