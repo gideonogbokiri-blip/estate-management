@@ -31,8 +31,10 @@ dependencies:
   file_picker: 13.3.3
   flutter:
     sdk: flutter
+  flutter_map: ^8.4.0
   flutter_secure_storage: ^11.2.0
   http: ^1.6.0
+  latlong2: ^0.10.1
 
 dev_dependencies:
   # The "flutter_lints" package below contains a set of recommended lints to

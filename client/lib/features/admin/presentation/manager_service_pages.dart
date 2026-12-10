@@ -1,4 +1,6 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../../core/config/report_download.dart';
 import '../../../core/design/terra_theme.dart';
@@ -235,6 +237,44 @@ class _ManagerPropertyMapPageState extends State<ManagerPropertyMapPage> {
     }
   }
 
+  Widget _renderedMap() {
+    final markers = <Marker>[];
+    for (final location in _locations) {
+      final lat = double.tryParse(location.latitude ?? '');
+      final lng = double.tryParse(location.longitude ?? '');
+      if (lat == null || lng == null) continue;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) continue;
+      markers.add(
+        Marker(
+          point: LatLng(lat, lng),
+          width: 42,
+          height: 42,
+          child: Tooltip(
+            message: '${location.code} · ${location.verificationStatus}',
+            child: const Icon(Icons.location_on, color: TerraColors.danger, size: 32),
+          ),
+        ),
+      );
+    }
+    final center = markers.isEmpty ? const LatLng(6.5244, 3.3792) : markers.first.point;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: SizedBox(
+        height: 320,
+        child: FlutterMap(
+          options: MapOptions(initialCenter: center, initialZoom: markers.isEmpty ? 11 : 15),
+          children: [
+            TileLayer(
+              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+              userAgentPackageName: 'lancon.estate',
+            ),
+            MarkerLayer(markers: markers),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ServicePageScaffold(
@@ -247,29 +287,33 @@ class _ManagerPropertyMapPageState extends State<ManagerPropertyMapPage> {
           : _error != null
               ? ServiceStateMessage(message: _error!, error: true, onRetry: _load)
               : Column(
-                  children: _locations.map(
-                    (location) => Card(
-                      child: ListTile(
-                        leading: const Icon(Icons.location_on_outlined, color: TerraColors.forest),
-                        title: Text('${location.code} · ${location.verificationStatus}',
-                            style: const TextStyle(fontWeight: FontWeight.w700)),
-                        subtitle: Text(
-                          location.latitude == null
-                              ? 'No pin captured'
-                              : '${location.latitude}, ${location.longitude} · ${location.captureMethod ?? ''}',
-                          style: const TextStyle(fontSize: 11),
-                        ),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            TextButton(onPressed: () => _capture(location), child: const Text('Pin')),
-                            if (location.verificationStatus == 'pending_verification')
-                              TextButton(onPressed: () => _verify(location), child: const Text('Verify')),
-                          ],
+                  children: [
+                    _renderedMap(),
+                    const SizedBox(height: 16),
+                    ..._locations.map(
+                      (location) => Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.location_on_outlined, color: TerraColors.forest),
+                          title: Text('${location.code} · ${location.verificationStatus}',
+                              style: const TextStyle(fontWeight: FontWeight.w700)),
+                          subtitle: Text(
+                            location.latitude == null
+                                ? 'No pin captured'
+                                : '${location.latitude}, ${location.longitude} · ${location.captureMethod ?? ''}',
+                            style: const TextStyle(fontSize: 11),
+                          ),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              TextButton(onPressed: () => _capture(location), child: const Text('Pin')),
+                              if (location.verificationStatus == 'pending_verification')
+                                TextButton(onPressed: () => _verify(location), child: const Text('Verify')),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ).toList(),
+                  ],
                 ),
     );
   }
