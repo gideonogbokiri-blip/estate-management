@@ -8,6 +8,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../data/api.dart';
 import 'community_service_pages.dart';
 import '../../resident/presentation/terra/terra_identity_verification_page.dart';
+import '../../resident/presentation/terra/terra_rendered_map_page.dart';
 
 /// Everything a service page needs, passed explicitly instead of reached for
 /// through global/inherited state.
@@ -140,6 +141,13 @@ List<ResidentService> residentServices() => [
         description: 'Find and download the documents and receipts for your account.',
         icon: Icons.description_outlined,
         open: (c) => DocumentsPage(context: c),
+      ),
+      ResidentService(
+        id: 'property-map',
+        label: 'Property map',
+        description: 'Rendered estate map with verified property pins.',
+        icon: Icons.map_outlined,
+        open: (c) => TerraRenderedMapPage(serviceContext: c),
       ),
       ResidentService(
         id: 'more',
